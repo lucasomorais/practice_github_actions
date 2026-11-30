@@ -1,0 +1,59 @@
+# Builds "padrão" como ORDEM de pontos. Em cada nível o simulador usa os
+# primeiros (nível - 9) pontos da lista. Formato: "talento:quantidade".
+#
+# Arms 35/16/0 no 60 (Mortal Strike como 31º ponto, no nível 40), ordem baseada
+# nos guias de leveling do Forever (2H Spec -> Sweeping -> Bloodthrill -> Weaponmaster
+# -> Improved Slam -> Mortal Strike).
+#
+# Fury 2H 20/31/0 no 60 (Bloodthirst no nível 40), sem talentos de dual wield,
+# depois Arms para 2H Spec, Deep Wounds e Impale.
+
+[arms]
+nome = "Arms (2M) 35/16/0"
+home_stance = "battle"
+order = [
+  "improved_heroic_strike:3",
+  "improved_rend:3",
+  "tactical_mastery:5",
+  "improved_overpower:2",
+  "anger_management:1",
+  "deep_wounds:1",
+  "spearing_strike:1",
+  "deep_wounds:1",
+  "two_handed_weapon_specialization:3",
+  "sweeping_strikes:1",
+  "bloodthrill:2",
+  "weaponmaster:5",
+  "improved_slam:2",
+  "mortal_strike:1",
+  "deep_wounds:1",
+  "impale:2",
+  "arms_utility:1",
+  "cruelty:5",
+  "unbridled_wrath:5",
+  "improved_battle_shout:5",
+  "fury_utility:1",
+]
+
+[fury_2h]
+nome = "Fury 2M 20/31/0"
+home_stance = "berserker"
+order = [
+  "cruelty:5",
+  "unbridled_wrath:5",
+  "improved_battle_shout:5",
+  "reckless_swings:1",
+  "enrage:5",
+  "death_wish:1",
+  "flurry:5",
+  "improved_whirlwind:2",
+  "gore_drinker:1",
+  "bloodthirst:1",
+  "improved_heroic_strike:3",
+  "tactical_mastery:5",
+  "arms_utility:3",
+  "anger_management:1",
+  "deep_wounds:3",
+  "two_handed_weapon_specialization:3",
+  "impale:2",
+]

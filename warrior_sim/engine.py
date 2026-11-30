@@ -1,0 +1,686 @@
+"""Motor de simulação por eventos (uma luta por chamada de `simulate`).
+
+Modela: swing timer, GCD, rage normalizada, tabela de ataque (miss/dodge/glancing/crit),
+stances com Tactical Mastery, Flurry, Deep Wounds, Rend, Overpower (dodge + Bloodthrill),
+Sweeping Strikes, Whirlwind/Cleave multi-alvo, Slam com reset de swing, Execute,
+Bloodrage, Death Wish, Anger Management e Unbridled Wrath.
+"""
+from __future__ import annotations
+
+import heapq
+import random
+from collections import defaultdict
+
+from .config import Context
+
+MISS, DODGE, GLANCE, HIT, CRIT = range(5)
+LANDED = (GLANCE, HIT, CRIT)
+
+
+class Target:
+    __slots__ = ("idx", "spec", "spawn", "death", "rend_ticks", "rend_tick_dmg", "rend_ver",
+                 "dw_ticks", "dw_tick_dmg", "dw_ver")
+
+    def __init__(self, idx, spec, spawn, death):
+        self.idx = idx
+        self.spec = spec
+        self.spawn = spawn
+        self.death = death
+        self.rend_ticks = 0
+        self.rend_tick_dmg = 0.0
+        self.rend_ver = 0
+        self.dw_ticks = 0
+        self.dw_tick_dmg = 0.0
+        self.dw_ver = 0
+
+    def alive(self, t: float) -> bool:
+        return self.spawn <= t < self.death
+
+    def health(self, t: float) -> float:
+        return 1.0 - (t - self.spawn) / (self.death - self.spawn)
+
+    def remaining(self, t: float) -> float:
+        return self.death - t
+
+
+class Fight:
+    def __init__(self, ctx: Context, rng: random.Random):
+        self.c = ctx
+        self.rng = rng
+        m = ctx.mech
+        self.ab = m["abilities"]
+        self.tm = m["timing"]
+        self.rage_cfg = m["rage"]
+        self.apl = ctx.apl
+        self.now = 0.0
+        self.events: list = []
+        self.seq = 0
+        self.damage = defaultdict(float)
+        self.casts = defaultdict(int)
+        self.rage_wasted = 0.0
+
+        self.targets = []
+        for i, spec in enumerate(ctx.targets):
+            j = spec.jitter
+            death = spec.death + (rng.uniform(-j, j) if j else 0.0)
+            death = max(death, spec.spawn + 5.0)
+            self.targets.append(Target(i, spec, spec.spawn, death))
+        self.start = min(t.spawn for t in self.targets)
+        self.end = max(t.death for t in self.targets)
+
+        self.rage = 0.0
+        self.stance = ctx.home_stance
+        self.gcd_until = 0.0
+        self.stance_cd_until = 0.0
+        self.casting_until = -1.0
+        self.retarget_until = 0.0
+        self.primary: Target | None = None
+        self.cd: dict[str, float] = defaultdict(float)
+        if not ctx.long_cooldowns:
+            self.cd["death_wish"] = 1e9
+
+        self.swing_ver = 0
+        self.next_swing = 0.0
+        self.swing_haste = 1.0
+        self.last_swing = -99.0
+        self.in_swing = False
+        self.queued: str | None = None
+        self.flurry = 0
+        self.flurry_haste = (ctx.talents["flurry"]["haste_by_rank"][ctx.rank("flurry") - 1]
+                             if ctx.rank("flurry") else 0.0)
+        self.op_until = -1.0
+        self.op_ready = 0.0
+        self.op_target: Target | None = None
+        self.ss_charges = 0
+        self.dw_buff_until = -1.0
+
+    # ------------------------------------------------------------------ eventos
+    def push(self, t, kind, *payload):
+        self.seq += 1
+        heapq.heappush(self.events, (t, self.seq, kind, payload))
+
+    def run(self):
+        for tg in self.targets:
+            if tg.spawn > self.start:
+                self.push(tg.spawn, "spawn", tg.idx)
+            self.push(tg.death, "death", tg.idx)
+            # acorda o APL quando o alvo entra na fase de Execute
+            self.push(tg.spawn + 0.8 * (tg.death - tg.spawn), "wake")
+        self.now = self.start
+        self.update_primary(initial=True)
+        self.schedule_swing(self.start)
+        self.push(self.start + 3.0, "anger_management")
+        self.act()
+        while self.events:
+            t, _, kind, payload = heapq.heappop(self.events)
+            if t > self.end:
+                break
+            self.now = t
+            getattr(self, "ev_" + kind)(*payload)
+            self.act()
+        duration = self.end - self.start
+        return sum(self.damage.values()) / duration
+
+    def ev_wake(self):
+        pass
+
+    def ev_spawn(self, idx):
+        self.update_primary()
+
+    def ev_death(self, idx):
+        if self.op_target is not None and self.op_target.idx == idx:
+            self.op_until = -1.0
+        self.update_primary()
+
+    def update_primary(self, initial=False):
+        alive = [t for t in self.targets if t.alive(self.now)]
+        new = min(alive, key=lambda t: t.death) if alive else None
+        if new is not self.primary:
+            if self.primary is not None and not initial:
+                self.retarget_until = self.now + self.tm["retarget_delay"]
+            self.primary = new
+
+    def alive_targets(self):
+        return [t for t in self.targets if t.alive(self.now)]
+
+    def n_alive(self):
+        return sum(1 for t in self.targets if t.alive(self.now))
+
+    # ------------------------------------------------------------------ rage
+    def add_rage(self, amount):
+        new = self.rage + amount
+        cap = self.rage_cfg["max"]
+        if new > cap:
+            self.rage_wasted += new - cap
+            new = cap
+        self.rage = new
+
+    def ev_anger_management(self):
+        if self.c.rank("anger_management"):
+            self.add_rage(self.c.tal("anger_management", "rage_per_3s"))
+        self.push(self.now + 3.0, "anger_management")
+
+    def ev_bloodrage_tick(self, left):
+        self.add_rage(1.0)
+        if left > 1:
+            self.push(self.now + 1.0, "bloodrage_tick", left - 1)
+
+    # ------------------------------------------------------------------ atributos
+    def crit_chance(self):
+        c = self.c.base_crit
+        if self.stance == "berserker":
+            c += self.c.mech["stance"]["berserker_crit"]
+        return c
+
+    def dmg_mult(self):
+        m = self.c.damage_mult
+        if self.now < self.dw_buff_until:
+            m *= 1 + self.c.tal("death_wish", "damage")
+        return m
+
+    def weapon_damage(self, normalized=False):
+        c = self.c
+        speed = c.norm_speed if normalized else c.weapon_speed
+        return self.rng.uniform(c.weapon_min, c.weapon_max) + c.attack_power / 14.0 * speed
+
+    def avg_weapon_damage(self):
+        c = self.c
+        return (c.weapon_min + c.weapon_max) / 2 + c.attack_power / 14.0 * c.weapon_speed
+
+    # ------------------------------------------------------------------ rolagens
+    def roll_white(self, tg: Target):
+        s = tg.spec
+        r = self.rng.random() * 100.0
+        if r < s.miss_white:
+            return MISS
+        r -= s.miss_white
+        if r < s.dodge:
+            return DODGE
+        r -= s.dodge
+        if r < s.glance:
+            return GLANCE
+        r -= s.glance
+        if r < self.crit_chance() - s.crit_supp:
+            return CRIT
+        return HIT
+
+    def roll_yellow(self, tg: Target, bonus_crit=0.0, can_dodge=True):
+        s = tg.spec
+        r = self.rng.random() * 100.0
+        if r < s.miss_yellow:
+            return MISS
+        r -= s.miss_yellow
+        if can_dodge and r < s.dodge:
+            return DODGE
+        if self.rng.random() * 100.0 < self.crit_chance() + bonus_crit - s.crit_supp:
+            return CRIT
+        return HIT
+
+    def physical(self, tg: Target, raw: float, outcome: int, source: str, yellow: bool) -> float:
+        if outcome == DODGE:
+            self.on_dodge(tg)
+        if outcome not in LANDED:
+            return 0.0
+        if outcome == CRIT:
+            raw *= self.c.yellow_crit_mult if yellow else self.c.mech["attack_table"]["crit_damage"]
+        elif outcome == GLANCE:
+            raw *= self.rng.uniform(tg.spec.glance_lo, tg.spec.glance_hi)
+        dmg = raw * self.dmg_mult() * (1.0 - tg.spec.dr)
+        self.damage[source] += dmg
+        if outcome == CRIT:
+            self.on_crit(tg)
+        return dmg
+
+    # ------------------------------------------------------------------ procs
+    def on_dodge(self, tg: Target):
+        self.open_overpower(tg)
+
+    def open_overpower(self, tg: Target):
+        self.op_target = tg
+        self.op_until = self.now + self.ab["overpower_window"]
+        self.op_ready = self.now + self.tm["reaction_time"]
+        self.push(self.op_ready, "wake")
+
+    def on_crit(self, tg: Target):
+        rank = self.c.rank("deep_wounds")
+        if rank:
+            total = self.avg_weapon_damage() * self.c.tal("deep_wounds", "weapon_fraction") * rank
+            tg.dw_tick_dmg = total / 4.0
+            if tg.dw_ticks <= 0:
+                tg.dw_ver += 1
+                self.push(self.now + 3.0, "dw_tick", tg.idx, tg.dw_ver)
+            tg.dw_ticks = 4
+        if self.flurry_haste:
+            was_hasted = self.flurry > 0
+            self.flurry = 3
+            if not was_hasted and not self.in_swing and self.casting_until < self.now:
+                self.retime_swing(1.0 + self.flurry_haste)
+
+    def on_main_hand_landed(self, tg: Target):
+        """Bloodthrill: ataques de mão principal num alvo com Rend podem liberar Overpower."""
+        rank = self.c.rank("bloodthrill")
+        if rank and tg.rend_ticks > 0 and self.rng.random() < rank * self.c.tal("bloodthrill", "overpower_proc_chance"):
+            self.open_overpower(tg)
+
+    def sweeping(self, tg: Target, dmg: float):
+        if self.ss_charges <= 0 or dmg <= 0:
+            return
+        others = [t for t in self.targets if t is not tg and t.alive(self.now)]
+        if not others:
+            if not self.c.tal("sweeping_strikes", "keeps_charges_without_target"):
+                self.ss_charges -= 1
+            return
+        self.damage["sweeping_strikes"] += dmg
+        self.ss_charges -= 1
+
+    # ------------------------------------------------------------------ sangramentos
+    def ev_dw_tick(self, idx, ver):
+        tg = self.targets[idx]
+        if ver != tg.dw_ver or tg.dw_ticks <= 0 or not tg.alive(self.now):
+            return
+        self.damage["deep_wounds"] += tg.dw_tick_dmg * self.dmg_mult()
+        tg.dw_ticks -= 1
+        if tg.dw_ticks > 0:
+            self.push(self.now + 3.0, "dw_tick", idx, ver)
+
+    def ev_rend_tick(self, idx, ver):
+        tg = self.targets[idx]
+        if ver != tg.rend_ver or tg.rend_ticks <= 0 or not tg.alive(self.now):
+            return
+        self.damage["rend"] += tg.rend_tick_dmg * self.dmg_mult()
+        tg.rend_ticks -= 1
+        if tg.rend_ticks > 0:
+            self.push(self.now + 3.0, "rend_tick", idx, ver)
+
+    # ------------------------------------------------------------------ auto-attack
+    def schedule_swing(self, at: float, haste: float = 1.0):
+        self.swing_ver += 1
+        self.next_swing = at
+        self.swing_haste = haste
+        self.push(at, "swing", self.swing_ver)
+
+    def retime_swing(self, new_haste: float):
+        remaining = self.next_swing - self.now
+        if remaining <= 0:
+            return
+        self.schedule_swing(self.now + remaining * self.swing_haste / new_haste, new_haste)
+
+    def current_haste(self):
+        return 1.0 + self.flurry_haste if self.flurry > 0 else 1.0
+
+    def ev_swing(self, ver):
+        if ver != self.swing_ver:
+            return
+        tg = self.primary
+        if tg is None:
+            future = [t.spawn for t in self.targets if t.spawn > self.now]
+            if future:
+                self.schedule_swing(min(future))
+            return
+        if self.now < self.retarget_until:
+            self.schedule_swing(self.retarget_until, self.swing_haste)
+            return
+        self.in_swing = True
+        self.last_swing = self.now
+        crit_before = self.flurry
+        queued, self.queued = self.queued, None
+        got_crit = False
+        if queued == "heroic_strike" and self.rage >= self.hs_cost():
+            got_crit = self.do_heroic_strike(tg)
+        elif queued == "cleave" and self.rage >= self.ab["cleave_cost"]:
+            got_crit = self.do_cleave(tg)
+        else:
+            out = self.roll_white(tg)
+            dmg = self.physical(tg, self.weapon_damage(), out, "melee", yellow=False)
+            got_crit = out == CRIT
+            if out in LANDED:
+                rage = self.c.rage_per_swing
+                if got_crit:
+                    rage *= self.rage_cfg["white_crit_multiplier"]
+                self.add_rage(rage)
+                uw = self.c.rank("unbridled_wrath")
+                if uw and self.rng.random() < uw * self.c.tal("unbridled_wrath", "chance"):
+                    self.add_rage(self.c.tal("unbridled_wrath", "rage"))
+                self.on_main_hand_landed(tg)
+                self.sweeping(tg, dmg)
+        if self.flurry_haste and not got_crit and crit_before > 0 and self.flurry > 0:
+            self.flurry -= 1
+        self.in_swing = False
+        haste = self.current_haste()
+        self.schedule_swing(self.now + self.c.weapon_speed / haste, haste)
+
+    def hs_cost(self):
+        return self.ab["heroic_strike_cost"] - self.c.rank("improved_heroic_strike") * \
+            self.c.tal("improved_heroic_strike", "heroic_strike_cost_reduction")
+
+    def do_heroic_strike(self, tg) -> bool:
+        cost = self.hs_cost()
+        self.rage -= cost
+        self.casts["heroic_strike"] += 1
+        out = self.roll_yellow(tg)
+        raw = self.weapon_damage() + self.c.lvl["heroic_strike"]
+        dmg = self.physical(tg, raw, out, "heroic_strike", yellow=True)
+        if out in LANDED:
+            self.on_main_hand_landed(tg)
+            self.sweeping(tg, dmg)
+        else:
+            self.add_rage(cost * self.rage_cfg["miss_refund_fraction"])
+        return out == CRIT
+
+    def do_cleave(self, tg) -> bool:
+        cost = self.ab["cleave_cost"]
+        self.rage -= cost
+        self.casts["cleave"] += 1
+        hits = [tg] + [t for t in sorted(self.alive_targets(), key=lambda t: t.death) if t is not tg][:1]
+        crit = False
+        first = 0.0
+        for i, t in enumerate(hits):
+            out = self.roll_yellow(t)
+            raw = self.weapon_damage() + self.c.lvl["cleave"]
+            dmg = self.physical(t, raw, out, "cleave", yellow=True)
+            crit |= out == CRIT
+            if i == 0:
+                first = dmg
+                if out in LANDED:
+                    self.on_main_hand_landed(t)
+        self.sweeping(tg, first)
+        return crit
+
+    # ------------------------------------------------------------------ habilidades
+    def ready(self, name):
+        return self.cd[name] <= self.now
+
+    def use_gcd(self):
+        self.gcd_until = self.now + self.tm["gcd"]
+        self.push(self.gcd_until, "wake")
+
+    def set_cd(self, name, seconds):
+        self.cd[name] = self.now + seconds
+        self.push(self.cd[name], "wake")
+
+    def swap_stance(self, stance):
+        keep = self.c.rank("tactical_mastery") * self.c.tal("tactical_mastery", "rage_kept_on_stance_swap")
+        if self.rage > keep:
+            self.rage_wasted += self.rage - keep
+            self.rage = keep
+        self.stance = stance
+        self.stance_cd_until = self.now + self.tm["stance_cooldown"]
+        self.push(self.stance_cd_until, "wake")
+        self.casts["stance_swap"] += 1
+
+    def instant_strike(self, name, raw, bonus_crit=0.0, can_dodge=True):
+        tg = self.primary
+        out = self.roll_yellow(tg, bonus_crit, can_dodge)
+        dmg = self.physical(tg, raw, out, name, yellow=True)
+        if out in LANDED:
+            self.on_main_hand_landed(tg)
+            if name != "execute" or self.c.tal("sweeping_strikes", "copies_execute"):
+                self.sweeping(tg, dmg)
+        return out
+
+    def cast_mortal_strike(self):
+        cost = self.c.tal("mortal_strike", "cost")
+        self.rage -= cost
+        self.casts["mortal_strike"] += 1
+        self.use_gcd()
+        self.set_cd("mortal_strike", self.c.tal("mortal_strike", "cooldown"))
+        out = self.instant_strike("mortal_strike", self.weapon_damage(True) + self.c.lvl["mortal_strike"])
+        if out not in LANDED:
+            self.add_rage(cost * self.rage_cfg["miss_refund_fraction"])
+
+    def cast_bloodthirst(self):
+        cost = self.c.tal("bloodthirst", "cost")
+        self.rage -= cost
+        self.casts["bloodthirst"] += 1
+        self.use_gcd()
+        self.set_cd("bloodthirst", self.c.tal("bloodthirst", "cooldown"))
+        out = self.instant_strike("bloodthirst", self.c.attack_power * self.c.tal("bloodthirst", "ap_fraction"))
+        if out not in LANDED:
+            self.add_rage(cost * self.rage_cfg["miss_refund_fraction"])
+
+    def cast_whirlwind(self):
+        self.rage -= self.ab["whirlwind_cost"]
+        self.casts["whirlwind"] += 1
+        self.use_gcd()
+        rank = self.c.rank("improved_whirlwind")
+        cd = self.ab["whirlwind_cooldown"] - rank * self.c.tal("improved_whirlwind", "cooldown_reduction")
+        self.set_cd("whirlwind", cd)
+        primary = self.primary
+        others = sorted((t for t in self.alive_targets() if t is not primary), key=lambda t: t.death)
+        hits = [primary] + others[: self.ab["whirlwind_max_targets"] - 1]
+        first = 0.0
+        for t in hits:
+            raw = self.weapon_damage(True)
+            if t is primary:
+                raw *= 1 + rank * self.c.tal("improved_whirlwind", "closest_target_bonus")
+            out = self.roll_yellow(t)
+            dmg = self.physical(t, raw, out, "whirlwind", yellow=True)
+            if t is primary:
+                first = dmg
+                if out in LANDED:
+                    self.on_main_hand_landed(t)
+        self.sweeping(primary, first)
+
+    def cast_overpower(self):
+        self.rage -= self.ab["overpower_cost"]
+        self.casts["overpower"] += 1
+        self.use_gcd()
+        self.set_cd("overpower", self.ab["overpower_cooldown"])
+        self.op_until = -1.0
+        bonus = self.c.rank("improved_overpower") * self.c.tal("improved_overpower", "overpower_crit")
+        self.instant_strike("overpower", self.weapon_damage(True) + self.c.lvl["overpower"],
+                            bonus_crit=bonus, can_dodge=False)
+
+    def cast_rend(self):
+        self.rage -= self.ab["rend_cost"]
+        self.casts["rend"] += 1
+        self.use_gcd()
+        tg = self.primary
+        out = self.roll_yellow(tg, can_dodge=True)
+        if out == DODGE:
+            self.on_dodge(tg)
+        if out in (MISS, DODGE):
+            return
+        rend = self.c.lvl["rend"]
+        ticks = int(rend["duration"] // 3)
+        rank = self.c.rank("improved_rend")
+        bonus = self.c.tal("improved_rend", "rend_bonus_by_rank")[rank - 1] if rank else 0.0
+        tg.rend_tick_dmg = rend["total"] * (1 + bonus) / ticks
+        tg.rend_ticks = ticks
+        tg.rend_ver += 1
+        self.push(self.now + 3.0, "rend_tick", tg.idx, tg.rend_ver)
+
+    def cast_spearing_strike(self):
+        cost = self.c.tal("spearing_strike", "cost")
+        self.rage -= cost
+        self.casts["spearing_strike"] += 1
+        self.use_gcd()
+        self.set_cd("spearing_strike", self.c.tal("spearing_strike", "cooldown"))
+        raw = self.weapon_damage(True) * self.c.tal("spearing_strike", "weapon_fraction")
+        out = self.instant_strike("spearing_strike", raw)
+        if out not in LANDED:
+            self.add_rage(cost * self.rage_cfg["miss_refund_fraction"])
+
+    def cast_sweeping_strikes(self):
+        self.rage -= self.c.tal("sweeping_strikes", "cost")
+        self.casts["sweeping_strikes"] += 1
+        self.use_gcd()
+        self.set_cd("sweeping_strikes", self.c.tal("sweeping_strikes", "cooldown"))
+        self.ss_charges = self.c.tal("sweeping_strikes", "charges")
+
+    def cast_death_wish(self):
+        self.rage -= self.c.tal("death_wish", "cost")
+        self.casts["death_wish"] += 1
+        self.use_gcd()
+        self.set_cd("death_wish", self.c.tal("death_wish", "cooldown"))
+        self.dw_buff_until = self.now + self.c.tal("death_wish", "duration")
+
+    def execute_cost(self):
+        return self.ab["execute_cost"]
+
+    def cast_execute(self):
+        cost = self.execute_cost()
+        ex = self.c.lvl["execute"]
+        extra = self.rage - cost
+        self.casts["execute"] += 1
+        self.use_gcd()
+        out = self.instant_strike("execute", ex["base"] + ex["per_rage"] * extra)
+        if out in LANDED:
+            self.rage = 0.0
+        else:
+            self.rage -= cost * (1 - self.rage_cfg["miss_refund_fraction"])
+
+    def cast_slam(self):
+        rank = self.c.rank("improved_slam")
+        cast = self.ab["slam_cast"] - rank * self.c.tal("improved_slam", "cast_reduction")
+        self.rage -= self.ab["slam_cost"]
+        self.casts["slam"] += 1
+        self.use_gcd()
+        self.casting_until = self.now + cast
+        self.swing_ver += 1  # Slam pausa o auto-attack
+        self.push(self.casting_until, "slam_end")
+
+    def ev_slam_end(self):
+        tg = self.primary
+        if tg is not None:
+            out = self.instant_strike("slam", self.weapon_damage() + self.c.lvl["slam"])
+            if out not in LANDED:
+                self.add_rage(self.ab["slam_cost"] * self.rage_cfg["miss_refund_fraction"])
+        haste = self.current_haste()
+        self.schedule_swing(self.now + self.c.weapon_speed / haste, haste)
+
+    def use_bloodrage(self):
+        self.casts["bloodrage"] += 1
+        self.add_rage(self.ab["bloodrage_instant"])
+        self.set_cd("bloodrage", self.ab["bloodrage_cooldown"])
+        self.push(self.now + 1.0, "bloodrage_tick", int(self.ab["bloodrage_over_time"]))
+
+    # ------------------------------------------------------------------ APL
+    def act(self):
+        if self.primary is None or self.now < self.retarget_until:
+            if self.now < self.retarget_until:
+                self.push(self.retarget_until, "wake")
+            return
+        if self.ready("bloodrage") and self.rage <= self.rage_cfg["max"] - 20:
+            self.use_bloodrage()
+        if self.casting_until > self.now:
+            return
+        if self.c.build_key == "arms":
+            self.apl_arms()
+        else:
+            self.apl_fury()
+
+    def gcd_ready(self):
+        return self.gcd_until <= self.now and self.casting_until <= self.now
+
+    def in_execute(self):
+        return self.c.lvl["execute"] and self.primary.health(self.now) < 0.2
+
+    def queue_dump(self, hs_rage, cleave_rage):
+        if self.queued is not None or self.in_execute():
+            return
+        if self.n_alive() >= 2 and self.c.lvl["cleave"] and self.rage >= cleave_rage:
+            self.queued = "cleave"
+        elif self.rage >= hs_rage:
+            self.queued = "heroic_strike"
+
+    def slam_ok(self, min_rage):
+        if not self.c.lvl["slam"]:
+            return False
+        if self.now - self.last_swing > self.tm["slam_weave_window"]:
+            return False
+        return self.rage >= self.ab["slam_cost"] + min_rage and self.primary.remaining(self.now) > 2.0
+
+    def apl_arms(self):
+        a = self.apl
+        n = self.n_alive()
+        tg = self.primary
+        has_ms = self.c.rank("mortal_strike") and self.c.lvl["mortal_strike"]
+        ms_cost = self.c.tal("mortal_strike", "cost")
+        ww_cost = self.ab["whirlwind_cost"]
+
+        # volta para Battle Stance depois do Whirlwind
+        if self.stance != "battle" and self.stance_cd_until <= self.now and \
+                (not self.ready("whirlwind") or self.rage < ww_cost):
+            self.swap_stance("battle")
+
+        if self.gcd_ready():
+            if self.in_execute() and self.rage >= self.execute_cost():
+                return self.cast_execute()
+            if self.stance == "battle" and n >= 2 and self.c.rank("sweeping_strikes") \
+                    and self.ready("sweeping_strikes") and self.rage >= self.c.tal("sweeping_strikes", "cost"):
+                return self.cast_sweeping_strikes()
+            ww_first = n >= a["ww_before_ms_targets"]
+            if ww_first and self.try_arms_whirlwind(n):
+                return
+            if has_ms and self.ready("mortal_strike") and self.rage >= ms_cost:
+                return self.cast_mortal_strike()
+            if self.stance == "battle" and self.op_until > self.now and self.op_ready <= self.now \
+                    and self.op_target is tg and self.ready("overpower") and self.rage >= self.ab["overpower_cost"]:
+                return self.cast_overpower()
+            if not ww_first and self.try_arms_whirlwind(n):
+                return
+            if self.stance == "battle" and n <= a["rend_max_targets"] and tg.rend_ticks <= 0 \
+                    and tg.remaining(self.now) >= a["rend_min_remaining"] \
+                    and self.rage >= self.ab["rend_cost"] and not self.in_execute():
+                return self.cast_rend()
+            ms_soon = has_ms and self.cd["mortal_strike"] - self.now < 2.0
+            reserve = ms_cost if ms_soon else 0
+            if self.stance == "battle" and self.c.rank("spearing_strike") and self.ready("spearing_strike") \
+                    and self.rage >= max(a["spearing_strike_min_rage"], self.c.tal("spearing_strike", "cost") + reserve):
+                return self.cast_spearing_strike()
+            if a["use_slam"] and n <= 1 and self.slam_ok(a["slam_min_rage"] + reserve):
+                return self.cast_slam()
+        self.queue_dump(a["heroic_strike_rage"], a["cleave_rage"])
+
+    def try_arms_whirlwind(self, n) -> bool:
+        a = self.apl
+        if not self.c.lvl["whirlwind"] or n < a["ww_min_targets"] or not self.ready("whirlwind"):
+            return False
+        cost = self.ab["whirlwind_cost"]
+        if self.stance == "berserker":
+            if self.rage >= cost:
+                self.cast_whirlwind()
+                return True
+            return False
+        if self.stance_cd_until > self.now:
+            return False
+        keep = self.c.rank("tactical_mastery") * self.c.tal("tactical_mastery", "rage_kept_on_stance_swap")
+        kept = min(self.rage, keep)
+        lost = self.rage - kept
+        max_lost = a["ww_dance_max_rage_lost_multi"] if n >= 2 else a["ww_dance_max_rage_lost"]
+        if kept >= cost and lost <= max_lost:
+            self.swap_stance("berserker")
+            self.cast_whirlwind()
+            return True
+        return False
+
+    def apl_fury(self):
+        a = self.apl
+        n = self.n_alive()
+        has_bt = self.c.rank("bloodthirst") > 0
+        bt_cost = self.c.tal("bloodthirst", "cost")
+        ww_cost = self.ab["whirlwind_cost"]
+        if self.gcd_ready():
+            if self.in_execute() and self.rage >= self.execute_cost():
+                return self.cast_execute()
+            if self.c.rank("death_wish") and self.ready("death_wish") and self.rage >= self.c.tal("death_wish", "cost"):
+                return self.cast_death_wish()
+            can_ww = self.c.lvl["whirlwind"] and self.ready("whirlwind") and self.rage >= ww_cost
+            if can_ww and n >= a["ww_before_bt_targets"]:
+                return self.cast_whirlwind()
+            if has_bt and self.ready("bloodthirst") and self.rage >= bt_cost:
+                return self.cast_bloodthirst()
+            if can_ww:
+                return self.cast_whirlwind()
+            if a["use_slam"] and n <= 1 and self.slam_ok(a["slam_min_rage"]):
+                return self.cast_slam()
+        self.queue_dump(a["heroic_strike_rage"], a["cleave_rage"])
+
+
+def simulate(ctx: Context, seed: int):
+    fight = Fight(ctx, random.Random(seed))
+    dps = fight.run()
+    duration = fight.end - fight.start
+    breakdown = {k: v / duration for k, v in fight.damage.items()}
+    return dps, breakdown, dict(fight.casts), fight.rage_wasted / duration

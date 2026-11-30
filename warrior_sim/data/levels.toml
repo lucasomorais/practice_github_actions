@@ -1,0 +1,59 @@
+# Ranks de habilidades (classic 1.12), arma e equipamento por nível.
+# As duas builds usam EXATAMENTE a mesma arma e os mesmos atributos em cada nível.
+# Equipamento "típico de dungeon" (assumido) — edite com o seu gear real.
+
+[36]
+talent_points = 27
+weapon = { name = "Machado 2M genérico (nível 36)", type = "axe", min = 86, max = 130, speed = 3.5 }
+gear = { strength = 95, agility = 60, crit = 5.5, hit = 1.0, attack_power = 0 }
+heroic_strike = 58      # rank 5 (nível 32)
+cleave = 10             # rank 2 (nível 30)
+slam = 32               # rank 1 (nível 30)
+overpower = 15          # rank 2 (nível 28)
+rend = { total = 66, duration = 18 }      # rank 4 (nível 30)
+execute = { base = 200, per_rage = 6 }    # rank 2 (nível 32)
+battle_shout = 93       # rank 4 (nível 32)
+mortal_strike = 0       # talento de nível 40
+whirlwind = true        # treinável no 36
+
+[46]
+talent_points = 37
+weapon = { name = "Machado 2M genérico (nível 46)", type = "axe", min = 112, max = 169, speed = 3.6 }
+gear = { strength = 130, agility = 80, crit = 7.0, hit = 2.0, attack_power = 20 }
+heroic_strike = 80      # rank 6 (nível 40)
+cleave = 18             # rank 3 (nível 40)
+slam = 68               # rank 3 (nível 46)
+overpower = 25          # rank 3 (nível 44)
+rend = { total = 98, duration = 21 }      # rank 5 (nível 40)
+execute = { base = 325, per_rage = 9 }    # rank 3 (nível 40)
+battle_shout = 138      # rank 5 (nível 42)
+mortal_strike = 85      # rank 1 (nível 40)
+whirlwind = true
+
+[54]
+talent_points = 45
+weapon = { name = "Machado 2M genérico (nível 54)", type = "axe", min = 136, max = 205, speed = 3.7 }
+gear = { strength = 170, agility = 100, crit = 9.0, hit = 3.0, attack_power = 40 }
+heroic_strike = 111     # rank 7 (nível 48)
+cleave = 32             # rank 4 (nível 50)
+slam = 87               # rank 4 (nível 54)
+overpower = 25          # rank 3 (nível 44)
+rend = { total = 126, duration = 21 }     # rank 6 (nível 50)
+execute = { base = 450, per_rage = 12 }   # rank 4 (nível 48)
+battle_shout = 193      # rank 6 (nível 52)
+mortal_strike = 135     # rank 3 (nível 54)
+whirlwind = true
+
+[60]
+talent_points = 51
+weapon = { name = "Machado 2M genérico (nível 60, tipo Arcanite Reaper)", type = "axe", min = 153, max = 256, speed = 3.8 }
+gear = { strength = 260, agility = 150, crit = 13.0, hit = 6.0, attack_power = 120 }
+heroic_strike = 138     # rank 8 (nível 56)
+cleave = 50             # rank 5 (nível 60)
+slam = 87               # rank 4 (nível 54)
+overpower = 35          # rank 4 (nível 60)
+rend = { total = 147, duration = 21 }     # rank 7 (nível 60)
+execute = { base = 600, per_rage = 15 }   # rank 5 (nível 56)
+battle_shout = 232      # rank 7 (nível 60)
+mortal_strike = 160     # rank 4 (nível 60)
+whirlwind = true

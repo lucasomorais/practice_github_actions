@@ -1,0 +1,77 @@
+name: Warrior Sim (Arms x Fury 2M)
+
+on:
+  push:
+    paths:
+      - "warrior_sim/**"
+      - ".github/workflows/warrior-sim.yml"
+  workflow_dispatch:
+    inputs:
+      iterations:
+        description: "Lutas por combinação"
+        default: "5000"
+        required: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: pytest warrior_sim -q
+
+  simulate:
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        level: [36, 46, 54, 60]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Simular nível ${{ matrix.level }}
+        run: |
+          python -m warrior_sim.run \
+            --levels ${{ matrix.level }} \
+            --iterations ${{ github.event.inputs.iterations || '2000' }} \
+            --out out/level_${{ matrix.level }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: level-${{ matrix.level }}
+          path: out/
+
+  report:
+    needs: simulate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Juntar níveis e gerar relatório
+        run: |
+          python - <<'EOF'
+          import json, glob
+          results = []
+          for f in sorted(glob.glob("out/level_*.json")):
+              results += json.load(open(f))["results"]
+          json.dump({"elapsed_s": 0, "results": results}, open("out/all.json", "w"), ensure_ascii=False)
+          EOF
+          python -m warrior_sim.report out/all.json > out/RELATORIO.md
+          cat out/RELATORIO.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relatorio
+          path: |
+            out/RELATORIO.md
+            out/all.json

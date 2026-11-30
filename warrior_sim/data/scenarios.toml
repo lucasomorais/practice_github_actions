@@ -1,0 +1,67 @@
+# Cenários de luta. A vida de cada alvo cai linearmente do nascimento até a morte
+# (como o "fixed time" do SimulationCraft), então a fase de Execute (<20%) acontece
+# nos últimos 20% da vida de cada mob. Tempos de morte variam aleatoriamente
+# (+/- jitter) a cada luta, simulando o resto do grupo batendo junto.
+#
+# level_offset: nível do alvo em relação ao jogador.
+# boss = true: no nível 60 vira boss de raide nível 63 (+3) com 3731 de armadura.
+# long_cooldowns = true: cooldowns longos (Death Wish, 3 min) disponíveis no pull.
+#   Em trash (pulls a cada ~1 min) eles ficam desligados para não inflar o resultado.
+# O alvo principal é sempre o que vai morrer primeiro (o foco do grupo).
+
+[boss]
+nome = "1 alvo — boss (2 min)"
+long_cooldowns = true
+targets = [
+  { spawn = 0, death = 120, jitter = 0, level_offset = 2, boss = true },
+]
+
+[mob1]
+nome = "1 mob (trash, ~25s)"
+targets = [
+  { spawn = 0, death = 25, jitter = 5, level_offset = 1 },
+]
+
+[mob2]
+nome = "2 mobs (~30s)"
+targets = [
+  { spawn = 0, death = 24, jitter = 5, level_offset = 1 },
+  { spawn = 0, death = 32, jitter = 5, level_offset = 1 },
+]
+
+[mob3]
+nome = "3 mobs (~30s)"
+targets = [
+  { spawn = 0, death = 22, jitter = 5, level_offset = 1 },
+  { spawn = 0, death = 28, jitter = 5, level_offset = 1 },
+  { spawn = 0, death = 34, jitter = 5, level_offset = 1 },
+]
+
+[mob4]
+nome = "4 mobs (~35s)"
+targets = [
+  { spawn = 0, death = 20, jitter = 5, level_offset = 1 },
+  { spawn = 0, death = 26, jitter = 5, level_offset = 1 },
+  { spawn = 0, death = 32, jitter = 5, level_offset = 1 },
+  { spawn = 0, death = 38, jitter = 5, level_offset = 1 },
+]
+
+[mob6]
+nome = "6 mobs (~40s)"
+targets = [
+  { spawn = 0, death = 20, jitter = 5, level_offset = 1 },
+  { spawn = 0, death = 25, jitter = 5, level_offset = 1 },
+  { spawn = 0, death = 30, jitter = 5, level_offset = 1 },
+  { spawn = 0, death = 34, jitter = 5, level_offset = 1 },
+  { spawn = 0, death = 38, jitter = 5, level_offset = 1 },
+  { spawn = 0, death = 42, jitter = 5, level_offset = 1 },
+]
+
+[boss_adds]
+nome = "Boss + 2 adds (2 min, adds 30s–55s)"
+long_cooldowns = true
+targets = [
+  { spawn = 0, death = 120, jitter = 0, level_offset = 2, boss = true },
+  { spawn = 30, death = 55, jitter = 5, level_offset = 1 },
+  { spawn = 30, death = 55, jitter = 5, level_offset = 1 },
+]

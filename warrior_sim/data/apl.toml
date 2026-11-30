@@ -1,0 +1,34 @@
+# Prioridades/limiares de rotação (APL). Ajuste para testar estilos de jogo.
+# Os valores abaixo foram escolhidos testando variações (ver README): cada build
+# usa a variante que deu mais DPS nos cenários de referência, para a comparação
+# ser justa (nenhuma das duas com rotação "ruim").
+
+[arms]
+# Dança de stance para Whirlwind (Battle -> Berserker -> Battle).
+# Em alvo único não compensa (perde rage/GCD); a partir de 2 alvos sim.
+ww_min_targets = 2
+# Máximo de rage desperdiçada na troca de stance (Tactical Mastery guarda 5/ponto).
+ww_dance_max_rage_lost = 5
+ww_dance_max_rage_lost_multi = 15
+# Com 2+ alvos, Whirlwind passa na frente do Mortal Strike.
+ww_before_ms_targets = 2
+heroic_strike_rage = 60
+cleave_rage = 40
+# Slam só logo após um swing branco, e mantendo rage para o Mortal Strike.
+use_slam = true
+slam_min_rage = 15
+# Só aplica Rend se o alvo ainda vive pelo menos isso (segundos)...
+rend_min_remaining = 9
+# ...e se não houver mais alvos que isso (em AoE grande não vale o GCD).
+rend_max_targets = 3
+spearing_strike_min_rage = 10
+
+[fury_2h]
+# Whirlwind (com Improved Whirlwind) rende mais dano por rage que Bloodthirst,
+# então vem primeiro já com 1 alvo.
+ww_before_bt_targets = 1
+# Heroic Strike custa a rage do swing branco também: só como "dreno" de excesso.
+heroic_strike_rage = 90
+cleave_rage = 40
+use_slam = true
+slam_min_rage = 30

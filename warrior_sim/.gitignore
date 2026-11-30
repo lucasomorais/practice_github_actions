@@ -1,0 +1,3 @@
+__pycache__/
+results/results_*.json
+results/results_*.md

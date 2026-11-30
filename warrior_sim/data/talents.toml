@@ -1,0 +1,209 @@
+# Talentos usados pelas builds. Valores são POR RANK.
+# modeled = false  -> o ponto conta para o total mas não muda a simulação:
+#   unknown = true  -> talento novo/alterado do Forever cujo efeito ainda não sabemos
+#                      (pode valer DPS de verdade — o relatório mostra quanto precisaria valer);
+#   sem unknown     -> utilidade sem efeito de DPS.
+# fonte: classic | forever-beta | assumido   (veja mechanics.toml)
+
+# ---------------- ARMS ----------------
+[improved_heroic_strike]
+tree = "arms"
+max = 3
+heroic_strike_cost_reduction = 1
+fonte = "classic"
+
+[improved_rend]
+tree = "arms"
+max = 3
+# 15% / 25% / 35% de bônus no Rend
+rend_bonus_by_rank = [0.15, 0.25, 0.35]
+fonte = "classic"
+
+[tactical_mastery]
+tree = "arms"
+max = 5
+rage_kept_on_stance_swap = 5
+fonte = "classic"
+
+[improved_overpower]
+tree = "arms"
+max = 2
+overpower_crit = 25.0
+fonte = "classic"
+
+[anger_management]
+tree = "arms"
+max = 1
+rage_per_3s = 1
+fonte = "classic"
+
+[deep_wounds]
+tree = "arms"
+max = 3
+# fração do dano médio da arma (com AP) aplicada como sangramento em 12s
+weapon_fraction = 0.2
+fonte = "classic"
+
+[spearing_strike]
+tree = "arms"
+max = 1
+# forever-beta: fontes divergem entre 40% e 75% do dano da arma. Custo assumido.
+weapon_fraction = 0.75
+cooldown = 20
+cost = 10
+fonte = "forever-beta (dano conflitante, custo assumido)"
+
+[two_handed_weapon_specialization]
+tree = "arms"
+max = 3
+# Forever reduziu para 3 ranks (classic: 5 x 1%). Assumido 2% por rank.
+damage = 0.02
+fonte = "assumido"
+
+[sweeping_strikes]
+tree = "arms"
+max = 1
+charges = 5
+cooldown = 30
+cost = 30
+# forever-beta (hotfix 10/nov): mantém as cargas se não há segundo alvo.
+keeps_charges_without_target = true
+# classic: o golpe extra copia o dano do Execute (interação famosa do Classic).
+copies_execute = true
+fonte = "classic + forever-beta"
+
+[bloodthrill]
+tree = "arms"
+max = 2
+# forever-beta: ataques de mão principal num alvo com Rend têm chance de liberar Overpower.
+# Fontes dizem 10% ou 20%; assumido 10% por rank (20% com 2/2).
+overpower_proc_chance = 0.10
+fonte = "forever-beta (chance conflitante)"
+
+[weaponmaster]
+tree = "arms"
+max = 5
+# forever-beta: substitui as especializações de arma. Machado/Polearm: crit.
+# Fontes dizem 1% ou 5%; assumido 1% por rank (5% com 5/5), igual Axe Spec do classic.
+axe_crit = 1.0
+# Espada: chance de swing extra (assumido igual Sword Spec do classic).
+sword_extra_attack = 0.01
+fonte = "forever-beta (valor conflitante)"
+
+[improved_slam]
+tree = "arms"
+max = 2
+# Forever moveu Improved Slam para Arms com 2 ranks. Assumido -0.25s de cast por rank.
+cast_reduction = 0.25
+fonte = "assumido"
+
+[impale]
+tree = "arms"
+max = 2
+ability_crit_damage = 0.10
+fonte = "classic"
+
+[mortal_strike]
+tree = "arms"
+max = 1
+cost = 30
+cooldown = 6
+fonte = "classic"
+
+[arms_utility]
+tree = "arms"
+max = 5
+modeled = false
+descricao = "Pontos sem efeito de DPS (Improved Charge, Deflection, etc.)"
+fonte = "-"
+
+# ---------------- FURY ----------------
+[cruelty]
+tree = "fury"
+max = 5
+crit = 1.0
+fonte = "classic"
+
+[unbridled_wrath]
+tree = "fury"
+max = 5
+# classic: 8% por rank de ganhar 1 rage em cada golpe branco.
+chance = 0.08
+rage = 1
+fonte = "classic"
+
+[improved_battle_shout]
+tree = "fury"
+max = 5
+bonus = 0.05
+fonte = "classic"
+
+[reckless_swings]
+tree = "fury"
+max = 1
+modeled = false
+unknown = true
+descricao = "Forever: 'mini-capstone' que dá rage extra num cooldown curto. Valores desconhecidos."
+fonte = "forever-beta (sem números)"
+
+[enrage]
+tree = "fury"
+max = 5
+modeled = false
+unknown = true
+descricao = "Classic: só procura ao RECEBER crit (quase nunca como DPS em grupo). Versão do Forever desconhecida."
+fonte = "classic / desconhecido no Forever"
+
+[death_wish]
+tree = "fury"
+max = 1
+damage = 0.20
+duration = 30
+cooldown = 180
+cost = 10
+fonte = "classic"
+
+[flurry]
+tree = "fury"
+max = 5
+haste_by_rank = [0.10, 0.15, 0.20, 0.25, 0.30]
+charges = 3
+fonte = "classic / forever-beta (30%)"
+
+[improved_whirlwind]
+tree = "fury"
+max = 2
+# forever-beta: no total, -2s de cooldown e +30% de dano no inimigo mais próximo.
+cooldown_reduction = 1.0
+closest_target_bonus = 0.15
+fonte = "forever-beta (divisão por rank assumida)"
+
+[gore_drinker]
+tree = "fury"
+max = 2
+modeled = false
+unknown = true
+descricao = "Talento novo do Forever, efeito desconhecido."
+fonte = "forever-beta (sem números)"
+
+[blood_craze]
+tree = "fury"
+max = 3
+modeled = false
+descricao = "Classic: regeneração de vida após receber crit. Sem efeito de DPS."
+fonte = "classic"
+
+[bloodthirst]
+tree = "fury"
+max = 1
+ap_fraction = 0.45
+cost = 30
+cooldown = 6
+fonte = "classic"
+
+[fury_utility]
+tree = "fury"
+max = 5
+modeled = false
+descricao = "Pontos sem efeito de DPS (Booming Voice, Piercing Howl, etc.)"
+fonte = "-"

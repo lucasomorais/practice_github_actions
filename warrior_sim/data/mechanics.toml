@@ -1,0 +1,78 @@
+# Regras globais de combate.
+# Cada valor tem uma "fonte":
+#   classic      = valor do Classic 1.12 (base do WoW Forever)
+#   forever-beta = reportado em guias/fóruns do beta do Forever (pode ter mudado)
+#   assumido     = chute fundamentado; troque quando tiver o tooltip real
+
+[rage]
+max = 100
+# forever-beta: rage normalizada pela velocidade da arma (testes da comunidade):
+# ~4.5 rage por segundo de velocidade com arma de 2 mãos, ~3.5 com 1 mão.
+per_weapon_second_2h = 4.5
+# forever-beta (conflitante): Icy Veins diz que crit de auto-attack NÃO dá rage extra;
+# outras fontes falam em +75%/+100%. 1.0 = sem bônus.
+white_crit_multiplier = 1.0
+# classic: HS/Cleave substituem o swing branco e não geram rage do swing.
+on_next_swing_generates_rage = false
+# classic: % de rage devolvida quando um golpe amarelo erra/é esquivado.
+miss_refund_fraction = 0.8
+
+[timing]
+gcd = 1.5
+stance_cooldown = 1.0
+# Tempo de reação do jogador para procs (Overpower etc.), em segundos.
+reaction_time = 0.25
+# Atraso para trocar de alvo quando o alvo atual morre.
+retarget_delay = 0.5
+# Slam só é usado se o último swing foi há no máximo este tempo (slam weaving).
+slam_weave_window = 0.35
+
+[attack_table]
+# classic: tabela contra mobs de nível maior.
+# Diferença de skill d = 5 * (nível_mob - nível_jogador).
+base_miss = 5.0
+base_dodge = 5.0
+# miss: 5% + 0.1%*d até d=10; acima disso +0.4% por ponto (boss +3 => 8%).
+# Contra +3, o primeiro 1% de hit é ignorado (hit suppression).
+# glancing (só ataques brancos): 10% + 10% por nível de diferença (mob >= nível do jogador).
+glancing_base = 10.0
+glancing_per_level = 10.0
+# Supressão de crit: 0.04% por ponto de skill + 1.8% extra contra nível +3.
+crit_suppression_per_skill = 0.04
+crit_suppression_boss_aura = 1.8
+crit_damage = 2.0
+
+[armor]
+# Mitigação: armor / (armor + 400 + 85*nível) para nível < 60,
+#            armor / (armor + 467.5*nível - 22167.5) para nível >= 60.
+# Armadura dos mobs (assumido, curva aproximada do Classic): 20*L + 0.5*L^2
+linear = 20.0
+quadratic = 0.5
+# Boss de raide nível 63 (classic, valor comum).
+boss63_armor = 3731
+
+[normalization]
+# classic: ataques instantâneos usam velocidade normalizada (2 mãos = 3.3).
+two_hand_speed = 3.3
+
+[stance]
+# classic: Berserker Stance +3% crit.
+berserker_crit = 3.0
+
+[abilities]
+# classic: Whirlwind acerta até 4 alvos. Um guia do Forever fala em 8+ (conflitante).
+whirlwind_max_targets = 4
+whirlwind_cost = 25
+whirlwind_cooldown = 10
+heroic_strike_cost = 15
+cleave_cost = 20
+slam_cost = 15
+slam_cast = 1.5
+overpower_cost = 5
+overpower_cooldown = 5
+overpower_window = 5
+rend_cost = 10
+execute_cost = 15
+bloodrage_instant = 10
+bloodrage_over_time = 10
+bloodrage_cooldown = 60
