@@ -1,8 +1,17 @@
-# Simulador de Warrior — WoW Forever (Arms 2M x Fury 2M)
+# Simulador de Warrior — WoW Forever (Arms x Fury 2M x Fury 2M híbrida)
 
-Simulador Monte Carlo por eventos, em Python puro (sem dependências), que compara uma
-build padrão de **Arms** e uma de **Fury com arma de 2 mãos** usando **a mesma arma e o
-mesmo equipamento** nos níveis **36, 46, 54 e 60**, em vários cenários:
+Simulador Monte Carlo por eventos, em Python puro (sem dependências), que compara três
+builds com **arma de 2 mãos** usando **a mesma arma e o mesmo equipamento** nos níveis
+**36, 46, 54 e 60**, em vários cenários:
+
+| Build | No 60 | Ideia |
+|---|---|---|
+| Arms | 31/20/0 | Mortal Strike, Bloodthrill + Overpower, Improved Slam, Weaponmaster |
+| Fury 2M | 20/31/0 | Bloodthirst, Improved Whirlwind, Flurry, Improved Berserker Rage |
+| Fury 2M híbrida | 23/28/0 | Sem Bloodthirst; pega Sweeping Strikes e Bloodthrill e dança de stance |
+
+Os talentos de cada build estão em `data/builds.toml` como ordem de pontos (o simulador
+usa os primeiros `nível - 9` pontos em cada nível).
 
 | Cenário | O que representa |
 |---|---|
@@ -10,8 +19,9 @@ mesmo equipamento** nos níveis **36, 46, 54 e 60**, em vários cenários:
 | 1, 2, 3, 4, 6 mobs | pulls de trash; os mobs morrem em tempos diferentes (o grupo foca um por vez) |
 | Boss + 2 adds | boss de 2 min com 2 adds entre 30s e 55s |
 
-Resultados: [`results/resultados.md`](results/resultados.md) (10.000 lutas por combinação) e
-[`results/sensibilidade.json`](results/sensibilidade.json).
+Resultados: [`results/resultados.md`](results/resultados.md) (10.000 lutas por combinação),
+[`results/sensibilidade.md`](results/sensibilidade.md) e [`results/extras.md`](results/extras.md)
+(peso dos atributos e velocidade da arma).
 
 ## Como rodar
 
@@ -20,6 +30,7 @@ python -m warrior_sim.run                          # matriz completa, 2000 lutas
 python -m warrior_sim.run --iterations 10000 --out warrior_sim/results/resultados.json
 python -m warrior_sim.run --levels 60 --scenarios boss mob4
 python -m warrior_sim.sensitivity --levels 46 60   # a conclusão muda se uma suposição estiver errada?
+python -m warrior_sim.extras                       # peso dos atributos e velocidade da arma (nível 60)
 pytest warrior_sim -q
 ```
 
@@ -29,17 +40,23 @@ Dá para rodar na mão em *Actions → Warrior Sim → Run workflow* escolhendo 
 
 ## O que é simulado
 
-- Swing timer, GCD de 1,5s, Slam que reinicia o swing, fila de Heroic Strike/Cleave.
+- Swing timer, GCD de 1,5s, Slam (reinicia o swing sem Improved Slam), fila de Heroic Strike/Cleave.
 - **Rage normalizada do Forever**: ~4,5 de rage por segundo de velocidade da arma (2M),
   sem bônus em crit branco (valores medidos pela comunidade no beta).
+- **Mudanças do Forever**: Slam com 15s de cooldown (Improved Slam: -0,25s de cast/GCD e
+  -2,5s de cooldown por rank, sem atrasar o swing); Tactical Mastery base guardando 10 de
+  rage (+5 por rank do talento); Unbridled Wrath 12%/rank com 1 de rage; Reckless Swings
+  (+5 de rage nos próximos 4 golpes, 15s); Improved Berserker Rage (+5/10 de rage, 30s);
+  Improved Execute (-3/-5); Bloodthirst 45% do AP + bônus por rank; Flurry com 3 ranks.
 - Tabela de ataque do Classic: miss, dodge, glancing (40% contra +3), supressão de crit, armadura.
-- Stances com Tactical Mastery (Arms dança para Whirlwind e volta para Battle).
+- Stances com Tactical Mastery: Arms dança para Whirlwind e volta para Battle; a híbrida
+  mora em Berserker e dança para Battle para Sweeping Strikes, Rend e Overpower.
 - Flurry, Deep Wounds, Rend, Overpower (dodge + **Bloodthrill**), **Sweeping Strikes**,
   Whirlwind (até 4 alvos, **Improved Whirlwind**), Cleave, Execute, Bloodrage, Death Wish,
-  Anger Management, Unbridled Wrath, **Weaponmaster**, **Spearing Strike**.
+  Anger Management, Unbridled Wrath, **Weaponmaster**, **Reckless Swings**, Berserker Rage.
 - A vida de cada alvo cai linearmente até o tempo de morte dele (como o "fixed time" do
   SimulationCraft), então a fase de Execute acontece naturalmente.
-- As duas builds usam a mesma semente aleatória por cenário, então os mobs morrem nos
+- Todas as builds usam a mesma semente aleatória por cenário, então os mobs morrem nos
   mesmos tempos e a diferença entre elas fica mais precisa.
 
 ## O que você deve saber antes de confiar nos números
@@ -48,10 +65,20 @@ Dá para rodar na mão em *Actions → Warrior Sim → Run workflow* escolhendo 
    raide, consumíveis nem gear BiS. Use os números para **comparar** as builds.
 2. Vários valores do Forever vêm do beta e os guias discordam entre si. Cada valor em
    `data/*.toml` tem uma `fonte` (`classic`, `forever-beta` ou `assumido`).
-3. **7 pontos da Fury 2M não têm efeito simulado** (Enrage 5, Reckless Swings 1,
-   Gore Drinker 1): são talentos novos ou alterados do Forever e o efeito ainda é
-   desconhecido. O relatório mostra quanto eles precisariam render para a Fury empatar.
+3. Blood Craze e Gore Drinker curam e não mudam o DPS: valem para upar sozinho, que
+   este simulador ainda não mede.
 4. Não há rage por dano recebido (o tank segura os mobs).
+
+## Como validar a precisão
+
+1. **Tooltips**: confira no jogo os valores marcados como `forever-beta` ou `assumido`
+   em `data/talents.toml` e `data/mechanics.toml`.
+2. **Boneco de treino + combat log**: `/combatlog`, 5 minutos por build. Compare rage por
+   swing, taxa de crit/glancing/dodge, procs de Overpower e casts por minuto com a saída
+   do simulador (`casts_per_fight` e `breakdown` em `results/resultados.json`).
+3. **MythicSim**: mesma build e gear, sem buffs, alvo único. Diferença acima de 2–3%
+   indica uma regra diferente.
+4. **Warcraft Logs**: porcentagem de dano por habilidade de jogadores com build parecida.
 
 ## Como mudar as coisas
 
@@ -64,6 +91,6 @@ Dá para rodar na mão em *Actions → Warrior Sim → Run workflow* escolhendo 
 | Cenários (quantidade de mobs, tempos de morte) | `data/scenarios.toml` |
 | Prioridades da rotação | `data/apl.toml` |
 
-Para incluir o efeito de um talento ainda desconhecido, coloque os números em
+Para mudar o efeito de um talento, coloque os números em
 `data/talents.toml` e implemente o efeito em `engine.py`. Os pontos de entrada são
 `on_crit`, `physical` e `ev_swing`.

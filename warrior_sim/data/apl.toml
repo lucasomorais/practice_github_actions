@@ -1,7 +1,7 @@
 # Prioridades/limiares de rotação (APL). Ajuste para testar estilos de jogo.
-# Os valores abaixo foram escolhidos testando variações (ver README): cada build
-# usa a variante que deu mais DPS nos cenários de referência, para a comparação
-# ser justa (nenhuma das duas com rotação "ruim").
+# Os valores abaixo foram escolhidos testando variações: cada build usa a variante
+# que deu mais DPS nos cenários de referência, para a comparação ser justa
+# (nenhuma build com rotação "ruim").
 
 [arms]
 # Dança de stance para Whirlwind (Battle -> Berserker -> Battle).
@@ -12,11 +12,12 @@ ww_dance_max_rage_lost = 5
 ww_dance_max_rage_lost_multi = 15
 # Com 2+ alvos, Whirlwind passa na frente do Mortal Strike.
 ww_before_ms_targets = 2
-heroic_strike_rage = 60
+heroic_strike_rage = 80
 cleave_rage = 40
-# Slam só logo após um swing branco, e mantendo rage para o Mortal Strike.
+# Slam (com cooldown no Forever e 1s de cast com Improved Slam): usar sempre que
+# pronto, mantendo rage para o Mortal Strike se ele estiver quase pronto.
 use_slam = true
-slam_min_rage = 15
+slam_min_rage = 0
 # Só aplica Rend se o alvo ainda vive pelo menos isso (segundos)...
 rend_min_remaining = 9
 # ...e se não houver mais alvos que isso (em AoE grande não vale o GCD).
@@ -32,3 +33,17 @@ heroic_strike_rage = 90
 cleave_rage = 40
 use_slam = true
 slam_min_rage = 30
+
+[fury_2h_hibrida]
+# Mora em Berserker; troca para Battle só para Sweeping Strikes (2+ alvos),
+# Rend (para o Bloodthrill) e Overpower, e volta antes do Whirlwind ficar pronto.
+# Rage que aceita perder na troca (Tactical Mastery guarda 25). Testes mostraram
+# que dançar sempre que há algo para fazer em Battle Stance compensa.
+dance_max_rage_lost = 60
+ww_before_bt_targets = 1
+heroic_strike_rage = 90
+cleave_rage = 40
+use_slam = true
+slam_min_rage = 15
+rend_min_remaining = 9
+rend_max_targets = 2

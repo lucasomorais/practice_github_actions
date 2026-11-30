@@ -1,0 +1,232 @@
+{
+ "iterations": 6000,
+ "level": 60,
+ "scenarios": [
+  "boss",
+  "mob4"
+ ],
+ "builds": {
+  "arms": "Arms 31/20/0",
+  "fury_2h": "Fury 2M 20/31/0",
+  "fury_2h_hibrida": "Fury 2M híbrida 23/28/0"
+ },
+ "weights": {
+  "arms": {
+   "boss": {
+    "ap": {
+     "dps_gain": 5.480020896739234,
+     "ap_equivalent": 50.0,
+     "label": "+50 de Attack Power"
+    },
+    "crit": {
+     "dps_gain": 2.45952696862895,
+     "ap_equivalent": 22.440853921674254,
+     "label": "+1% de crit"
+    },
+    "hit": {
+     "dps_gain": 3.4674796237861187,
+     "ap_equivalent": 31.637467165949737,
+     "label": "+1% de hit"
+    },
+    "wdps": {
+     "dps_gain": 8.10194310097495,
+     "ap_equivalent": 73.92255662561281,
+     "label": "+5 de DPS da arma"
+    }
+   },
+   "mob4": {
+    "ap": {
+     "dps_gain": 7.499781190029694,
+     "ap_equivalent": 50.00000000000001,
+     "label": "+50 de Attack Power"
+    },
+    "crit": {
+     "dps_gain": 4.116987008584431,
+     "ap_equivalent": 27.447380825307324,
+     "label": "+1% de crit"
+    },
+    "hit": {
+     "dps_gain": 0.0,
+     "ap_equivalent": 0.0,
+     "label": "+1% de hit"
+    },
+    "wdps": {
+     "dps_gain": 11.092314198817746,
+     "ap_equivalent": 73.95091881856509,
+     "label": "+5 de DPS da arma"
+    }
+   }
+  },
+  "fury_2h": {
+   "boss": {
+    "ap": {
+     "dps_gain": 6.110437047623577,
+     "ap_equivalent": 50.0,
+     "label": "+50 de Attack Power"
+    },
+    "crit": {
+     "dps_gain": 3.9903607148986566,
+     "ap_equivalent": 32.65200740796893,
+     "label": "+1% de crit"
+    },
+    "hit": {
+     "dps_gain": 2.8292606431326703,
+     "ap_equivalent": 23.151049761923364,
+     "label": "+1% de hit"
+    },
+    "wdps": {
+     "dps_gain": 6.473628411006956,
+     "ap_equivalent": 52.97189350412037,
+     "label": "+5 de DPS da arma"
+    }
+   },
+   "mob4": {
+    "ap": {
+     "dps_gain": 8.08577718383367,
+     "ap_equivalent": 50.0,
+     "label": "+50 de Attack Power"
+    },
+    "crit": {
+     "dps_gain": 5.4889981838192625,
+     "ap_equivalent": 33.94230424005322,
+     "label": "+1% de crit"
+    },
+    "hit": {
+     "dps_gain": 0.0,
+     "ap_equivalent": 0.0,
+     "label": "+1% de hit"
+    },
+    "wdps": {
+     "dps_gain": 10.835259482671233,
+     "ap_equivalent": 67.00196676415194,
+     "label": "+5 de DPS da arma"
+    }
+   }
+  },
+  "fury_2h_hibrida": {
+   "boss": {
+    "ap": {
+     "dps_gain": 5.438585818430653,
+     "ap_equivalent": 50.0,
+     "label": "+50 de Attack Power"
+    },
+    "crit": {
+     "dps_gain": 2.719956990187569,
+     "ap_equivalent": 25.006105272532356,
+     "label": "+1% de crit"
+    },
+    "hit": {
+     "dps_gain": 2.9609330237838947,
+     "ap_equivalent": 27.22153444512801,
+     "label": "+1% de hit"
+    },
+    "wdps": {
+     "dps_gain": 8.051479955676058,
+     "ap_equivalent": 74.02181582196101,
+     "label": "+5 de DPS da arma"
+    }
+   },
+   "mob4": {
+    "ap": {
+     "dps_gain": 8.178013824486072,
+     "ap_equivalent": 50.0,
+     "label": "+50 de Attack Power"
+    },
+    "crit": {
+     "dps_gain": 5.219495408623004,
+     "ap_equivalent": 31.911754618188183,
+     "label": "+1% de crit"
+    },
+    "hit": {
+     "dps_gain": 0.0,
+     "ap_equivalent": 0.0,
+     "label": "+1% de hit"
+    },
+    "wdps": {
+     "dps_gain": 12.179802332355848,
+     "ap_equivalent": 74.4667506912735,
+     "label": "+5 de DPS da arma"
+    }
+   }
+  }
+ },
+ "speeds": [
+  2.9,
+  3.3,
+  3.6,
+  3.8,
+  4.0
+ ],
+ "speed_dps": {
+  "2.9": {
+   "arms": {
+    "boss": 258.91023865505935,
+    "mob4": 373.78291868667554
+   },
+   "fury_2h": {
+    "boss": 243.3961990720944,
+    "mob4": 432.18995821200065
+   },
+   "fury_2h_hibrida": {
+    "boss": 248.49657168257838,
+    "mob4": 442.7275331848266
+   }
+  },
+  "3.3": {
+   "arms": {
+    "boss": 262.3698751359881,
+    "mob4": 377.3236001991893
+   },
+   "fury_2h": {
+    "boss": 242.84202238871197,
+    "mob4": 428.32145521666655
+   },
+   "fury_2h_hibrida": {
+    "boss": 248.93395564026588,
+    "mob4": 441.94884405562055
+   }
+  },
+  "3.6": {
+   "arms": {
+    "boss": 263.5341842225577,
+    "mob4": 377.47607442883674
+   },
+   "fury_2h": {
+    "boss": 243.5740859798691,
+    "mob4": 427.33691866970025
+   },
+   "fury_2h_hibrida": {
+    "boss": 251.05655306826995,
+    "mob4": 443.5687147680762
+   }
+  },
+  "3.8": {
+   "arms": {
+    "boss": 265.9747389949063,
+    "mob4": 388.6380915144579
+   },
+   "fury_2h": {
+    "boss": 244.21052954729015,
+    "mob4": 428.1916855227977
+   },
+   "fury_2h_hibrida": {
+    "boss": 253.36630119877387,
+    "mob4": 448.533928879469
+   }
+  },
+  "4.0": {
+   "arms": {
+    "boss": 263.86753725915656,
+    "mob4": 388.96759312416145
+   },
+   "fury_2h": {
+    "boss": 246.16961410307158,
+    "mob4": 433.59615573052304
+   },
+   "fury_2h_hibrida": {
+    "boss": 253.43108124512307,
+    "mob4": 456.4577224847776
+   }
+  }
+ }
+}

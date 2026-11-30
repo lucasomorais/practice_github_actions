@@ -58,6 +58,8 @@ two_hand_speed = 3.3
 [stance]
 # classic: Berserker Stance +3% crit.
 berserker_crit = 3.0
+# forever: Tactical Mastery virou habilidade base (guarda 10 de rage); o talento soma +5/rank.
+rage_kept_base = 10
 
 [abilities]
 # classic: Whirlwind acerta até 4 alvos. Um guia do Forever fala em 8+ (conflitante).
@@ -68,6 +70,8 @@ heroic_strike_cost = 15
 cleave_cost = 20
 slam_cost = 15
 slam_cast = 1.5
+# forever: Slam tem 15s de cooldown (voltou de 18s para 15s em 2/nov).
+slam_cooldown = 15
 overpower_cost = 5
 overpower_cooldown = 5
 overpower_window = 5
@@ -76,3 +80,5 @@ execute_cost = 15
 bloodrage_instant = 10
 bloodrage_over_time = 10
 bloodrage_cooldown = 60
+# forever: Berserker Rage no nível 30, 30s de cooldown; só gera rage com o talento.
+berserker_rage_cooldown = 30

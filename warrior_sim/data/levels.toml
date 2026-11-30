@@ -1,4 +1,5 @@
-# Ranks de habilidades (classic 1.12), arma e equipamento por nível.
+# Ranks de habilidades (ranks do Classic; Bloodthirst com os valores do Forever),
+# arma e equipamento por nível.
 # As duas builds usam EXATAMENTE a mesma arma e os mesmos atributos em cada nível.
 # Equipamento "típico de dungeon" (assumido) — edite com o seu gear real.
 
@@ -14,6 +15,7 @@ rend = { total = 66, duration = 18 }      # rank 4 (nível 30)
 execute = { base = 200, per_rage = 6 }    # rank 2 (nível 32)
 battle_shout = 93       # rank 4 (nível 32)
 mortal_strike = 0       # talento de nível 40
+bloodthirst = 0         # talento de nível 40
 whirlwind = true        # treinável no 36
 
 [46]
@@ -28,6 +30,7 @@ rend = { total = 98, duration = 21 }      # rank 5 (nível 40)
 execute = { base = 325, per_rage = 9 }    # rank 3 (nível 40)
 battle_shout = 138      # rank 5 (nível 42)
 mortal_strike = 85      # rank 1 (nível 40)
+bloodthirst = 30        # rank 1 (nível 40): 45% do AP + 30
 whirlwind = true
 
 [54]
@@ -42,6 +45,7 @@ rend = { total = 126, duration = 21 }     # rank 6 (nível 50)
 execute = { base = 450, per_rage = 12 }   # rank 4 (nível 48)
 battle_shout = 193      # rank 6 (nível 52)
 mortal_strike = 135     # rank 3 (nível 54)
+bloodthirst = 43        # rank 3 (nível 54): 45% do AP + 43
 whirlwind = true
 
 [60]
@@ -56,4 +60,5 @@ rend = { total = 147, duration = 21 }     # rank 7 (nível 60)
 execute = { base = 600, per_rage = 15 }   # rank 5 (nível 56)
 battle_shout = 232      # rank 7 (nível 60)
 mortal_strike = 160     # rank 4 (nível 60)
+bloodthirst = 48        # rank 4 (nível 60): 45% do AP + 48
 whirlwind = true

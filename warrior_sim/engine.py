@@ -93,6 +93,9 @@ class Fight:
         self.op_target: Target | None = None
         self.ss_charges = 0
         self.dw_buff_until = -1.0
+        self.rs_charges = 0
+        self.rs_until = -1.0
+        self.swing_paused = False
 
     # ------------------------------------------------------------------ eventos
     def push(self, t, kind, *payload):
@@ -227,6 +230,9 @@ class Fight:
             raw *= self.rng.uniform(tg.spec.glance_lo, tg.spec.glance_hi)
         dmg = raw * self.dmg_mult() * (1.0 - tg.spec.dr)
         self.damage[source] += dmg
+        uw = self.c.rank("unbridled_wrath")
+        if uw and self.rng.random() < uw * self.c.tal("unbridled_wrath", "chance"):
+            self.add_rage(self.c.tal("unbridled_wrath", "rage"))
         if outcome == CRIT:
             self.on_crit(tg)
         return dmg
@@ -253,7 +259,7 @@ class Fight:
         if self.flurry_haste:
             was_hasted = self.flurry > 0
             self.flurry = 3
-            if not was_hasted and not self.in_swing and self.casting_until < self.now:
+            if not was_hasted and not self.in_swing and not self.swing_paused:
                 self.retime_swing(1.0 + self.flurry_haste)
 
     def on_main_hand_landed(self, tg: Target):
@@ -324,25 +330,25 @@ class Fight:
         self.last_swing = self.now
         crit_before = self.flurry
         queued, self.queued = self.queued, None
-        got_crit = False
         if queued == "heroic_strike" and self.rage >= self.hs_cost():
-            got_crit = self.do_heroic_strike(tg)
-        elif queued == "cleave" and self.rage >= self.ab["cleave_cost"]:
-            got_crit = self.do_cleave(tg)
+            got_crit, landed = self.do_heroic_strike(tg)
+        elif queued == "cleave" and self.rage >= self.cleave_cost():
+            got_crit, landed = self.do_cleave(tg)
         else:
             out = self.roll_white(tg)
             dmg = self.physical(tg, self.weapon_damage(), out, "melee", yellow=False)
             got_crit = out == CRIT
-            if out in LANDED:
+            landed = out in LANDED
+            if landed:
                 rage = self.c.rage_per_swing
                 if got_crit:
                     rage *= self.rage_cfg["white_crit_multiplier"]
                 self.add_rage(rage)
-                uw = self.c.rank("unbridled_wrath")
-                if uw and self.rng.random() < uw * self.c.tal("unbridled_wrath", "chance"):
-                    self.add_rage(self.c.tal("unbridled_wrath", "rage"))
                 self.on_main_hand_landed(tg)
                 self.sweeping(tg, dmg)
+        if landed and self.rs_charges > 0 and self.now <= self.rs_until:
+            self.rs_charges -= 1
+            self.add_rage(self.c.tal("reckless_swings", "rage_per_swing"))
         if self.flurry_haste and not got_crit and crit_before > 0 and self.flurry > 0:
             self.flurry -= 1
         self.in_swing = False
@@ -353,7 +359,10 @@ class Fight:
         return self.ab["heroic_strike_cost"] - self.c.rank("improved_heroic_strike") * \
             self.c.tal("improved_heroic_strike", "heroic_strike_cost_reduction")
 
-    def do_heroic_strike(self, tg) -> bool:
+    def cleave_cost(self):
+        return self.ab["cleave_cost"]
+
+    def do_heroic_strike(self, tg):
         cost = self.hs_cost()
         self.rage -= cost
         self.casts["heroic_strike"] += 1
@@ -365,15 +374,16 @@ class Fight:
             self.sweeping(tg, dmg)
         else:
             self.add_rage(cost * self.rage_cfg["miss_refund_fraction"])
-        return out == CRIT
+        return out == CRIT, out in LANDED
 
-    def do_cleave(self, tg) -> bool:
-        cost = self.ab["cleave_cost"]
+    def do_cleave(self, tg):
+        cost = self.cleave_cost()
         self.rage -= cost
         self.casts["cleave"] += 1
         hits = [tg] + [t for t in sorted(self.alive_targets(), key=lambda t: t.death) if t is not tg][:1]
         crit = False
         first = 0.0
+        landed = False
         for i, t in enumerate(hits):
             out = self.roll_yellow(t)
             raw = self.weapon_damage() + self.c.lvl["cleave"]
@@ -381,25 +391,30 @@ class Fight:
             crit |= out == CRIT
             if i == 0:
                 first = dmg
-                if out in LANDED:
+                landed = out in LANDED
+                if landed:
                     self.on_main_hand_landed(t)
         self.sweeping(tg, first)
-        return crit
+        return crit, landed
 
     # ------------------------------------------------------------------ habilidades
     def ready(self, name):
         return self.cd[name] <= self.now
 
-    def use_gcd(self):
-        self.gcd_until = self.now + self.tm["gcd"]
+    def use_gcd(self, duration=None):
+        self.gcd_until = self.now + (duration if duration is not None else self.tm["gcd"])
         self.push(self.gcd_until, "wake")
 
     def set_cd(self, name, seconds):
         self.cd[name] = self.now + seconds
         self.push(self.cd[name], "wake")
 
+    def stance_keep(self):
+        return self.c.mech["stance"]["rage_kept_base"] + \
+            self.c.rank("tactical_mastery") * self.c.tal("tactical_mastery", "rage_kept_on_stance_swap")
+
     def swap_stance(self, stance):
-        keep = self.c.rank("tactical_mastery") * self.c.tal("tactical_mastery", "rage_kept_on_stance_swap")
+        keep = self.stance_keep()
         if self.rage > keep:
             self.rage_wasted += self.rage - keep
             self.rage = keep
@@ -434,7 +449,8 @@ class Fight:
         self.casts["bloodthirst"] += 1
         self.use_gcd()
         self.set_cd("bloodthirst", self.c.tal("bloodthirst", "cooldown"))
-        out = self.instant_strike("bloodthirst", self.c.attack_power * self.c.tal("bloodthirst", "ap_fraction"))
+        raw = self.c.attack_power * self.c.tal("bloodthirst", "ap_fraction") + self.c.lvl["bloodthirst"]
+        out = self.instant_strike("bloodthirst", raw)
         if out not in LANDED:
             self.add_rage(cost * self.rage_cfg["miss_refund_fraction"])
 
@@ -516,7 +532,9 @@ class Fight:
         self.dw_buff_until = self.now + self.c.tal("death_wish", "duration")
 
     def execute_cost(self):
-        return self.ab["execute_cost"]
+        rank = self.c.rank("improved_execute")
+        red = self.c.tal("improved_execute", "cost_reduction_by_rank")[rank - 1] if rank else 0
+        return self.ab["execute_cost"] - red
 
     def cast_execute(self):
         cost = self.execute_cost()
@@ -532,12 +550,17 @@ class Fight:
 
     def cast_slam(self):
         rank = self.c.rank("improved_slam")
-        cast = self.ab["slam_cast"] - rank * self.c.tal("improved_slam", "cast_reduction")
+        t = self.c.talents["improved_slam"]
+        cast = self.ab["slam_cast"] - rank * t["cast_reduction"]
         self.rage -= self.ab["slam_cost"]
         self.casts["slam"] += 1
-        self.use_gcd()
+        self.use_gcd(self.tm["gcd"] - rank * t["gcd_reduction"])
+        self.set_cd("slam", self.ab["slam_cooldown"] - rank * t["cooldown_reduction"])
         self.casting_until = self.now + cast
-        self.swing_ver += 1  # Slam pausa o auto-attack
+        if rank == 0:
+            # sem Improved Slam, o Slam pausa o auto-attack e reinicia o swing
+            self.swing_ver += 1
+            self.swing_paused = True
         self.push(self.casting_until, "slam_end")
 
     def ev_slam_end(self):
@@ -546,8 +569,10 @@ class Fight:
             out = self.instant_strike("slam", self.weapon_damage() + self.c.lvl["slam"])
             if out not in LANDED:
                 self.add_rage(self.ab["slam_cost"] * self.rage_cfg["miss_refund_fraction"])
-        haste = self.current_haste()
-        self.schedule_swing(self.now + self.c.weapon_speed / haste, haste)
+        if self.swing_paused:
+            self.swing_paused = False
+            haste = self.current_haste()
+            self.schedule_swing(self.now + self.c.weapon_speed / haste, haste)
 
     def use_bloodrage(self):
         self.casts["bloodrage"] += 1
@@ -561,14 +586,39 @@ class Fight:
             if self.now < self.retarget_until:
                 self.push(self.retarget_until, "wake")
             return
-        if self.ready("bloodrage") and self.rage <= self.rage_cfg["max"] - 20:
+        cap = self.rage_cfg["max"]
+        if self.ready("bloodrage") and self.rage <= cap - 20:
             self.use_bloodrage()
+        if self.c.rank("reckless_swings") and self.ready("reckless_swings") and self.rage <= cap - 20:
+            self.use_reckless_swings()
+        ibr = self.c.rank("improved_berserker_rage")
+        if ibr and self.stance == "berserker" and self.ready("berserker_rage") and self.c.level >= 30:
+            gain = self.c.tal("improved_berserker_rage", "rage_by_rank")[ibr - 1]
+            if self.rage <= cap - gain:
+                self.use_berserker_rage(gain)
         if self.casting_until > self.now:
             return
-        if self.c.build_key == "arms":
+        rot = self.c.rotation
+        if rot == "auto":  # híbrida com Sweeping/Bloodthrill (sem eles o config já troca para "fury")
+            rot = "fury_dance"
+        if rot == "arms":
             self.apl_arms()
+        elif rot == "fury_dance":
+            self.apl_fury_dance()
         else:
             self.apl_fury()
+
+    def use_reckless_swings(self):
+        t = self.c.talents["reckless_swings"]
+        self.casts["reckless_swings"] += 1
+        self.set_cd("reckless_swings", t["cooldown"])
+        self.rs_charges = t["swings"]
+        self.rs_until = self.now + t["duration"]
+
+    def use_berserker_rage(self, gain):
+        self.casts["berserker_rage"] += 1
+        self.set_cd("berserker_rage", self.ab["berserker_rage_cooldown"])
+        self.add_rage(gain)
 
     def gcd_ready(self):
         return self.gcd_until <= self.now and self.casting_until <= self.now
@@ -585,9 +635,10 @@ class Fight:
             self.queued = "heroic_strike"
 
     def slam_ok(self, min_rage):
-        if not self.c.lvl["slam"]:
+        if not self.c.lvl["slam"] or not self.ready("slam"):
             return False
-        if self.now - self.last_swing > self.tm["slam_weave_window"]:
+        # sem Improved Slam o swing reinicia: só vale logo depois de um swing
+        if not self.c.rank("improved_slam") and self.now - self.last_swing > self.tm["slam_weave_window"]:
             return False
         return self.rage >= self.ab["slam_cost"] + min_rage and self.primary.remaining(self.now) > 2.0
 
@@ -607,6 +658,8 @@ class Fight:
         if self.gcd_ready():
             if self.in_execute() and self.rage >= self.execute_cost():
                 return self.cast_execute()
+            if self.c.rank("death_wish") and self.ready("death_wish") and self.rage >= self.c.tal("death_wish", "cost"):
+                return self.cast_death_wish()
             if self.stance == "battle" and n >= 2 and self.c.rank("sweeping_strikes") \
                     and self.ready("sweeping_strikes") and self.rage >= self.c.tal("sweeping_strikes", "cost"):
                 return self.cast_sweeping_strikes()
@@ -629,7 +682,7 @@ class Fight:
             if self.stance == "battle" and self.c.rank("spearing_strike") and self.ready("spearing_strike") \
                     and self.rage >= max(a["spearing_strike_min_rage"], self.c.tal("spearing_strike", "cost") + reserve):
                 return self.cast_spearing_strike()
-            if a["use_slam"] and n <= 1 and self.slam_ok(a["slam_min_rage"] + reserve):
+            if a["use_slam"] and self.slam_ok(a["slam_min_rage"] + reserve):
                 return self.cast_slam()
         self.queue_dump(a["heroic_strike_rage"], a["cleave_rage"])
 
@@ -645,8 +698,7 @@ class Fight:
             return False
         if self.stance_cd_until > self.now:
             return False
-        keep = self.c.rank("tactical_mastery") * self.c.tal("tactical_mastery", "rage_kept_on_stance_swap")
-        kept = min(self.rage, keep)
+        kept = min(self.rage, self.stance_keep())
         lost = self.rage - kept
         max_lost = a["ww_dance_max_rage_lost_multi"] if n >= 2 else a["ww_dance_max_rage_lost"]
         if kept >= cost and lost <= max_lost:
@@ -675,6 +727,57 @@ class Fight:
                 return self.cast_whirlwind()
             if a["use_slam"] and n <= 1 and self.slam_ok(a["slam_min_rage"]):
                 return self.cast_slam()
+        self.queue_dump(a["heroic_strike_rage"], a["cleave_rage"])
+
+
+    def apl_fury_dance(self):
+        """Fury que mora em Berserker Stance e dança para Battle Stance só para
+        Sweeping Strikes, Rend (Bloodthrill) e Overpower."""
+        a = self.apl
+        n = self.n_alive()
+        tg = self.primary
+        ww_cost = self.ab["whirlwind_cost"]
+        ss_cost = self.c.tal("sweeping_strikes", "cost")
+        want_ss = self.c.rank("sweeping_strikes") and n >= 2 and self.ready("sweeping_strikes")
+        want_op = self.op_until > self.now and self.op_ready <= self.now and self.op_target is tg \
+            and self.ready("overpower")
+        want_rend = self.c.rank("bloodthrill") and n <= a["rend_max_targets"] and tg.rend_ticks <= 0 \
+            and tg.remaining(self.now) >= a["rend_min_remaining"] and not self.in_execute()
+        ww_soon = self.c.lvl["whirlwind"] and self.cd["whirlwind"] - self.now < 1.0
+
+        if self.stance == "battle":
+            if self.gcd_ready():
+                if self.in_execute() and self.rage >= self.execute_cost():
+                    return self.cast_execute()
+                if want_ss and self.rage >= ss_cost:
+                    return self.cast_sweeping_strikes()
+                if want_op and self.rage >= self.ab["overpower_cost"]:
+                    return self.cast_overpower()
+                if want_rend and self.rage >= self.ab["rend_cost"]:
+                    return self.cast_rend()
+            nothing_left = not (want_ss or want_op or want_rend)
+            if self.stance_cd_until <= self.now and (nothing_left or ww_soon):
+                self.swap_stance("berserker")
+            else:
+                self.queue_dump(a["heroic_strike_rage"], a["cleave_rage"])
+                return
+        if not self.gcd_ready():
+            self.queue_dump(a["heroic_strike_rage"], a["cleave_rage"])
+            return
+        if self.in_execute() and self.rage >= self.execute_cost():
+            return self.cast_execute()
+        if self.c.rank("death_wish") and self.ready("death_wish") and self.rage >= self.c.tal("death_wish", "cost"):
+            return self.cast_death_wish()
+        if self.c.lvl["whirlwind"] and self.ready("whirlwind") and self.rage >= ww_cost:
+            return self.cast_whirlwind()
+        lost = self.rage - min(self.rage, self.stance_keep())
+        if self.stance_cd_until <= self.now and not ww_soon and lost <= a["dance_max_rage_lost"]:
+            if (want_ss and self.rage >= ss_cost - 5) or (want_op and self.rage >= 5) or \
+                    (want_rend and self.rage >= self.ab["rend_cost"]):
+                self.swap_stance("battle")
+                return self.act()
+        if a["use_slam"] and n <= 1 and self.slam_ok(a["slam_min_rage"]):
+            return self.cast_slam()
         self.queue_dump(a["heroic_strike_rage"], a["cleave_rage"])
 
 

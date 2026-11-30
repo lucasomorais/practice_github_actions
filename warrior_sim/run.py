@@ -88,7 +88,7 @@ def main(argv=None):
     payload = {"elapsed_s": elapsed, "results": results}
     out.write_text(json.dumps(payload, indent=1, ensure_ascii=False))
     out.with_suffix(".md").write_text(markdown_report(payload, data), encoding="utf-8")
-    print(markdown_table(results))
+    print(markdown_table(results, {k: b.get("curto", b["nome"]) for k, b in data.builds.items()}))
     print(f"\n{len(jobs)} combinações x {args.iterations} lutas em {elapsed:.1f}s -> {out} (+ .md)")
 
 

@@ -112,6 +112,7 @@ class Context:
     damage_mult: float = 1.0
     yellow_crit_mult: float = 2.0
     rage_per_swing: float = 0.0
+    rotation: str = "arms"
     extra: dict = field(default_factory=dict)
 
     def rank(self, name: str) -> int:
@@ -182,4 +183,9 @@ def make_context(data: GameData, build_key: str, level: int, scenario_key: str) 
     ctx.damage_mult = 1 + ctx.rank("two_handed_weapon_specialization") * data.talents["two_handed_weapon_specialization"]["damage"]
     ctx.yellow_crit_mult = at["crit_damage"] + ctx.rank("impale") * data.talents["impale"]["ability_crit_damage"]
     ctx.rage_per_swing = mech["rage"]["per_weapon_second_2h"] * weapon["speed"]
+    ctx.rotation = build.get("rotation", build_key)
+    if ctx.rotation == "auto" and not (ctx.rank("sweeping_strikes") or ctx.rank("bloodthrill")):
+        # antes de ter as ferramentas de Battle Stance, a híbrida joga igual à build base
+        ctx.rotation = "fury"
+        ctx.apl = data.apl[build.get("fallback_apl", build_key)]
     return ctx

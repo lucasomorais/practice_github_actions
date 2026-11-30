@@ -96,7 +96,15 @@ def test_whirlwind_respects_target_cap():
 
 def test_unmodeled_talents_are_reported():
     rows = breakeven_rows(DATA)
+    # as builds atuais não usam talentos de efeito desconhecido
+    assert all(r["unknown_points"] == 0 for r in rows)
     fury60 = next(r for r in rows if r["build"] == "fury_2h" and r["level"] == 60)
-    assert fury60["unknown_points"] == 7
-    arms60 = next(r for r in rows if r["build"] == "arms" and r["level"] == 60)
-    assert arms60["unknown_points"] == 0
+    assert fury60["utility_points"] == 5  # Blood Craze 3 + Gore Drinker 2 (cura)
+
+
+def test_hybrid_matches_fury_before_it_has_battle_stance_tools():
+    # no 36 as duas builds têm os mesmos talentos: o resultado tem de ser idêntico
+    a = make_context(DATA, "fury_2h", 36, "mob4")
+    b = make_context(DATA, "fury_2h_hibrida", 36, "mob4")
+    assert a.ranks == b.ranks
+    assert simulate(a, 5)[0] == simulate(b, 5)[0]
