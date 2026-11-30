@@ -19,7 +19,7 @@ LANDED = (GLANCE, HIT, CRIT)
 
 class Target:
     __slots__ = ("idx", "spec", "spawn", "death", "rend_ticks", "rend_tick_dmg", "rend_ver",
-                 "dw_ticks", "dw_tick_dmg", "dw_ver")
+                 "dw_ticks", "dw_tick_dmg", "dw_ver", "taken")
 
     def __init__(self, idx, spec, spawn, death):
         self.idx = idx
@@ -32,11 +32,14 @@ class Target:
         self.dw_ticks = 0
         self.dw_tick_dmg = 0.0
         self.dw_ver = 0
+        self.taken = 0.0
 
     def alive(self, t: float) -> bool:
         return self.spawn <= t < self.death
 
     def health(self, t: float) -> float:
+        if self.spec.hp_pool:
+            return 1.0 - self.taken / self.spec.hp_pool
         return 1.0 - (t - self.spawn) / (self.death - self.spawn)
 
     def remaining(self, t: float) -> float:
@@ -61,12 +64,28 @@ class Fight:
 
         self.targets = []
         for i, spec in enumerate(ctx.targets):
-            j = spec.jitter
-            death = spec.death + (rng.uniform(-j, j) if j else 0.0)
-            death = max(death, spec.spawn + 5.0)
+            if spec.hp_pool:
+                death = float("inf")  # morre quando a vida acaba
+            else:
+                j = spec.jitter
+                death = spec.death + (rng.uniform(-j, j) if j else 0.0)
+                death = max(death, spec.spawn + 5.0)
             self.targets.append(Target(i, spec, spec.spawn, death))
         self.start = min(t.spawn for t in self.targets)
-        self.end = max(t.death for t in self.targets)
+        self.end = min(max(t.death for t in self.targets), self.start + 600.0)
+
+        # vida do warrior (só o cenário solo acompanha)
+        self.solo = ctx.solo
+        self.max_hp = float(ctx.solo["player_hp"]) if ctx.solo else 0.0
+        self.hp = self.max_hp
+        self.dmg_taken = 0.0
+        self.heal = defaultdict(float)
+        self.rs_cost = 0.0
+        self.enrage_until = -1.0
+        self.gd_charges = 0
+        self.bc_ver = 0
+        self.bc_ticks = 0
+        self.bc_tick = 0.0
 
         self.rage = 0.0
         self.stance = ctx.home_stance
@@ -106,9 +125,13 @@ class Fight:
         for tg in self.targets:
             if tg.spawn > self.start:
                 self.push(tg.spawn, "spawn", tg.idx)
-            self.push(tg.death, "death", tg.idx)
-            # acorda o APL quando o alvo entra na fase de Execute
-            self.push(tg.spawn + 0.8 * (tg.death - tg.spawn), "wake")
+            if tg.death != float("inf"):
+                self.push(tg.death, "death", tg.idx)
+                # acorda o APL quando o alvo entra na fase de Execute
+                self.push(tg.spawn + 0.8 * (tg.death - tg.spawn), "wake")
+        if self.solo:
+            self.rage = float(self.solo["charge_rage"])  # puxa com Charge
+            self.push(self.start + 0.5 * self.solo["mob_swing"], "mob_swing")
         self.now = self.start
         self.update_primary(initial=True)
         self.schedule_swing(self.start)
@@ -134,6 +157,15 @@ class Fight:
         if self.op_target is not None and self.op_target.idx == idx:
             self.op_until = -1.0
         self.update_primary()
+
+    def deal(self, tg: Target, amount: float, source: str):
+        self.damage[source] += amount
+        tg.taken += amount
+        if tg.spec.hp_pool and tg.taken >= tg.spec.hp_pool and tg.death > self.now:
+            tg.death = self.now
+            self.ev_death(tg.idx)
+            if all(t.death <= self.now for t in self.targets):
+                self.end = self.now
 
     def update_primary(self, initial=False):
         alive = [t for t in self.targets if t.alive(self.now)]
@@ -168,6 +200,54 @@ class Fight:
         if left > 1:
             self.push(self.now + 1.0, "bloodrage_tick", left - 1)
 
+    # ------------------------------------------------------------------ solo: o mob bate no warrior
+    def ev_mob_swing(self):
+        if self.primary is None:
+            return
+        sm, so = self.c.mech["solo"], self.solo
+        self.push(self.now + so["mob_swing"], "mob_swing")
+        if self.rng.random() * 100.0 < so["avoidance"]:
+            return
+        dmg = so["mob_dps"] * so["mob_swing"] * self.rng.uniform(0.8, 1.2)
+        crit = self.rng.random() * 100.0 < sm["mob_crit"]
+        if crit:
+            dmg *= 2.0
+        mob_level = self.primary.spec.level
+        dmg *= 1.0 - so["armor"] / (so["armor"] + 400 + 85 * mob_level)
+        if self.stance == "berserker":
+            dmg *= 1.0 + sm["berserker_damage_taken"]
+        self.hp -= dmg
+        self.dmg_taken += dmg
+        lv = self.c.level
+        conv = 0.0091107836 * lv * lv + 3.225598133 * lv + 4.2652911
+        self.add_rage(2.5 * dmg / conv * sm["rage_from_damage_factor"])
+        er = self.c.rank("enrage")
+        if er and self.rng.random() < self.c.tal("enrage", "chance"):
+            self.enrage_until = self.now + self.c.tal("enrage", "duration")
+            self.gore_trigger()
+        bc = self.c.rank("blood_craze")
+        if bc and (crit or dmg > self.c.tal("blood_craze", "big_hit_fraction") * self.max_hp):
+            total = bc * self.c.tal("blood_craze", "heal_fraction") * self.max_hp
+            self.bc_ver += 1
+            self.bc_ticks = 3
+            self.bc_tick = total / 3
+            self.push(self.now + 2.0, "bc_tick", self.bc_ver)
+
+    def ev_bc_tick(self, ver):
+        if ver != self.bc_ver or self.bc_ticks <= 0:
+            return
+        self.heal_hp(self.bc_tick, "blood_craze")
+        self.bc_ticks -= 1
+        if self.bc_ticks > 0:
+            self.push(self.now + 2.0, "bc_tick", ver)
+
+    def heal_hp(self, amount, source):
+        if not self.solo or amount <= 0:
+            return
+        eff = min(amount, self.max_hp - self.hp)
+        self.hp += eff
+        self.heal[source] += eff
+
     # ------------------------------------------------------------------ atributos
     def crit_chance(self):
         c = self.c.base_crit
@@ -179,6 +259,8 @@ class Fight:
         m = self.c.damage_mult
         if self.now < self.dw_buff_until:
             m *= 1 + self.c.tal("death_wish", "damage")
+        if self.now < self.enrage_until:
+            m *= 1 + self.c.rank("enrage") * self.c.tal("enrage", "damage")
         return m
 
     def weapon_damage(self, normalized=False):
@@ -200,6 +282,9 @@ class Fight:
         if r < s.dodge:
             return DODGE
         r -= s.dodge
+        if r < s.parry:
+            return MISS  # aparado
+        r -= s.parry
         if r < s.glance:
             return GLANCE
         r -= s.glance
@@ -215,6 +300,10 @@ class Fight:
         r -= s.miss_yellow
         if can_dodge and r < s.dodge:
             return DODGE
+        if can_dodge:
+            r -= s.dodge
+        if r < s.parry:
+            return MISS  # aparado
         if self.rng.random() * 100.0 < self.crit_chance() + bonus_crit - s.crit_supp:
             return CRIT
         return HIT
@@ -229,7 +318,10 @@ class Fight:
         elif outcome == GLANCE:
             raw *= self.rng.uniform(tg.spec.glance_lo, tg.spec.glance_hi)
         dmg = raw * self.dmg_mult() * (1.0 - tg.spec.dr)
-        self.damage[source] += dmg
+        self.deal(tg, dmg, source)
+        if self.gd_charges > 0:
+            self.gd_charges -= 1
+            self.heal_hp(self.c.rank("gore_drinker") * self.c.tal("gore_drinker", "heal_per_hit") * self.max_hp, "gore_drinker")
         uw = self.c.rank("unbridled_wrath")
         if uw and self.rng.random() < uw * self.c.tal("unbridled_wrath", "chance"):
             self.add_rage(self.c.tal("unbridled_wrath", "rage"))
@@ -276,7 +368,7 @@ class Fight:
             if not self.c.tal("sweeping_strikes", "keeps_charges_without_target"):
                 self.ss_charges -= 1
             return
-        self.damage["sweeping_strikes"] += dmg
+        self.deal(self.rng.choice(others), dmg, "sweeping_strikes")
         self.ss_charges -= 1
 
     # ------------------------------------------------------------------ sangramentos
@@ -284,7 +376,7 @@ class Fight:
         tg = self.targets[idx]
         if ver != tg.dw_ver or tg.dw_ticks <= 0 or not tg.alive(self.now):
             return
-        self.damage["deep_wounds"] += tg.dw_tick_dmg * self.dmg_mult()
+        self.deal(tg, tg.dw_tick_dmg * self.dmg_mult(), "deep_wounds")
         tg.dw_ticks -= 1
         if tg.dw_ticks > 0:
             self.push(self.now + 3.0, "dw_tick", idx, ver)
@@ -293,7 +385,7 @@ class Fight:
         tg = self.targets[idx]
         if ver != tg.rend_ver or tg.rend_ticks <= 0 or not tg.alive(self.now):
             return
-        self.damage["rend"] += tg.rend_tick_dmg * self.dmg_mult()
+        self.deal(tg, tg.rend_tick_dmg * self.dmg_mult(), "rend")
         tg.rend_ticks -= 1
         if tg.rend_ticks > 0:
             self.push(self.now + 3.0, "rend_tick", idx, ver)
@@ -449,6 +541,7 @@ class Fight:
         self.casts["bloodthirst"] += 1
         self.use_gcd()
         self.set_cd("bloodthirst", self.c.tal("bloodthirst", "cooldown"))
+        self.gore_trigger()
         raw = self.c.attack_power * self.c.tal("bloodthirst", "ap_fraction") + self.c.lvl["bloodthirst"]
         out = self.instant_strike("bloodthirst", raw)
         if out not in LANDED:
@@ -530,6 +623,7 @@ class Fight:
         self.use_gcd()
         self.set_cd("death_wish", self.c.tal("death_wish", "cooldown"))
         self.dw_buff_until = self.now + self.c.tal("death_wish", "duration")
+        self.gore_trigger()
 
     def execute_cost(self):
         rank = self.c.rank("improved_execute")
@@ -575,6 +669,7 @@ class Fight:
             self.schedule_swing(self.now + self.c.weapon_speed / haste, haste)
 
     def use_bloodrage(self):
+        self.gore_trigger()
         self.casts["bloodrage"] += 1
         self.add_rage(self.ab["bloodrage_instant"])
         self.set_cd("bloodrage", self.ab["bloodrage_cooldown"])
@@ -589,7 +684,8 @@ class Fight:
         cap = self.rage_cfg["max"]
         if self.ready("bloodrage") and self.rage <= cap - 20:
             self.use_bloodrage()
-        if self.c.rank("reckless_swings") and self.ready("reckless_swings") and self.rage <= cap - 20:
+        hp_ok = not self.solo or self.hp > self.c.mech["solo"]["reckless_hp_min"] * self.max_hp
+        if self.c.rank("reckless_swings") and self.ready("reckless_swings") and self.rage <= cap - 20 and hp_ok:
             self.use_reckless_swings()
         ibr = self.c.rank("improved_berserker_rage")
         if ibr and self.stance == "berserker" and self.ready("berserker_rage") and self.c.level >= 30:
@@ -608,14 +704,24 @@ class Fight:
         else:
             self.apl_fury()
 
+    def gore_trigger(self):
+        if self.c.rank("gore_drinker"):
+            self.gd_charges = self.c.tal("gore_drinker", "hits")
+
     def use_reckless_swings(self):
         t = self.c.talents["reckless_swings"]
+        if self.solo:
+            cost = t["health_cost_base"] * self.solo["base_hp"]
+            self.hp -= cost
+            self.rs_cost += cost
+        self.gore_trigger()
         self.casts["reckless_swings"] += 1
         self.set_cd("reckless_swings", t["cooldown"])
         self.rs_charges = t["swings"]
         self.rs_until = self.now + t["duration"]
 
     def use_berserker_rage(self, gain):
+        self.gore_trigger()
         self.casts["berserker_rage"] += 1
         self.set_cd("berserker_rage", self.ab["berserker_rage_cooldown"])
         self.add_rage(gain)
@@ -786,4 +892,10 @@ def simulate(ctx: Context, seed: int):
     dps = fight.run()
     duration = fight.end - fight.start
     breakdown = {k: v / duration for k, v in fight.damage.items()}
-    return dps, breakdown, dict(fight.casts), fight.rage_wasted / duration
+    extra = {}
+    if fight.solo:
+        extra = {"ttk": duration, "dmg_taken": fight.dmg_taken, "rs_cost": fight.rs_cost,
+                 "heal_blood_craze": fight.heal.get("blood_craze", 0.0),
+                 "heal_gore_drinker": fight.heal.get("gore_drinker", 0.0),
+                 "hp_lost": fight.max_hp - fight.hp}
+    return dps, breakdown, dict(fight.casts), fight.rage_wasted / duration, extra

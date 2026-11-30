@@ -1,3 +1,4 @@
+# Talentos conferidos contra a calculadora do Wowhead (ícones + tooltips oficiais).
 # Builds como ORDEM de pontos. Em cada nível o simulador usa os primeiros
 # (nível - 9) pontos da lista. Formato: "talento:quantidade".
 # A ordem respeita os requisitos de linha do Forever (linha N pede 5*(N-1) pontos na árvore).
@@ -26,7 +27,7 @@ order = [
   "cruelty:5",
   "unbridled_wrath:5",
   "blood_craze:3",
-  "improved_battle_shout:5",
+  "enrage:5",
   "reckless_swings:1",
   "improved_execute:1",
 ]
@@ -41,7 +42,7 @@ order = [
   "cruelty:5",
   "unbridled_wrath:5",
   "blood_craze:3",
-  "improved_battle_shout:4",
+  "enrage:4",
   "reckless_swings:1",
   "improved_execute:2",
   "improved_berserker_rage:2",
@@ -75,7 +76,7 @@ order = [
   "cruelty:5",
   "unbridled_wrath:5",
   "blood_craze:3",
-  "improved_battle_shout:4",
+  "enrage:4",
   "reckless_swings:1",
   "improved_execute:2",
   "improved_berserker_rage:2",

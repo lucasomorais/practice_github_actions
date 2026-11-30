@@ -11,13 +11,15 @@ builds com **arma de 2 mãos** usando **a mesma arma e o mesmo equipamento** nos
 | Fury 2M híbrida | 23/28/0 | Sem Bloodthirst; pega Sweeping Strikes e Bloodthrill e dança de stance |
 
 Os talentos de cada build estão em `data/builds.toml` como ordem de pontos (o simulador
-usa os primeiros `nível - 9` pontos em cada nível).
+usa os primeiros `nível - 9` pontos em cada nível). As posições foram conferidas contra a
+calculadora do Wowhead (ícone + tooltip oficial de cada talento).
 
 | Cenário | O que representa |
 |---|---|
 | 1 alvo — boss (2 min) | boss de dungeon (+2) / raide nível 63 no 60, com Death Wish liberado |
 | 1, 2, 3, 4, 6 mobs | pulls de trash; os mobs morrem em tempos diferentes (o grupo foca um por vez) |
 | Boss + 2 adds | boss de 2 min com 2 adds entre 30s e 55s |
+| Solo (upando) | 1 mob do mesmo nível tankado por você: tempo para matar, dano recebido, cura (Blood Craze, Gore Drinker), Enrage, tempo comendo e **mobs por hora** |
 
 Resultados: [`results/resultados.md`](results/resultados.md) (10.000 lutas por combinação),
 [`results/sensibilidade.md`](results/sensibilidade.md) e [`results/extras.md`](results/extras.md)
@@ -65,8 +67,11 @@ Dá para rodar na mão em *Actions → Warrior Sim → Run workflow* escolhendo 
    raide, consumíveis nem gear BiS. Use os números para **comparar** as builds.
 2. Vários valores do Forever vêm do beta e os guias discordam entre si. Cada valor em
    `data/*.toml` tem uma `fonte` (`classic`, `forever-beta` ou `assumido`).
-3. Blood Craze e Gore Drinker curam e não mudam o DPS: valem para upar sozinho, que
-   este simulador ainda não mede.
+3. Blood Craze, Gore Drinker e Enrage (que só ativa quando você apanha) quase não mudam
+   o DPS em grupo; eles entram no cenário solo. Vida, armadura, dano dos mobs, comida e
+   regeneração do cenário solo são valores típicos de leveling (`solo` em `data/levels.toml`).
+   Sozinho, o simulador não usa Reckless Swings: o custo de 25% da vida base vira tempo
+   comendo e reduz os mobs por hora de todas as builds.
 4. Não há rage por dano recebido (o tank segura os mobs).
 
 ## Como validar a precisão

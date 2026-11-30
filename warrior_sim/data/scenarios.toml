@@ -65,3 +65,12 @@ targets = [
   { spawn = 30, death = 55, jitter = 5, level_offset = 1 },
   { spawn = 30, death = 55, jitter = 5, level_offset = 1 },
 ]
+
+[solo]
+nome = "Solo: 1 mob do mesmo nível (upando)"
+# O warrior puxa com Charge e tanka o mob. O mob morre quando a vida dele acaba
+# (não por tempo), então este cenário mede tempo para matar e vida perdida.
+solo = true
+targets = [
+  { spawn = 0, death = 0, jitter = 0, level_offset = 0, hp_pool = true },
+]

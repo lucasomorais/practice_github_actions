@@ -99,7 +99,7 @@ def test_unmodeled_talents_are_reported():
     # as builds atuais não usam talentos de efeito desconhecido
     assert all(r["unknown_points"] == 0 for r in rows)
     fury60 = next(r for r in rows if r["build"] == "fury_2h" and r["level"] == 60)
-    assert fury60["utility_points"] == 5  # Blood Craze 3 + Gore Drinker 2 (cura)
+    assert fury60["utility_points"] == 0  # cura (Blood Craze, Gore Drinker) agora é simulada no solo
 
 
 def test_hybrid_matches_fury_before_it_has_battle_stance_tools():
@@ -108,3 +108,24 @@ def test_hybrid_matches_fury_before_it_has_battle_stance_tools():
     b = make_context(DATA, "fury_2h_hibrida", 36, "mob4")
     assert a.ranks == b.ranks
     assert simulate(a, 5)[0] == simulate(b, 5)[0]
+
+
+def test_solo_fight_ends_when_mob_dies_and_tracks_healing():
+    arms = make_context(DATA, "arms", 46, "solo")
+    fury = make_context(DATA, "fury_2h", 46, "solo")
+    a = [simulate(arms, s)[4] for s in range(200)]
+    f = [simulate(fury, s)[4] for s in range(200)]
+    assert all(0 < x["ttk"] < 120 for x in a + f)
+    assert sum(x["heal_gore_drinker"] for x in a) == 0          # Arms não tem Gore Drinker
+    assert sum(x["heal_gore_drinker"] for x in f) > 0
+    fight = Fight(arms, random.Random(3))
+    fight.run()
+    assert fight.targets[0].taken >= arms.targets[0].hp_pool
+
+
+def test_enrage_only_procs_when_hit():
+    # em grupo (sem o mob bater no warrior) o Enrage nunca ativa
+    ctx = make_context(DATA, "fury_2h", 60, "boss")
+    fight = Fight(ctx, random.Random(1))
+    fight.run()
+    assert fight.enrage_until < 0

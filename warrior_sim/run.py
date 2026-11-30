@@ -32,9 +32,12 @@ def run_combo(args):
     breakdown = defaultdict(float)
     casts = defaultdict(float)
     wasted = 0.0
+    solo = defaultdict(float)
     for i in range(iterations):
-        dps, bd, cs, w = simulate(ctx, seed * 1_000_003 + i)
+        dps, bd, cs, w, extra = simulate(ctx, seed * 1_000_003 + i)
         dps_values.append(dps)
+        for k, v in extra.items():
+            solo[k] += v / iterations
         for k, v in bd.items():
             breakdown[k] += v / iterations
         for k, v in cs.items():
@@ -59,7 +62,17 @@ def run_combo(args):
         "casts_per_fight": dict(sorted(casts.items(), key=lambda kv: -kv[1])),
         "rage_wasted_per_sec": wasted,
         "talents": ctx.ranks,
+        "solo": leveling_metrics(dict(solo), ctx) if solo else None,
     }
+
+
+def leveling_metrics(solo: dict, ctx) -> dict:
+    """Mobs por hora upando: luta + caminhada até o próximo mob + tempo comendo
+    para repor a vida que a regeneração fora de combate não cobriu."""
+    so, travel = ctx.solo, ctx.mech["solo"]["travel_time"]
+    eat = max(0.0, solo["hp_lost"] - so["regen_hps"] * travel) / so["food_hps"]
+    solo.update(eat_time=eat, travel=travel, kills_per_hour=3600.0 / (solo["ttk"] + travel + eat))
+    return solo
 
 
 def main(argv=None):

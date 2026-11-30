@@ -82,6 +82,8 @@ class TargetSpec:
     glance_hi: float
     crit_supp: float
     dr: float
+    hp_pool: float | None = None   # vida do mob (cenário solo); None = morre por tempo
+    parry: float = 0.0             # golpes de frente podem ser aparados (solo)
 
 
 @dataclass
@@ -97,6 +99,7 @@ class Context:
     home_stance: str
     long_cooldowns: bool
     targets: list[TargetSpec]
+    solo: dict | None
     apl: dict
     mech: dict
     lvl: dict
@@ -154,12 +157,14 @@ def make_context(data: GameData, build_key: str, level: int, scenario_key: str) 
         crit_supp = at["crit_suppression_per_skill"] * max(0, d)
         if level_diff >= 3:
             crit_supp += at["crit_suppression_boss_aura"]
+        hp_pool = float(lvl["solo"]["mob_hp"]) if t.get("hp_pool") else None
         targets.append(TargetSpec(
             spawn=float(t["spawn"]), death=float(t["death"]), jitter=float(t.get("jitter", 0)),
             level=mob_level, armor=armor,
             miss_white=miss, miss_yellow=miss, dodge=dodge, glance=glance,
             glance_lo=glance_lo, glance_hi=glance_hi, crit_supp=crit_supp,
             dr=armor_reduction(armor, level),
+            hp_pool=hp_pool, parry=mech["solo"]["mob_parry"] if scen.get("solo") else 0.0,
         ))
 
     ctx = Context(
@@ -167,7 +172,8 @@ def make_context(data: GameData, build_key: str, level: int, scenario_key: str) 
         scenario_key=scenario_key, scenario_name=scen["nome"],
         ranks=ranks, split=tree_split(ranks, data.talents),
         home_stance=build["home_stance"], long_cooldowns=scen.get("long_cooldowns", False),
-        targets=targets, apl=data.apl[build_key], mech=mech, lvl=lvl, talents=data.talents,
+        targets=targets, solo=lvl["solo"] if scen.get("solo") else None,
+        apl=data.apl[build_key], mech=mech, lvl=lvl, talents=data.talents,
     )
 
     gear = lvl["gear"]

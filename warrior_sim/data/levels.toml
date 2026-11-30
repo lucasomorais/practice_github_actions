@@ -17,6 +17,9 @@ battle_shout = 93       # rank 4 (nível 32)
 mortal_strike = 0       # talento de nível 40
 bloodthirst = 0         # talento de nível 40
 whirlwind = true        # treinável no 36
+# cenário solo (assumido, valores típicos de leveling): vida/armadura do warrior, mob do mesmo nível,
+# comida (vida por segundo comendo) e regeneração fora de combate.
+solo = { player_hp = 1500, base_hp = 750, armor = 1800, avoidance = 15.0, mob_hp = 1400, mob_dps = 38, mob_swing = 2.0, charge_rage = 12, food_hps = 29, regen_hps = 5 }
 
 [46]
 talent_points = 37
@@ -32,6 +35,9 @@ battle_shout = 138      # rank 5 (nível 42)
 mortal_strike = 85      # rank 1 (nível 40)
 bloodthirst = 30        # rank 1 (nível 40): 45% do AP + 30
 whirlwind = true
+# cenário solo (assumido, valores típicos de leveling): vida/armadura do warrior, mob do mesmo nível,
+# comida (vida por segundo comendo) e regeneração fora de combate.
+solo = { player_hp = 2200, base_hp = 1100, armor = 2600, avoidance = 15.0, mob_hp = 2200, mob_dps = 58, mob_swing = 2.0, charge_rage = 15, food_hps = 46, regen_hps = 7 }
 
 [54]
 talent_points = 45
@@ -47,6 +53,9 @@ battle_shout = 193      # rank 6 (nível 52)
 mortal_strike = 135     # rank 3 (nível 54)
 bloodthirst = 43        # rank 3 (nível 54): 45% do AP + 43
 whirlwind = true
+# cenário solo (assumido, valores típicos de leveling): vida/armadura do warrior, mob do mesmo nível,
+# comida (vida por segundo comendo) e regeneração fora de combate.
+solo = { player_hp = 2900, base_hp = 1430, armor = 3200, avoidance = 15.0, mob_hp = 3000, mob_dps = 78, mob_swing = 2.0, charge_rage = 15, food_hps = 64, regen_hps = 9 }
 
 [60]
 talent_points = 51
@@ -62,3 +71,6 @@ battle_shout = 232      # rank 7 (nível 60)
 mortal_strike = 160     # rank 4 (nível 60)
 bloodthirst = 48        # rank 4 (nível 60): 45% do AP + 48
 whirlwind = true
+# cenário solo (assumido, valores típicos de leveling): vida/armadura do warrior, mob do mesmo nível,
+# comida (vida por segundo comendo) e regeneração fora de combate.
+solo = { player_hp = 3800, base_hp = 1690, armor = 3800, avoidance = 15.0, mob_hp = 4000, mob_dps = 95, mob_swing = 2.0, charge_rage = 15, food_hps = 72, regen_hps = 11 }

@@ -82,3 +82,19 @@ bloodrage_over_time = 10
 bloodrage_cooldown = 60
 # forever: Berserker Rage no nível 30, 30s de cooldown; só gera rage com o talento.
 berserker_rage_cooldown = 30
+
+[solo]
+# Cenário "upando sozinho": o warrior tanka o mob.
+# forever-beta: rage por dano recebido ~40% menor que no Classic (fórmula do Classic x 0,6).
+rage_from_damage_factor = 0.6
+# forever: Berserker Stance aumenta em 10% o dano recebido.
+berserker_damage_taken = 0.10
+# Batendo de frente, o mob pode aparar (parry) ~5% dos golpes.
+mob_parry = 5.0
+mob_crit = 5.0
+# Só usa Reckless Swings (custa 25% da vida base) acima desta fração da vida.
+# Testado: sozinho, NÃO usar (1.01) mata mais mobs por hora em todas as builds, porque
+# o custo de vida vira tempo comendo. Com 0.5 ou 0.8 o resultado piora 3–20%.
+reckless_hp_min = 1.01
+# Tempo andando até o próximo mob (regenera vida fora de combate nesse tempo).
+travel_time = 10

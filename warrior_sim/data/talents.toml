@@ -1,8 +1,9 @@
 # Talentos do Warrior no WoW Forever usados pelas builds. Valores são POR RANK.
 # Posições (linha/coluna) conferidas com a calculadora de talentos do Forever.
-# modeled = false  -> o ponto conta para o total mas não muda o DPS:
+# modeled = false  -> o ponto conta para o total mas não muda a simulação:
 #   unknown = true  -> efeito ainda desconhecido (pode valer DPS de verdade);
-#   sem unknown     -> utilidade/cura/defesa, sem efeito de DPS.
+#   sem unknown     -> utilidade/defesa (PvP, alcance, parry).
+# cura = true      -> talento de sustain, simulado no cenário solo (vida perdida/curada).
 # fonte: forever = tooltip do Forever confirmado por várias fontes
 #        forever-beta = fontes discordam, valor escolhido indicado
 #        classic = sem mudança conhecida em relação ao Classic 1.12
@@ -156,21 +157,28 @@ fonte = "forever"
 [blood_craze]                     # linha 3
 tree = "fury"
 max = 3
-modeled = false
-descricao = "Regenera 1/2/3% da vida em 6s (cura, sem DPS)."
+cura = true
+# forever: regenera 1/2/3% da vida máxima em 6s depois de levar um crit ou um golpe
+# de mais de 20% da vida máxima.
+heal_fraction = 0.01
+duration = 6
+big_hit_fraction = 0.20
 fonte = "forever"
 
-[improved_battle_shout]           # linha 3
+[improved_battle_shout]           # posição não conferida (nenhuma build usa)
 tree = "fury"
 max = 5
 bonus = 0.05
 fonte = "classic"
 
-[enrage]                          # linha 3/4
+[enrage]                          # linha 3, coluna 4 (conferido pelo ícone no Wowhead)
 tree = "fury"
 max = 5
-modeled = false
-descricao = "Forever: 30% de chance AO SER ATINGIDO de +2%/rank de dano físico por 12s. Como DPS com tank, quase nunca procura."
+# forever: 30% de chance AO SER ATINGIDO por um ataque com dano de ganhar +2%/rank de
+# dano físico por 12s. Em grupo com tank quase não procura; sozinho procura direto.
+chance = 0.30
+damage = 0.02
+duration = 12
 fonte = "forever"
 
 [reckless_swings]                 # linha 4
@@ -178,6 +186,7 @@ tree = "fury"
 max = 1
 # forever: os próximos 4 ataques corpo a corpo em 8s geram +5 de rage; 15s de cooldown;
 # custa 25% da vida base. Assumido fora do GCD (como Bloodrage).
+health_cost_base = 0.25
 cooldown = 15
 duration = 8
 swings = 4
@@ -209,8 +218,11 @@ fonte = "forever"
 [gore_drinker]                    # linha 5 (requer Blood Craze 3/3)
 tree = "fury"
 max = 2
-modeled = false
-descricao = "Depois de Berserker Rage, Bloodrage, Death Wish, Reckless Swings ou Bloodthirst, os próximos 3 golpes curam 0,5–1% da vida máxima (cura, sem DPS)."
+cura = true
+# forever: Enrage, Berserker Rage, Bloodrage, Death Wish, Reckless Swings e Bloodthirst
+# fazem os próximos 3 golpes corpo a corpo curarem 0,5/1,0% da vida máxima cada.
+heal_per_hit = 0.005
+hits = 3
 fonte = "forever"
 
 [improved_whirlwind]              # linha 6

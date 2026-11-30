@@ -1,5 +1,5 @@
 {
- "elapsed_s": 129.53543877601624,
+ "elapsed_s": 141.888028383255,
  "results": [
   {
    "build": "arms",
@@ -44,7 +44,8 @@
     "sweeping_strikes": 1,
     "bloodthrill": 2,
     "weaponmaster": 4
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -54,17 +55,17 @@
    "scenario": "boss",
    "scenario_name": "1 alvo — boss (2 min)",
    "iterations": 10000,
-   "dps": 82.20105134856269,
-   "stdev": 5.7988528198935345,
-   "ci95": 0.11365751526991329,
-   "p10": 74.71785025286479,
-   "p90": 89.54128224802739,
+   "dps": 80.70850070369545,
+   "stdev": 5.701500875625343,
+   "ci95": 0.11174941716225673,
+   "p10": 73.34925173306388,
+   "p90": 87.92890977608923,
    "breakdown": {
-    "melee": 36.95917001720681,
-    "whirlwind": 19.502393445095386,
+    "melee": 36.12256921541709,
+    "whirlwind": 19.07461743973517,
     "execute": 13.768752144880592,
-    "slam": 8.707275945141546,
-    "heroic_strike": 3.2634597962384735
+    "slam": 8.536736451819058,
+    "heroic_strike": 3.20582545184349
    },
    "casts_per_fight": {
     "whirlwind": 11.997900000001907,
@@ -81,14 +82,15 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
     "death_wish": 1,
     "gore_drinker": 2,
     "improved_whirlwind": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -98,17 +100,17 @@
    "scenario": "boss",
    "scenario_name": "1 alvo — boss (2 min)",
    "iterations": 10000,
-   "dps": 82.20105134856269,
-   "stdev": 5.7988528198935345,
-   "ci95": 0.11365751526991329,
-   "p10": 74.71785025286479,
-   "p90": 89.54128224802739,
+   "dps": 80.70850070369545,
+   "stdev": 5.701500875625343,
+   "ci95": 0.11174941716225673,
+   "p10": 73.34925173306388,
+   "p90": 87.92890977608923,
    "breakdown": {
-    "melee": 36.95917001720681,
-    "whirlwind": 19.502393445095386,
+    "melee": 36.12256921541709,
+    "whirlwind": 19.07461743973517,
     "execute": 13.768752144880592,
-    "slam": 8.707275945141546,
-    "heroic_strike": 3.2634597962384735
+    "slam": 8.536736451819058,
+    "heroic_strike": 3.20582545184349
    },
    "casts_per_fight": {
     "whirlwind": 11.997900000001907,
@@ -125,14 +127,15 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
     "death_wish": 1,
     "gore_drinker": 2,
     "improved_whirlwind": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -177,7 +180,8 @@
     "sweeping_strikes": 1,
     "bloodthrill": 2,
     "weaponmaster": 4
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -187,16 +191,16 @@
    "scenario": "mob1",
    "scenario_name": "1 mob (trash, ~25s)",
    "iterations": 10000,
-   "dps": 96.03660937377012,
-   "stdev": 14.806420924730078,
-   "ci95": 0.2902058501247095,
-   "p10": 77.35408584359101,
-   "p90": 114.94797472556378,
+   "dps": 94.43740107217029,
+   "stdev": 14.592502031078581,
+   "ci95": 0.28601303980914017,
+   "p10": 76.07769104610949,
+   "p90": 113.0332434603576,
    "breakdown": {
-    "melee": 42.835144668329065,
+    "melee": 41.86541026765635,
     "execute": 23.68754516422607,
-    "whirlwind": 21.840529901329333,
-    "slam": 7.6733896398855554
+    "whirlwind": 21.361330568013877,
+    "slam": 7.523115072274185
    },
    "casts_per_fight": {
     "whirlwind": 2.9034000000003704,
@@ -211,14 +215,15 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
     "death_wish": 1,
     "gore_drinker": 2,
     "improved_whirlwind": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -228,16 +233,16 @@
    "scenario": "mob1",
    "scenario_name": "1 mob (trash, ~25s)",
    "iterations": 10000,
-   "dps": 96.03660937377012,
-   "stdev": 14.806420924730078,
-   "ci95": 0.2902058501247095,
-   "p10": 77.35408584359101,
-   "p90": 114.94797472556378,
+   "dps": 94.43740107217029,
+   "stdev": 14.592502031078581,
+   "ci95": 0.28601303980914017,
+   "p10": 76.07769104610949,
+   "p90": 113.0332434603576,
    "breakdown": {
-    "melee": 42.835144668329065,
+    "melee": 41.86541026765635,
     "execute": 23.68754516422607,
-    "whirlwind": 21.840529901329333,
-    "slam": 7.6733896398855554
+    "whirlwind": 21.361330568013877,
+    "slam": 7.523115072274185
    },
    "casts_per_fight": {
     "whirlwind": 2.9034000000003704,
@@ -252,14 +257,15 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
     "death_wish": 1,
     "gore_drinker": 2,
     "improved_whirlwind": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -269,34 +275,34 @@
    "scenario": "mob2",
    "scenario_name": "2 mobs (~30s)",
    "iterations": 10000,
-   "dps": 124.33741409359332,
-   "stdev": 19.880776245543725,
-   "ci95": 0.389663214412657,
-   "p10": 99.10395250005644,
-   "p90": 149.3830599523115,
+   "dps": 124.3741640924892,
+   "stdev": 19.547840613005107,
+   "ci95": 0.38313767601490006,
+   "p10": 99.59951407089758,
+   "p90": 149.01151674520392,
    "breakdown": {
-    "melee": 42.067365101757616,
-    "sweeping_strikes": 27.135221311502942,
-    "execute": 17.263124071661647,
-    "overpower": 12.578994910216174,
-    "whirlwind": 10.599787287324176,
-    "slam": 6.574043300006435,
-    "deep_wounds": 4.6215614140127474,
-    "rend": 3.4806484840141176,
-    "cleave": 0.01666821309754158
+    "melee": 42.07675623757122,
+    "sweeping_strikes": 27.08187506044154,
+    "execute": 17.279878334948332,
+    "overpower": 12.681361604782232,
+    "whirlwind": 10.614577387717102,
+    "slam": 6.5398912142436645,
+    "deep_wounds": 4.605205315760019,
+    "rend": 3.4805064926305818,
+    "cleave": 0.014112444394937624
    },
    "casts_per_fight": {
-    "execute": 3.275400000000139,
-    "stance_swap": 2.2241999999998,
-    "overpower": 1.554299999999869,
-    "rend": 1.4916999999998657,
-    "slam": 1.1984999999998898,
-    "whirlwind": 1.1120999999999,
+    "execute": 3.2620000000001377,
+    "stance_swap": 2.227799999999798,
+    "overpower": 1.5630999999998687,
+    "rend": 1.4921999999998659,
+    "slam": 1.20119999999989,
+    "whirlwind": 1.113899999999899,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.9575999999999109,
-    "cleave": 0.0018000000000000006
+    "cleave": 0.0015000000000000005
    },
-   "rage_wasted_per_sec": 0.10394703577501337,
+   "rage_wasted_per_sec": 0.10285783479250732,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -309,7 +315,8 @@
     "sweeping_strikes": 1,
     "bloodthrill": 2,
     "weaponmaster": 4
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -319,17 +326,17 @@
    "scenario": "mob2",
    "scenario_name": "2 mobs (~30s)",
    "iterations": 10000,
-   "dps": 109.15006466630106,
-   "stdev": 13.312979497824688,
-   "ci95": 0.2609343981573639,
-   "p10": 92.08497952688312,
-   "p90": 125.90166573406702,
+   "dps": 107.32620462971562,
+   "stdev": 13.098607268834073,
+   "ci95": 0.2567327024691478,
+   "p10": 90.5113775586778,
+   "p90": 123.79494702544415,
    "breakdown": {
-    "melee": 38.62557854770111,
-    "whirlwind": 30.48465657737236,
+    "melee": 37.75106522032787,
+    "whirlwind": 29.815579896079793,
     "execute": 27.060548299206573,
-    "cleave": 12.976912425511435,
-    "slam": 0.0023688165095685733
+    "cleave": 12.696689032292989,
+    "slam": 0.0023221818083200498
    },
    "casts_per_fight": {
     "execute": 4.580500000000216,
@@ -345,14 +352,15 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
     "death_wish": 1,
     "gore_drinker": 2,
     "improved_whirlwind": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -362,17 +370,17 @@
    "scenario": "mob2",
    "scenario_name": "2 mobs (~30s)",
    "iterations": 10000,
-   "dps": 109.15006466630106,
-   "stdev": 13.312979497824688,
-   "ci95": 0.2609343981573639,
-   "p10": 92.08497952688312,
-   "p90": 125.90166573406702,
+   "dps": 107.32620462971562,
+   "stdev": 13.098607268834073,
+   "ci95": 0.2567327024691478,
+   "p10": 90.5113775586778,
+   "p90": 123.79494702544415,
    "breakdown": {
-    "melee": 38.62557854770111,
-    "whirlwind": 30.48465657737236,
+    "melee": 37.75106522032787,
+    "whirlwind": 29.815579896079793,
     "execute": 27.060548299206573,
-    "cleave": 12.976912425511435,
-    "slam": 0.0023688165095685733
+    "cleave": 12.696689032292989,
+    "slam": 0.0023221818083200498
    },
    "casts_per_fight": {
     "execute": 4.580500000000216,
@@ -388,14 +396,15 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
     "death_wish": 1,
     "gore_drinker": 2,
     "improved_whirlwind": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -405,34 +414,34 @@
    "scenario": "mob3",
    "scenario_name": "3 mobs (~30s)",
    "iterations": 10000,
-   "dps": 126.5428690498224,
-   "stdev": 18.61398373222582,
-   "ci95": 0.364834081151626,
-   "p10": 102.92422191161575,
-   "p90": 150.1196437024289,
+   "dps": 126.34542149859189,
+   "stdev": 18.845077024369367,
+   "ci95": 0.3693635096776396,
+   "p10": 102.49333434511537,
+   "p90": 150.40829624690792,
    "breakdown": {
-    "melee": 42.10536512958691,
-    "sweeping_strikes": 25.490863506862652,
-    "execute": 20.465986042089654,
-    "whirlwind": 13.509771388146499,
-    "overpower": 11.229719989027284,
-    "slam": 6.279395526131784,
-    "deep_wounds": 4.4189732801613255,
-    "rend": 3.037177279547938,
-    "cleave": 0.005616908268346684
+    "melee": 42.12622018252834,
+    "sweeping_strikes": 25.510964952716375,
+    "execute": 20.33630395367807,
+    "whirlwind": 13.431823555141564,
+    "overpower": 11.224947293036358,
+    "slam": 6.2573950780796235,
+    "deep_wounds": 4.4057372240209025,
+    "rend": 3.045045817116619,
+    "cleave": 0.006983442273738051
    },
    "casts_per_fight": {
-    "execute": 4.13300000000016,
-    "stance_swap": 2.0297999999998178,
-    "overpower": 1.4759999999998756,
-    "rend": 1.362599999999878,
-    "slam": 1.2166999999998886,
-    "whirlwind": 1.0148999999999089,
+    "execute": 4.128200000000167,
+    "stance_swap": 2.0233999999998185,
+    "overpower": 1.4734999999998766,
+    "rend": 1.3647999999998779,
+    "slam": 1.2176999999998892,
+    "whirlwind": 1.0116999999999092,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.9407999999999127,
-    "cleave": 0.0005
+    "cleave": 0.0007000000000000001
    },
-   "rage_wasted_per_sec": 0.07950727780333183,
+   "rage_wasted_per_sec": 0.0808761469716249,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -445,7 +454,8 @@
     "sweeping_strikes": 1,
     "bloodthrill": 2,
     "weaponmaster": 4
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -455,16 +465,16 @@
    "scenario": "mob3",
    "scenario_name": "3 mobs (~30s)",
    "iterations": 10000,
-   "dps": 121.00454925295934,
-   "stdev": 13.965923926005068,
-   "ci95": 0.27373210894969935,
-   "p10": 103.02115127578195,
-   "p90": 138.77200093699085,
+   "dps": 119.02158611143453,
+   "stdev": 13.722457021520093,
+   "ci95": 0.2689601576217938,
+   "p10": 101.36897922380655,
+   "p90": 136.4946530206701,
    "breakdown": {
-    "melee": 38.680285287017405,
-    "whirlwind": 38.27330544469246,
+    "melee": 37.80436007114758,
+    "whirlwind": 37.43352121210562,
     "execute": 31.6704652279414,
-    "cleave": 12.380493293307998
+    "cleave": 12.11323960024014
    },
    "casts_per_fight": {
     "execute": 5.756700000000218,
@@ -479,14 +489,15 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
     "death_wish": 1,
     "gore_drinker": 2,
     "improved_whirlwind": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -496,16 +507,16 @@
    "scenario": "mob3",
    "scenario_name": "3 mobs (~30s)",
    "iterations": 10000,
-   "dps": 121.00454925295934,
-   "stdev": 13.965923926005068,
-   "ci95": 0.27373210894969935,
-   "p10": 103.02115127578195,
-   "p90": 138.77200093699085,
+   "dps": 119.02158611143453,
+   "stdev": 13.722457021520093,
+   "ci95": 0.2689601576217938,
+   "p10": 101.36897922380655,
+   "p90": 136.4946530206701,
    "breakdown": {
-    "melee": 38.680285287017405,
-    "whirlwind": 38.27330544469246,
+    "melee": 37.80436007114758,
+    "whirlwind": 37.43352121210562,
     "execute": 31.6704652279414,
-    "cleave": 12.380493293307998
+    "cleave": 12.11323960024014
    },
    "casts_per_fight": {
     "execute": 5.756700000000218,
@@ -520,14 +531,15 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
     "death_wish": 1,
     "gore_drinker": 2,
     "improved_whirlwind": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -537,32 +549,32 @@
    "scenario": "mob4",
    "scenario_name": "4 mobs (~35s)",
    "iterations": 10000,
-   "dps": 122.04972568167578,
-   "stdev": 17.421918955754304,
-   "ci95": 0.3414696115327843,
-   "p10": 100.20843058353832,
-   "p90": 144.84206532656984,
+   "dps": 121.91976657146486,
+   "stdev": 17.367450682903936,
+   "ci95": 0.34040203338491715,
+   "p10": 100.22924379514784,
+   "p90": 144.69769200781022,
    "breakdown": {
-    "melee": 41.74466661672997,
-    "whirlwind": 29.79319512061034,
-    "execute": 22.84163916436458,
-    "sweeping_strikes": 11.182177905998206,
-    "slam": 7.014130447936138,
-    "deep_wounds": 4.730958828680105,
-    "overpower": 4.344190933065863,
-    "rend": 0.3987666642904544
+    "melee": 41.71797081940522,
+    "whirlwind": 29.824789419474136,
+    "execute": 22.81686607217542,
+    "sweeping_strikes": 11.11926516678924,
+    "slam": 7.016404936041587,
+    "deep_wounds": 4.728229821121833,
+    "overpower": 4.298729430367405,
+    "rend": 0.39751090609016626
    },
    "casts_per_fight": {
-    "execute": 5.233200000000173,
-    "stance_swap": 3.742799999999653,
-    "whirlwind": 1.8713999999998265,
-    "slam": 1.5209999999998605,
+    "execute": 5.218900000000165,
+    "stance_swap": 3.7449999999996524,
+    "whirlwind": 1.8724999999998262,
+    "slam": 1.5226999999998603,
     "bloodrage": 0.9999999999999062,
-    "overpower": 0.6354999999999561,
+    "overpower": 0.630199999999956,
     "sweeping_strikes": 0.4896999999999624,
-    "rend": 0.34699999999997966
+    "rend": 0.3470999999999798
    },
-   "rage_wasted_per_sec": 0.1083999685982522,
+   "rage_wasted_per_sec": 0.1087948423268354,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -575,7 +587,8 @@
     "sweeping_strikes": 1,
     "bloodthrill": 2,
     "weaponmaster": 4
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -585,16 +598,16 @@
    "scenario": "mob4",
    "scenario_name": "4 mobs (~35s)",
    "iterations": 10000,
-   "dps": 128.44390416033693,
-   "stdev": 14.369013258307318,
-   "ci95": 0.2816326598628234,
-   "p10": 109.96981335133256,
-   "p90": 146.54530709752126,
+   "dps": 126.39596286191461,
+   "stdev": 14.112823785084434,
+   "ci95": 0.2766113461876549,
+   "p10": 108.23933525267125,
+   "p90": 144.11622861673433,
    "breakdown": {
-    "whirlwind": 42.33024444619117,
-    "melee": 39.439980045338835,
+    "whirlwind": 41.40171755952001,
+    "melee": 38.54730418431604,
     "execute": 36.16906114432759,
-    "cleave": 10.504618524479431
+    "cleave": 10.277879973751064
    },
    "casts_per_fight": {
     "execute": 7.361300000000156,
@@ -610,14 +623,15 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
     "death_wish": 1,
     "gore_drinker": 2,
     "improved_whirlwind": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -627,16 +641,16 @@
    "scenario": "mob4",
    "scenario_name": "4 mobs (~35s)",
    "iterations": 10000,
-   "dps": 128.44390416033693,
-   "stdev": 14.369013258307318,
-   "ci95": 0.2816326598628234,
-   "p10": 109.96981335133256,
-   "p90": 146.54530709752126,
+   "dps": 126.39596286191461,
+   "stdev": 14.112823785084434,
+   "ci95": 0.2766113461876549,
+   "p10": 108.23933525267125,
+   "p90": 144.11622861673433,
    "breakdown": {
-    "whirlwind": 42.33024444619117,
-    "melee": 39.439980045338835,
+    "whirlwind": 41.40171755952001,
+    "melee": 38.54730418431604,
     "execute": 36.16906114432759,
-    "cleave": 10.504618524479431
+    "cleave": 10.277879973751064
    },
    "casts_per_fight": {
     "execute": 7.361300000000156,
@@ -652,14 +666,15 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
     "death_wish": 1,
     "gore_drinker": 2,
     "improved_whirlwind": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -669,32 +684,32 @@
    "scenario": "mob6",
    "scenario_name": "6 mobs (~40s)",
    "iterations": 10000,
-   "dps": 118.78614301728834,
-   "stdev": 15.670512811326091,
-   "ci95": 0.3071420511019914,
-   "p10": 99.05927416878481,
-   "p90": 138.98005627286352,
+   "dps": 118.75625378448915,
+   "stdev": 15.623997368561879,
+   "ci95": 0.30623034842381286,
+   "p10": 99.08635880242291,
+   "p90": 138.8515191867387,
    "breakdown": {
-    "melee": 41.754211980693675,
-    "whirlwind": 26.9049780226239,
-    "execute": 25.878847896041187,
-    "sweeping_strikes": 10.546080533926103,
-    "slam": 5.9712537791891425,
-    "deep_wounds": 4.117387903999401,
-    "overpower": 3.53949011517377,
-    "rend": 0.0738927856411877
+    "melee": 41.73725323477164,
+    "whirlwind": 26.89712794480477,
+    "execute": 25.870278378074445,
+    "sweeping_strikes": 10.544440185392626,
+    "slam": 5.963766530082206,
+    "deep_wounds": 4.115986927331562,
+    "overpower": 3.5511441980042826,
+    "rend": 0.0762563860276474
    },
    "casts_per_fight": {
-    "execute": 6.672100000000244,
-    "stance_swap": 3.7373999999996546,
-    "whirlwind": 1.8686999999998273,
-    "slam": 1.4405999999998675,
+    "execute": 6.668800000000272,
+    "stance_swap": 3.741599999999655,
+    "whirlwind": 1.8707999999998275,
+    "slam": 1.437899999999868,
     "bloodrage": 0.9999999999999062,
-    "overpower": 0.5816999999999629,
+    "overpower": 0.5836999999999622,
     "sweeping_strikes": 0.5080999999999604,
-    "rend": 0.07710000000000117
+    "rend": 0.07850000000000121
    },
-   "rage_wasted_per_sec": 0.09741268642201753,
+   "rage_wasted_per_sec": 0.09756662601752823,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -707,7 +722,8 @@
     "sweeping_strikes": 1,
     "bloodthrill": 2,
     "weaponmaster": 4
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -717,16 +733,16 @@
    "scenario": "mob6",
    "scenario_name": "6 mobs (~40s)",
    "iterations": 10000,
-   "dps": 124.92874929049897,
-   "stdev": 13.306298693229953,
-   "ci95": 0.2608034543873071,
-   "p10": 107.85613610140904,
-   "p90": 141.80197246823695,
+   "dps": 123.00657885616744,
+   "stdev": 13.06965326676325,
+   "ci95": 0.2561652040285597,
+   "p10": 106.20902352311433,
+   "p90": 139.59506711304786,
    "breakdown": {
-    "melee": 39.62086263391451,
+    "melee": 38.72391275217116,
     "execute": 38.406018142417565,
-    "whirlwind": 37.499269478033426,
-    "cleave": 9.402599036133552
+    "whirlwind": 36.67705346646058,
+    "cleave": 9.199594495117987
    },
    "casts_per_fight": {
     "execute": 8.864099999999816,
@@ -741,14 +757,15 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
     "death_wish": 1,
     "gore_drinker": 2,
     "improved_whirlwind": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -758,16 +775,16 @@
    "scenario": "mob6",
    "scenario_name": "6 mobs (~40s)",
    "iterations": 10000,
-   "dps": 124.92874929049897,
-   "stdev": 13.306298693229953,
-   "ci95": 0.2608034543873071,
-   "p10": 107.85613610140904,
-   "p90": 141.80197246823695,
+   "dps": 123.00657885616744,
+   "stdev": 13.06965326676325,
+   "ci95": 0.2561652040285597,
+   "p10": 106.20902352311433,
+   "p90": 139.59506711304786,
    "breakdown": {
-    "melee": 39.62086263391451,
+    "melee": 38.72391275217116,
     "execute": 38.406018142417565,
-    "whirlwind": 37.499269478033426,
-    "cleave": 9.402599036133552
+    "whirlwind": 36.67705346646058,
+    "cleave": 9.199594495117987
    },
    "casts_per_fight": {
     "execute": 8.864099999999816,
@@ -782,14 +799,15 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
     "death_wish": 1,
     "gore_drinker": 2,
     "improved_whirlwind": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -799,36 +817,36 @@
    "scenario": "boss_adds",
    "scenario_name": "Boss + 2 adds (2 min, adds 30s–55s)",
    "iterations": 10000,
-   "dps": 99.94917931841107,
-   "stdev": 8.165028567210431,
-   "ci95": 0.16003455991732443,
-   "p10": 89.53133837320236,
-   "p90": 110.4518782341962,
+   "dps": 99.9254446255079,
+   "stdev": 8.174870786941314,
+   "ci95": 0.16022746742404975,
+   "p10": 89.49459966736495,
+   "p90": 110.53176367360896,
    "breakdown": {
-    "melee": 34.75135921264761,
-    "execute": 14.563875571676132,
-    "overpower": 13.698633373316586,
-    "slam": 8.177165110125998,
-    "sweeping_strikes": 7.573118740842984,
-    "whirlwind": 6.363332007382606,
-    "deep_wounds": 5.645876939999925,
-    "rend": 4.208907284999606,
-    "heroic_strike": 3.418038828144259,
-    "cleave": 1.5488722492748745
+    "melee": 34.75203745772225,
+    "execute": 14.575920463515596,
+    "overpower": 13.687342118890502,
+    "slam": 8.158211329093277,
+    "sweeping_strikes": 7.565750812367977,
+    "whirlwind": 6.3687110350374905,
+    "deep_wounds": 5.6406102637499265,
+    "rend": 4.211058554999611,
+    "heroic_strike": 3.426351671379812,
+    "cleave": 1.5394509187509633
    },
    "casts_per_fight": {
-    "execute": 9.379199999999518,
-    "overpower": 6.460100000000195,
-    "rend": 6.047300000000416,
-    "slam": 5.726400000000527,
-    "stance_swap": 3.3905999999996856,
-    "heroic_strike": 2.149999999999894,
+    "execute": 9.383899999999514,
+    "overpower": 6.4689000000001835,
+    "rend": 6.053000000000411,
+    "slam": 5.724900000000492,
+    "stance_swap": 3.3929999999996867,
+    "heroic_strike": 2.168099999999902,
     "bloodrage": 1.9999999999998124,
-    "whirlwind": 1.6952999999998428,
+    "whirlwind": 1.6964999999998434,
     "sweeping_strikes": 0.9968999999999065,
-    "cleave": 0.5869999999999517
+    "cleave": 0.5874999999999517
    },
-   "rage_wasted_per_sec": 0.09110154166666776,
+   "rage_wasted_per_sec": 0.09191941666666836,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -841,7 +859,8 @@
     "sweeping_strikes": 1,
     "bloodthrill": 2,
     "weaponmaster": 4
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -851,18 +870,18 @@
    "scenario": "boss_adds",
    "scenario_name": "Boss + 2 adds (2 min, adds 30s–55s)",
    "iterations": 10000,
-   "dps": 92.29348973693222,
-   "stdev": 6.62964521907484,
-   "ci95": 0.12994104629386688,
-   "p10": 83.71304830908849,
-   "p90": 100.66203266514394,
+   "dps": 90.66437126882691,
+   "stdev": 6.517171160298187,
+   "ci95": 0.12773655474184448,
+   "p10": 82.21558275805582,
+   "p90": 98.87657596249673,
    "breakdown": {
-    "melee": 38.465515941147494,
-    "whirlwind": 23.746912274662392,
+    "melee": 37.594707419923,
+    "whirlwind": 23.225875717686797,
     "execute": 18.47590084974146,
-    "slam": 6.1464594741431755,
-    "cleave": 5.2123106813963425,
-    "heroic_strike": 0.2463905158415619
+    "slam": 6.0260953919926195,
+    "cleave": 5.099750265284181,
+    "heroic_strike": 0.24204162419850248
    },
    "casts_per_fight": {
     "whirlwind": 11.224999999999195,
@@ -880,14 +899,15 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
     "death_wish": 1,
     "gore_drinker": 2,
     "improved_whirlwind": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -897,18 +917,18 @@
    "scenario": "boss_adds",
    "scenario_name": "Boss + 2 adds (2 min, adds 30s–55s)",
    "iterations": 10000,
-   "dps": 92.29348973693222,
-   "stdev": 6.62964521907484,
-   "ci95": 0.12994104629386688,
-   "p10": 83.71304830908849,
-   "p90": 100.66203266514394,
+   "dps": 90.66437126882691,
+   "stdev": 6.517171160298187,
+   "ci95": 0.12773655474184448,
+   "p10": 82.21558275805582,
+   "p90": 98.87657596249673,
    "breakdown": {
-    "melee": 38.465515941147494,
-    "whirlwind": 23.746912274662392,
+    "melee": 37.594707419923,
+    "whirlwind": 23.225875717686797,
     "execute": 18.47590084974146,
-    "slam": 6.1464594741431755,
-    "cleave": 5.2123106813963425,
-    "heroic_strike": 0.2463905158415619
+    "slam": 6.0260953919926195,
+    "cleave": 5.099750265284181,
+    "heroic_strike": 0.24204162419850248
    },
    "casts_per_fight": {
     "whirlwind": 11.224999999999195,
@@ -926,13 +946,172 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
     "death_wish": 1,
     "gore_drinker": 2,
     "improved_whirlwind": 2
+   },
+   "solo": null
+  },
+  {
+   "build": "arms",
+   "build_name": "Arms 31/20/0",
+   "split": "27/0/0",
+   "level": 36,
+   "scenario": "solo",
+   "scenario_name": "Solo: 1 mob do mesmo nível (upando)",
+   "iterations": 10000,
+   "dps": 117.24620659531556,
+   "stdev": 35.090069602918646,
+   "ci95": 0.6877653642172055,
+   "p10": 75.35158289204571,
+   "p90": 170.09646874974558,
+   "breakdown": {
+    "melee": 45.257215026382504,
+    "execute": 27.034253759756655,
+    "overpower": 21.952353862788513,
+    "slam": 13.082116151386462,
+    "rend": 4.456989089595241,
+    "deep_wounds": 3.7127661369293037,
+    "heroic_strike": 1.750512568476446
+   },
+   "casts_per_fight": {
+    "rend": 1.4054999999998734,
+    "overpower": 1.0814999999999086,
+    "execute": 1.060699999999905,
+    "slam": 1.0329999999999038,
+    "bloodrage": 0.9999999999999062,
+    "heroic_strike": 0.18479999999999744
+   },
+   "rage_wasted_per_sec": 1.7429668885582998e-05,
+   "talents": {
+    "improved_heroic_strike": 3,
+    "improved_rend": 3,
+    "tactical_mastery": 3,
+    "improved_overpower": 2,
+    "anger_management": 1,
+    "deep_wounds": 3,
+    "two_handed_weapon_specialization": 3,
+    "impale": 2,
+    "sweeping_strikes": 1,
+    "bloodthrill": 2,
+    "weaponmaster": 4
+   },
+   "solo": {
+    "ttk": 15.06475000000072,
+    "dmg_taken": 335.8620114974255,
+    "rs_cost": 0.0,
+    "heal_blood_craze": 0.0,
+    "heal_gore_drinker": 0.0,
+    "hp_lost": 335.8620114974254,
+    "eat_time": 9.857310741290531,
+    "travel": 10,
+    "kills_per_hour": 103.08670002808341
+   }
+  },
+  {
+   "build": "fury_2h",
+   "build_name": "Fury 2M 20/31/0",
+   "split": "0/27/0",
+   "level": 36,
+   "scenario": "solo",
+   "scenario_name": "Solo: 1 mob do mesmo nível (upando)",
+   "iterations": 10000,
+   "dps": 114.0676334401789,
+   "stdev": 29.123632033507104,
+   "ci95": 0.5708231878567392,
+   "p10": 78.74148644426796,
+   "p90": 153.24288130957734,
+   "breakdown": {
+    "melee": 48.464587584226095,
+    "whirlwind": 30.545615997108914,
+    "execute": 22.230170597940784,
+    "slam": 12.827259260902906
+   },
+   "casts_per_fight": {
+    "whirlwind": 2.2673999999998626,
+    "execute": 1.0845999999999023,
+    "berserker_rage": 1.0007999999999062,
+    "bloodrage": 0.9999999999999062,
+    "slam": 0.9774999999999089
+   },
+   "rage_wasted_per_sec": 0.0,
+   "talents": {
+    "cruelty": 5,
+    "unbridled_wrath": 5,
+    "blood_craze": 3,
+    "enrage": 4,
+    "reckless_swings": 1,
+    "improved_execute": 2,
+    "improved_berserker_rage": 2,
+    "death_wish": 1,
+    "gore_drinker": 2,
+    "improved_whirlwind": 2
+   },
+   "solo": {
+    "ttk": 14.58579999999985,
+    "dmg_taken": 358.38159182406224,
+    "rs_cost": 0.0,
+    "heal_blood_craze": 9.231000000000241,
+    "heal_gore_drinker": 62.20757878132125,
+    "hp_lost": 286.94301304274387,
+    "eat_time": 8.170448725611857,
+    "travel": 10,
+    "kills_per_hour": 109.90269460205938
+   }
+  },
+  {
+   "build": "fury_2h_hibrida",
+   "build_name": "Fury 2M híbrida 23/28/0",
+   "split": "0/27/0",
+   "level": 36,
+   "scenario": "solo",
+   "scenario_name": "Solo: 1 mob do mesmo nível (upando)",
+   "iterations": 10000,
+   "dps": 114.0676334401789,
+   "stdev": 29.123632033507104,
+   "ci95": 0.5708231878567392,
+   "p10": 78.74148644426796,
+   "p90": 153.24288130957734,
+   "breakdown": {
+    "melee": 48.464587584226095,
+    "whirlwind": 30.545615997108914,
+    "execute": 22.230170597940784,
+    "slam": 12.827259260902906
+   },
+   "casts_per_fight": {
+    "whirlwind": 2.2673999999998626,
+    "execute": 1.0845999999999023,
+    "berserker_rage": 1.0007999999999062,
+    "bloodrage": 0.9999999999999062,
+    "slam": 0.9774999999999089
+   },
+   "rage_wasted_per_sec": 0.0,
+   "talents": {
+    "cruelty": 5,
+    "unbridled_wrath": 5,
+    "blood_craze": 3,
+    "enrage": 4,
+    "reckless_swings": 1,
+    "improved_execute": 2,
+    "improved_berserker_rage": 2,
+    "death_wish": 1,
+    "gore_drinker": 2,
+    "improved_whirlwind": 2
+   },
+   "solo": {
+    "ttk": 14.58579999999985,
+    "dmg_taken": 358.38159182406224,
+    "rs_cost": 0.0,
+    "heal_blood_craze": 9.231000000000241,
+    "heal_gore_drinker": 62.20757878132125,
+    "hp_lost": 286.94301304274387,
+    "eat_time": 8.170448725611857,
+    "travel": 10,
+    "kills_per_hour": 109.90269460205938
    }
   },
   {
@@ -984,7 +1163,8 @@
     "mortal_strike": 1,
     "cruelty": 5,
     "unbridled_wrath": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -994,18 +1174,18 @@
    "scenario": "boss",
    "scenario_name": "1 alvo — boss (2 min)",
    "iterations": 10000,
-   "dps": 129.71338966526395,
-   "stdev": 11.924408584413339,
-   "ci95": 0.23371840825450144,
-   "p10": 114.32587098739177,
-   "p90": 145.07329631451742,
+   "dps": 126.6720909976137,
+   "stdev": 11.658987849060862,
+   "ci95": 0.2285161618415929,
+   "p10": 111.67943934315366,
+   "p90": 141.64120145323693,
    "breakdown": {
-    "melee": 63.586265157795594,
-    "whirlwind": 24.20834087420341,
+    "melee": 62.005062531701604,
+    "whirlwind": 23.632132183098825,
     "execute": 19.90297307432785,
-    "bloodthirst": 18.633036254343395,
-    "slam": 3.3821393443974457,
-    "heroic_strike": 0.0006349601950814921
+    "bloodthirst": 17.81707718841475,
+    "slam": 3.3142229676478743,
+    "heroic_strike": 0.0006230524226919384
    },
    "casts_per_fight": {
     "whirlwind": 11.055099999999264,
@@ -1023,7 +1203,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -1034,7 +1214,8 @@
     "bloodthirst": 1,
     "improved_rend": 3,
     "tactical_mastery": 3
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -1044,17 +1225,17 @@
    "scenario": "boss",
    "scenario_name": "1 alvo — boss (2 min)",
    "iterations": 10000,
-   "dps": 117.69391769630033,
-   "stdev": 8.988480857221644,
-   "ci95": 0.1761742248015442,
-   "p10": 106.04154694772356,
-   "p90": 129.17257493607423,
+   "dps": 115.43987240738232,
+   "stdev": 8.834222468264516,
+   "ci95": 0.17315076037798452,
+   "p10": 104.01192031299999,
+   "p90": 126.70758045498285,
    "breakdown": {
-    "melee": 50.44117685572072,
-    "whirlwind": 26.227387690460766,
+    "melee": 49.187123740079706,
+    "whirlwind": 25.603158770411603,
     "execute": 22.112047735648208,
-    "slam": 12.732600178293522,
-    "heroic_strike": 6.180705236176958
+    "slam": 12.476902200218131,
+    "heroic_strike": 6.0606399610245765
    },
    "casts_per_fight": {
     "whirlwind": 11.996100000001901,
@@ -1071,7 +1252,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -1082,7 +1263,8 @@
     "improved_rend": 3,
     "tactical_mastery": 3,
     "improved_heroic_strike": 3
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -1131,7 +1313,8 @@
     "mortal_strike": 1,
     "cruelty": 5,
     "unbridled_wrath": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -1141,17 +1324,17 @@
    "scenario": "mob1",
    "scenario_name": "1 mob (trash, ~25s)",
    "iterations": 10000,
-   "dps": 143.57819989507675,
-   "stdev": 26.504496276867776,
-   "ci95": 0.5194881270266084,
-   "p10": 108.7563935727293,
-   "p90": 177.82767614749682,
+   "dps": 140.35201072081105,
+   "stdev": 25.92682279325684,
+   "ci95": 0.508165726747834,
+   "p10": 106.30354866470735,
+   "p90": 173.8429796296539,
    "breakdown": {
-    "melee": 67.43059563656973,
+    "melee": 65.7540883020417,
     "execute": 27.511980821761842,
-    "whirlwind": 27.21487236204466,
-    "bloodthirst": 19.888090001021656,
-    "slam": 1.5326610736787263
+    "whirlwind": 26.56690104414796,
+    "bloodthirst": 19.01717089160515,
+    "slam": 1.5018696612545201
    },
    "casts_per_fight": {
     "whirlwind": 2.7101000000001725,
@@ -1167,7 +1350,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -1178,7 +1361,8 @@
     "bloodthirst": 1,
     "improved_rend": 3,
     "tactical_mastery": 3
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -1188,17 +1372,17 @@
    "scenario": "mob1",
    "scenario_name": "1 mob (trash, ~25s)",
    "iterations": 10000,
-   "dps": 137.55515335887577,
-   "stdev": 22.263608369215923,
-   "ci95": 0.4363667240366321,
-   "p10": 109.8043913797908,
-   "p90": 166.3789741512405,
+   "dps": 135.15857833954573,
+   "stdev": 21.934369848266225,
+   "ci95": 0.42991364902601803,
+   "p10": 107.78561290369733,
+   "p90": 163.55552607012146,
    "breakdown": {
-    "melee": 59.16495910301017,
+    "melee": 57.69405951477569,
     "execute": 37.73741578785885,
-    "whirlwind": 29.354135021650876,
-    "slam": 11.296975146632917,
-    "heroic_strike": 0.0016682997228881628
+    "whirlwind": 28.65530266626909,
+    "slam": 11.070164530208553,
+    "heroic_strike": 0.0016358404336313881
    },
    "casts_per_fight": {
     "whirlwind": 2.900400000000365,
@@ -1214,7 +1398,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -1225,7 +1409,8 @@
     "improved_rend": 3,
     "tactical_mastery": 3,
     "improved_heroic_strike": 3
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -1235,34 +1420,34 @@
    "scenario": "mob2",
    "scenario_name": "2 mobs (~30s)",
    "iterations": 10000,
-   "dps": 189.42382814830538,
-   "stdev": 26.753894895062373,
-   "ci95": 0.5243763399432225,
-   "p10": 155.677334570866,
-   "p90": 223.7842841929296,
+   "dps": 189.94402401654634,
+   "stdev": 26.82326513665036,
+   "ci95": 0.525735996678347,
+   "p10": 156.25929707881718,
+   "p90": 224.29117408832252,
    "breakdown": {
-    "melee": 62.53497381666792,
-    "sweeping_strikes": 40.548496390655195,
-    "execute": 29.986972609200528,
-    "overpower": 18.502637204624136,
-    "whirlwind": 16.26113385172003,
-    "deep_wounds": 8.58344097068639,
-    "mortal_strike": 5.96685902237798,
-    "rend": 4.731072008169152,
-    "slam": 2.3082422742040065
+    "melee": 62.666978005057686,
+    "sweeping_strikes": 40.70031477185613,
+    "execute": 30.08206537744453,
+    "overpower": 18.690529196295802,
+    "whirlwind": 16.25966978577001,
+    "deep_wounds": 8.580815751609824,
+    "mortal_strike": 5.902221729882605,
+    "rend": 4.725878511778251,
+    "slam": 2.335550886851501
    },
    "casts_per_fight": {
-    "execute": 3.391500000000151,
-    "stance_swap": 2.390999999999781,
-    "overpower": 1.6239999999998629,
-    "rend": 1.3658999999998773,
-    "whirlwind": 1.1954999999998905,
+    "execute": 3.3913000000001468,
+    "stance_swap": 2.3887999999997818,
+    "overpower": 1.6380999999998616,
+    "rend": 1.364699999999878,
+    "whirlwind": 1.1943999999998909,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.9944999999999068,
-    "mortal_strike": 0.6784999999999425,
-    "slam": 0.2705999999999865
+    "mortal_strike": 0.6796999999999426,
+    "slam": 0.27309999999998624
    },
-   "rage_wasted_per_sec": 0.13179038928116069,
+   "rage_wasted_per_sec": 0.13201972075323445,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -1279,7 +1464,8 @@
     "mortal_strike": 1,
     "cruelty": 5,
     "unbridled_wrath": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -1289,18 +1475,18 @@
    "scenario": "mob2",
    "scenario_name": "2 mobs (~30s)",
    "iterations": 10000,
-   "dps": 168.135584115068,
-   "stdev": 25.147158516737154,
-   "ci95": 0.49288430692804824,
-   "p10": 135.99587991163347,
-   "p90": 200.5383609148775,
+   "dps": 164.8163050356656,
+   "stdev": 24.672151463115746,
+   "ci95": 0.4835741686770686,
+   "p10": 133.2602729176287,
+   "p90": 196.6449372424637,
    "breakdown": {
-    "melee": 67.39640164055629,
+    "melee": 65.72082178738013,
     "execute": 44.54704623229531,
-    "whirlwind": 38.53231258481516,
-    "bloodthirst": 15.351729231283697,
-    "cleave": 2.306839781002555,
-    "slam": 0.0012546451149196853
+    "whirlwind": 37.61489491906503,
+    "bloodthirst": 14.679461841633639,
+    "cleave": 2.2528521072120467,
+    "slam": 0.001228148079262475
    },
    "casts_per_fight": {
     "execute": 4.964900000000231,
@@ -1317,7 +1503,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -1328,7 +1514,8 @@
     "bloodthirst": 1,
     "improved_rend": 3,
     "tactical_mastery": 3
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -1338,17 +1525,17 @@
    "scenario": "mob2",
    "scenario_name": "2 mobs (~30s)",
    "iterations": 10000,
-   "dps": 157.5850864379922,
-   "stdev": 20.304213545959396,
-   "ci95": 0.39796258550080416,
-   "p10": 131.64518948124194,
-   "p90": 183.5900328678256,
+   "dps": 154.81594594377327,
+   "stdev": 19.9756208445577,
+   "ci95": 0.3915221685533309,
+   "p10": 129.22962560223633,
+   "p90": 180.46703474280292,
    "breakdown": {
-    "melee": 53.17169523240403,
+    "melee": 51.8494505869383,
     "execute": 43.26929560970146,
-    "whirlwind": 41.14652868460395,
-    "cleave": 19.975878164264813,
-    "slam": 0.021688747018278214
+    "whirlwind": 40.16708291975001,
+    "cleave": 19.50886204212833,
+    "slam": 0.021254785255591067
    },
    "casts_per_fight": {
     "execute": 4.64930000000022,
@@ -1364,7 +1551,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -1375,7 +1562,8 @@
     "improved_rend": 3,
     "tactical_mastery": 3,
     "improved_heroic_strike": 3
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -1385,34 +1573,34 @@
    "scenario": "mob3",
    "scenario_name": "3 mobs (~30s)",
    "iterations": 10000,
-   "dps": 194.00414676502726,
-   "stdev": 25.724072087340996,
-   "ci95": 0.5041918129118835,
-   "p10": 161.25272533772778,
-   "p90": 227.0461661655979,
+   "dps": 194.17049696111764,
+   "stdev": 26.12747648085328,
+   "ci95": 0.5120985390247242,
+   "p10": 161.06368288656458,
+   "p90": 227.80045628872364,
    "breakdown": {
-    "melee": 62.37595591512196,
-    "sweeping_strikes": 38.73562195254891,
-    "execute": 36.52843701090289,
-    "whirlwind": 21.793098303029613,
-    "overpower": 16.001948459812965,
-    "deep_wounds": 8.520074303460769,
-    "mortal_strike": 4.4824245483636425,
-    "rend": 4.221203794924795,
-    "slam": 1.3453824768617686
+    "melee": 62.38663719217918,
+    "sweeping_strikes": 38.75129306024129,
+    "execute": 36.530952781676135,
+    "whirlwind": 21.84456352447827,
+    "overpower": 15.95725296383026,
+    "deep_wounds": 8.547252879162205,
+    "mortal_strike": 4.557121131657626,
+    "rend": 4.211013897377596,
+    "slam": 1.3844095305151152
    },
    "casts_per_fight": {
-    "execute": 4.426000000000171,
-    "stance_swap": 2.328199999999787,
-    "overpower": 1.4890999999998742,
-    "rend": 1.3550999999998787,
-    "whirlwind": 1.1640999999998936,
+    "execute": 4.4286000000001735,
+    "stance_swap": 2.3233999999997885,
+    "overpower": 1.490599999999874,
+    "rend": 1.349399999999879,
+    "whirlwind": 1.1616999999998943,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.9907999999999072,
-    "mortal_strike": 0.5527999999999555,
-    "slam": 0.16589999999999805
+    "mortal_strike": 0.5553999999999553,
+    "slam": 0.16859999999999775
    },
-   "rage_wasted_per_sec": 0.10827537917561196,
+   "rage_wasted_per_sec": 0.10755934422403166,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -1429,7 +1617,8 @@
     "mortal_strike": 1,
     "cruelty": 5,
     "unbridled_wrath": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -1439,17 +1628,17 @@
    "scenario": "mob3",
    "scenario_name": "3 mobs (~30s)",
    "iterations": 10000,
-   "dps": 185.6254272996798,
-   "stdev": 26.1440711232709,
-   "ci95": 0.5124237940161097,
-   "p10": 151.55320036677006,
-   "p90": 219.17088770764212,
+   "dps": 182.16139545463895,
+   "stdev": 25.66813028009969,
+   "ci95": 0.5030953534899539,
+   "p10": 148.69155876160846,
+   "p90": 215.07359881544713,
    "breakdown": {
-    "melee": 67.35181158928118,
+    "melee": 65.67685589473462,
     "execute": 54.02630175420267,
-    "whirlwind": 48.381336903006655,
-    "bloodthirst": 13.05190419012474,
-    "cleave": 2.814072863064498
+    "whirlwind": 47.229573734231195,
+    "bloodthirst": 12.480348411119886,
+    "cleave": 2.748315660350258
    },
    "casts_per_fight": {
     "execute": 6.3470000000002225,
@@ -1465,7 +1654,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -1476,7 +1665,8 @@
     "bloodthirst": 1,
     "improved_rend": 3,
     "tactical_mastery": 3
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -1486,16 +1676,16 @@
    "scenario": "mob3",
    "scenario_name": "3 mobs (~30s)",
    "iterations": 10000,
-   "dps": 175.3135104872072,
-   "stdev": 21.01737449689048,
-   "ci95": 0.41194054013905335,
-   "p10": 148.09484886137068,
-   "p90": 202.0630764892407,
+   "dps": 172.3188920795074,
+   "stdev": 20.663971333974565,
+   "ci95": 0.4050138381459015,
+   "p10": 145.56783772252638,
+   "p90": 198.52681009957772,
    "breakdown": {
-    "melee": 54.04183618198856,
-    "whirlwind": 51.88337742791239,
+    "melee": 52.69812917721715,
     "execute": 51.58959811013681,
-    "cleave": 17.79869876716926
+    "whirlwind": 50.64867029894535,
+    "cleave": 17.38249449320825
    },
    "casts_per_fight": {
     "execute": 5.923100000000271,
@@ -1510,7 +1700,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -1521,7 +1711,8 @@
     "improved_rend": 3,
     "tactical_mastery": 3,
     "improved_heroic_strike": 3
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -1531,34 +1722,34 @@
    "scenario": "mob4",
    "scenario_name": "4 mobs (~35s)",
    "iterations": 10000,
-   "dps": 197.95180266242411,
-   "stdev": 25.06642775239551,
-   "ci95": 0.491301983946952,
-   "p10": 165.93794656527703,
-   "p90": 229.58802495939196,
+   "dps": 197.9205421762779,
+   "stdev": 25.199439532190407,
+   "ci95": 0.49390901483093197,
+   "p10": 165.95916266145673,
+   "p90": 230.060114392775,
    "breakdown": {
-    "melee": 61.9206292152426,
-    "whirlwind": 44.812070102410054,
-    "execute": 43.16215344199384,
-    "sweeping_strikes": 32.15136751373308,
-    "deep_wounds": 9.93867254330544,
-    "overpower": 4.346781627535878,
-    "mortal_strike": 1.030958215387453,
-    "rend": 0.5418630889533858,
-    "slam": 0.047306913862687636
+    "melee": 61.952805149781106,
+    "whirlwind": 44.86666934274433,
+    "execute": 42.929085752255126,
+    "sweeping_strikes": 32.11430810349227,
+    "deep_wounds": 9.910873924709227,
+    "overpower": 4.506434015190122,
+    "mortal_strike": 1.0541912397633633,
+    "rend": 0.5420693868191674,
+    "slam": 0.04410526152295231
    },
    "casts_per_fight": {
-    "execute": 5.887500000000227,
-    "stance_swap": 4.001599999999633,
-    "whirlwind": 2.0007999999998165,
+    "execute": 5.866700000000224,
+    "stance_swap": 4.008999999999634,
+    "whirlwind": 2.004499999999817,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.9500999999999117,
-    "overpower": 0.457899999999973,
-    "rend": 0.3680999999999772,
-    "mortal_strike": 0.14410000000000045,
-    "slam": 0.006800000000000005
+    "overpower": 0.4723999999999719,
+    "rend": 0.3683999999999771,
+    "mortal_strike": 0.1446000000000004,
+    "slam": 0.006400000000000004
    },
-   "rage_wasted_per_sec": 0.18436889452505015,
+   "rage_wasted_per_sec": 0.1840389462511849,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -1575,7 +1766,8 @@
     "mortal_strike": 1,
     "cruelty": 5,
     "unbridled_wrath": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -1585,17 +1777,17 @@
    "scenario": "mob4",
    "scenario_name": "4 mobs (~35s)",
    "iterations": 10000,
-   "dps": 196.63232645874896,
-   "stdev": 26.32833493110796,
-   "ci95": 0.516035364649716,
-   "p10": 162.50969370992857,
-   "p90": 230.16322796003115,
+   "dps": 193.1443880728981,
+   "stdev": 25.86015541522995,
+   "ci95": 0.5068590461385071,
+   "p10": 159.60059144571275,
+   "p90": 226.13781030767407,
    "breakdown": {
-    "melee": 66.92420944702276,
+    "melee": 65.25981618240246,
     "execute": 61.97022678352594,
-    "whirlwind": 53.67119840297192,
-    "bloodthirst": 10.638606286335222,
-    "cleave": 3.42808553889309
+    "whirlwind": 52.393764086564026,
+    "bloodthirst": 10.172731206734772,
+    "cleave": 3.347849813671315
    },
    "casts_per_fight": {
     "execute": 8.074600000000034,
@@ -1611,7 +1803,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -1622,7 +1814,8 @@
     "bloodthirst": 1,
     "improved_rend": 3,
     "tactical_mastery": 3
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -1632,16 +1825,16 @@
    "scenario": "mob4",
    "scenario_name": "4 mobs (~35s)",
    "iterations": 10000,
-   "dps": 187.01321697086036,
-   "stdev": 21.654325303437748,
-   "ci95": 0.4244247759473799,
-   "p10": 159.15354013099537,
-   "p90": 214.53409668471252,
+   "dps": 183.9241532002578,
+   "stdev": 21.280716957963858,
+   "ci95": 0.4171020523760916,
+   "p10": 156.54944574019896,
+   "p90": 211.0125195368284,
    "breakdown": {
     "execute": 59.44370366864202,
-    "whirlwind": 57.41794595429272,
-    "melee": 55.39460925372116,
-    "cleave": 14.756958094204636
+    "whirlwind": 56.051278424675246,
+    "melee": 54.01749461911307,
+    "cleave": 14.411676487827501
    },
    "casts_per_fight": {
     "execute": 7.6147000000001075,
@@ -1656,7 +1849,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -1667,7 +1860,8 @@
     "improved_rend": 3,
     "tactical_mastery": 3,
     "improved_heroic_strike": 3
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -1677,34 +1871,34 @@
    "scenario": "mob6",
    "scenario_name": "6 mobs (~40s)",
    "iterations": 10000,
-   "dps": 192.0621842432917,
-   "stdev": 22.560057506240792,
-   "ci95": 0.4421771271223195,
-   "p10": 163.16851892301878,
-   "p90": 220.30489563155683,
+   "dps": 192.30263873258602,
+   "stdev": 22.640929191734937,
+   "ci95": 0.44376221215800477,
+   "p10": 163.58356078031952,
+   "p90": 221.48525199021793,
    "breakdown": {
-    "melee": 61.5618773796566,
-    "execute": 47.47900292419176,
-    "whirlwind": 40.361399999058165,
-    "sweeping_strikes": 29.07009808166344,
-    "deep_wounds": 8.830305786040945,
-    "overpower": 3.756126721826988,
-    "mortal_strike": 0.8659264437043329,
-    "rend": 0.09726500844429545,
-    "slam": 0.04018189870520104
+    "melee": 61.62486970136647,
+    "execute": 47.544452536629905,
+    "whirlwind": 40.38414698305799,
+    "sweeping_strikes": 29.160372521198795,
+    "deep_wounds": 8.807305884425244,
+    "overpower": 3.760123044739502,
+    "mortal_strike": 0.8752559183949128,
+    "rend": 0.10166046127350581,
+    "slam": 0.044451681499741706
    },
    "casts_per_fight": {
-    "execute": 7.279300000000172,
-    "stance_swap": 3.9413999999996374,
-    "whirlwind": 1.9706999999998187,
+    "execute": 7.266300000000181,
+    "stance_swap": 3.9479999999996367,
+    "whirlwind": 1.9739999999998183,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.9578999999999108,
-    "overpower": 0.4321999999999752,
-    "mortal_strike": 0.13250000000000173,
-    "rend": 0.07920000000000124,
-    "slam": 0.006100000000000003
+    "overpower": 0.43429999999997543,
+    "mortal_strike": 0.13230000000000175,
+    "rend": 0.08150000000000131,
+    "slam": 0.006600000000000004
    },
-   "rage_wasted_per_sec": 0.18084266596313395,
+   "rage_wasted_per_sec": 0.18149112695287625,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -1721,7 +1915,8 @@
     "mortal_strike": 1,
     "cruelty": 5,
     "unbridled_wrath": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -1731,17 +1926,17 @@
    "scenario": "mob6",
    "scenario_name": "6 mobs (~40s)",
    "iterations": 10000,
-   "dps": 194.14308669327073,
-   "stdev": 24.86137176440129,
-   "ci95": 0.4872828865822653,
-   "p10": 162.3297640825537,
-   "p90": 226.46241352700764,
+   "dps": 190.85954851285254,
+   "stdev": 24.43533752653194,
+   "ci95": 0.478932615520026,
+   "p10": 159.52493011742297,
+   "p90": 222.58446040602266,
    "breakdown": {
     "execute": 67.06129043709153,
-    "melee": 66.96977477123902,
-    "whirlwind": 47.56570189697586,
-    "bloodthirst": 9.47647332144377,
-    "cleave": 3.069846266520115
+    "melee": 65.30490646276859,
+    "whirlwind": 46.43380110590285,
+    "bloodthirst": 9.061489192495419,
+    "cleave": 2.9980613145939947
    },
    "casts_per_fight": {
     "execute": 9.795799999999591,
@@ -1757,7 +1952,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -1768,7 +1963,8 @@
     "bloodthirst": 1,
     "improved_rend": 3,
     "tactical_mastery": 3
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -1778,16 +1974,16 @@
    "scenario": "mob6",
    "scenario_name": "6 mobs (~40s)",
    "iterations": 10000,
-   "dps": 184.0467247145553,
-   "stdev": 20.469996678483906,
-   "ci95": 0.40121193489828455,
-   "p10": 157.74281074978714,
-   "p90": 210.06655987688043,
+   "dps": 181.1262807643493,
+   "stdev": 20.115352333877894,
+   "ci95": 0.3942609057440067,
+   "p10": 155.3245925889612,
+   "p90": 206.65393845198938,
    "breakdown": {
     "execute": 63.5965106458272,
-    "melee": 55.908078588356595,
-    "whirlwind": 51.25298700605986,
-    "cleave": 13.289148474311252
+    "melee": 54.518409353029284,
+    "whirlwind": 50.03316985731895,
+    "cleave": 12.978190908174005
    },
    "casts_per_fight": {
     "execute": 9.185399999999687,
@@ -1802,7 +1998,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -1813,7 +2009,8 @@
     "improved_rend": 3,
     "tactical_mastery": 3,
     "improved_heroic_strike": 3
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -1823,36 +2020,36 @@
    "scenario": "boss_adds",
    "scenario_name": "Boss + 2 adds (2 min, adds 30s–55s)",
    "iterations": 10000,
-   "dps": 160.55261024753395,
-   "stdev": 12.13317299489096,
-   "ci95": 0.2378101906998628,
-   "p10": 145.07915881989308,
-   "p90": 175.97231648874387,
+   "dps": 160.38554804528178,
+   "stdev": 12.133564387881421,
+   "ci95": 0.23781786200247584,
+   "p10": 144.93096203295062,
+   "p90": 175.67650554472877,
    "breakdown": {
-    "melee": 58.088405849021356,
-    "execute": 22.41780467338094,
-    "overpower": 21.94672919026897,
-    "mortal_strike": 16.562152783362002,
-    "deep_wounds": 10.538004701821311,
-    "sweeping_strikes": 9.939499708148924,
-    "slam": 9.253805558768951,
-    "whirlwind": 6.079317273512496,
-    "rend": 5.7264684750002885,
-    "heroic_strike": 0.00042203424865341216
+    "melee": 58.06445516870615,
+    "execute": 22.44001791917668,
+    "overpower": 21.812662623391127,
+    "mortal_strike": 16.551898142500068,
+    "deep_wounds": 10.519749826642672,
+    "sweeping_strikes": 9.909784904184878,
+    "slam": 9.255432188951907,
+    "whirlwind": 6.10553401431504,
+    "rend": 5.725817370000286,
+    "heroic_strike": 0.000195887413149669
    },
    "casts_per_fight": {
-    "execute": 9.755799999999516,
-    "mortal_strike": 7.354200000000234,
-    "overpower": 7.324200000000131,
-    "rend": 5.529300000000084,
-    "slam": 4.168200000000172,
-    "stance_swap": 2.263199999999795,
+    "execute": 9.754999999999512,
+    "mortal_strike": 7.334300000000227,
+    "overpower": 7.2907000000001245,
+    "rend": 5.522400000000066,
+    "slam": 4.150200000000167,
+    "stance_swap": 2.274199999999794,
     "bloodrage": 1.9999999999998124,
-    "whirlwind": 1.1315999999998976,
+    "whirlwind": 1.137099999999897,
     "sweeping_strikes": 0.9311999999999138,
-    "heroic_strike": 0.0002
+    "heroic_strike": 0.0001
    },
-   "rage_wasted_per_sec": 0.045306999999999285,
+   "rage_wasted_per_sec": 0.04584699999999934,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -1869,7 +2066,8 @@
     "mortal_strike": 1,
     "cruelty": 5,
     "unbridled_wrath": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -1879,19 +2077,19 @@
    "scenario": "boss_adds",
    "scenario_name": "Boss + 2 adds (2 min, adds 30s–55s)",
    "iterations": 10000,
-   "dps": 141.95271838198877,
-   "stdev": 12.578241487373925,
-   "ci95": 0.24653353315252893,
-   "p10": 125.90887369498867,
-   "p90": 158.19713915930916,
+   "dps": 138.8485198906482,
+   "stdev": 12.319873966800744,
+   "ci95": 0.2414695297492946,
+   "p10": 123.1391520582924,
+   "p90": 154.74677039603048,
    "breakdown": {
-    "melee": 64.76636113248205,
-    "whirlwind": 29.350257933446308,
+    "melee": 63.15597358792777,
+    "whirlwind": 28.65152001145749,
     "execute": 28.065098369052492,
-    "bloodthirst": 16.67331799871101,
-    "slam": 2.292969826682982,
-    "cleave": 0.8043069475258121,
-    "heroic_strike": 0.00040617408781158746
+    "bloodthirst": 15.943176931283414,
+    "slam": 2.246867350549659,
+    "cleave": 0.7854854048052247,
+    "heroic_strike": 0.0003982355728852183
    },
    "casts_per_fight": {
     "execute": 11.631799999999933,
@@ -1910,7 +2108,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -1921,7 +2119,8 @@
     "bloodthirst": 1,
     "improved_rend": 3,
     "tactical_mastery": 3
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -1931,18 +2130,18 @@
    "scenario": "boss_adds",
    "scenario_name": "Boss + 2 adds (2 min, adds 30s–55s)",
    "iterations": 10000,
-   "dps": 132.43710746800204,
-   "stdev": 10.00757809078239,
-   "ci95": 0.19614853057933485,
-   "p10": 119.67756731191653,
-   "p90": 145.33622170966393,
+   "dps": 129.97192842499598,
+   "stdev": 9.835746389229977,
+   "ci95": 0.19278062922890754,
+   "p10": 117.46130401556115,
+   "p90": 142.65056000540073,
    "breakdown": {
-    "melee": 52.818534862725734,
-    "whirlwind": 31.911646409521303,
+    "melee": 51.50523848036957,
+    "whirlwind": 31.15217682767216,
     "execute": 29.520064013189934,
-    "slam": 9.063304351781788,
-    "cleave": 8.372697200832986,
-    "heroic_strike": 0.7508606299504617
+    "slam": 8.881244100127406,
+    "cleave": 8.176923835816062,
+    "heroic_strike": 0.7362811678210508
    },
    "casts_per_fight": {
     "whirlwind": 11.2095999999992,
@@ -1960,7 +2159,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -1971,6 +2170,180 @@
     "improved_rend": 3,
     "tactical_mastery": 3,
     "improved_heroic_strike": 3
+   },
+   "solo": null
+  },
+  {
+   "build": "arms",
+   "build_name": "Arms 31/20/0",
+   "split": "31/6/0",
+   "level": 46,
+   "scenario": "solo",
+   "scenario_name": "Solo: 1 mob do mesmo nível (upando)",
+   "iterations": 10000,
+   "dps": 209.72521444811383,
+   "stdev": 59.26654004852999,
+   "ci95": 1.1616241849511877,
+   "p10": 141.55162840390645,
+   "p90": 306.91908873744126,
+   "breakdown": {
+    "melee": 76.65252380985484,
+    "mortal_strike": 37.83961122449713,
+    "overpower": 34.61927025380549,
+    "execute": 26.116855816186497,
+    "slam": 21.86387377646566,
+    "deep_wounds": 7.191640156453223,
+    "rend": 5.44143941085084
+   },
+   "casts_per_fight": {
+    "mortal_strike": 1.625999999999853,
+    "rend": 1.155999999999895,
+    "overpower": 1.0753999999999078,
+    "bloodrage": 0.9999999999999062,
+    "slam": 0.8870999999999196,
+    "execute": 0.8654999999999257,
+    "heroic_strike": 0.0001
+   },
+   "rage_wasted_per_sec": 0.0,
+   "talents": {
+    "improved_heroic_strike": 3,
+    "improved_rend": 3,
+    "tactical_mastery": 3,
+    "improved_overpower": 2,
+    "anger_management": 1,
+    "deep_wounds": 3,
+    "two_handed_weapon_specialization": 3,
+    "impale": 2,
+    "sweeping_strikes": 1,
+    "bloodthrill": 2,
+    "weaponmaster": 5,
+    "improved_slam": 2,
+    "mortal_strike": 1,
+    "cruelty": 5,
+    "unbridled_wrath": 1
+   },
+   "solo": {
+    "ttk": 12.158269999999721,
+    "dmg_taken": 385.24352606783276,
+    "rs_cost": 0.0,
+    "heal_blood_craze": 0.0,
+    "heal_gore_drinker": 0.0,
+    "hp_lost": 385.2435260678328,
+    "eat_time": 6.853120131909409,
+    "travel": 10,
+    "kills_per_hour": 124.08919336962146
+   }
+  },
+  {
+   "build": "fury_2h",
+   "build_name": "Fury 2M 20/31/0",
+   "split": "6/31/0",
+   "level": 46,
+   "scenario": "solo",
+   "scenario_name": "Solo: 1 mob do mesmo nível (upando)",
+   "iterations": 10000,
+   "dps": 167.84345411221824,
+   "stdev": 48.192187476564456,
+   "ci95": 0.9445668745406632,
+   "p10": 110.58103264968737,
+   "p90": 238.7386946346888,
+   "breakdown": {
+    "melee": 78.19490473475376,
+    "whirlwind": 37.35870943828382,
+    "execute": 26.81950981229297,
+    "bloodthirst": 22.941384005458556,
+    "slam": 2.528946121429704
+   },
+   "casts_per_fight": {
+    "whirlwind": 2.131699999999825,
+    "bloodthirst": 1.7186999999998422,
+    "execute": 1.0643999999999045,
+    "berserker_rage": 1.0044999999999058,
+    "bloodrage": 0.9999999999999062,
+    "slam": 0.14290000000000058
+   },
+   "rage_wasted_per_sec": 0.0,
+   "talents": {
+    "cruelty": 5,
+    "unbridled_wrath": 5,
+    "blood_craze": 3,
+    "enrage": 4,
+    "reckless_swings": 1,
+    "improved_execute": 2,
+    "improved_berserker_rage": 2,
+    "death_wish": 1,
+    "gore_drinker": 2,
+    "improved_whirlwind": 2,
+    "flurry": 3,
+    "bloodthirst": 1,
+    "improved_rend": 3,
+    "tactical_mastery": 3
+   },
+   "solo": {
+    "ttk": 15.3894050295855,
+    "dmg_taken": 550.5272561730262,
+    "rs_cost": 0.0,
+    "heal_blood_craze": 14.456200000000507,
+    "heal_gore_drinker": 141.90713465494002,
+    "hp_lost": 394.1639215180827,
+    "eat_time": 7.047041772132233,
+    "travel": 10,
+    "kills_per_hour": 110.9862625214965
+   }
+  },
+  {
+   "build": "fury_2h_hibrida",
+   "build_name": "Fury 2M híbrida 23/28/0",
+   "split": "9/28/0",
+   "level": 46,
+   "scenario": "solo",
+   "scenario_name": "Solo: 1 mob do mesmo nível (upando)",
+   "iterations": 10000,
+   "dps": 157.18647334652204,
+   "stdev": 41.9296615528202,
+   "ci95": 0.8218213664352758,
+   "p10": 111.1301584714035,
+   "p90": 215.35656613428208,
+   "breakdown": {
+    "melee": 65.53979107984534,
+    "whirlwind": 39.96850583142478,
+    "execute": 34.72280058716194,
+    "slam": 16.955375848089865
+   },
+   "casts_per_fight": {
+    "whirlwind": 2.5601000000000105,
+    "execute": 1.1105999999998988,
+    "slam": 1.0381999999999036,
+    "berserker_rage": 1.005299999999906,
+    "bloodrage": 0.9999999999999062
+   },
+   "rage_wasted_per_sec": 0.0,
+   "talents": {
+    "cruelty": 5,
+    "unbridled_wrath": 5,
+    "blood_craze": 3,
+    "enrage": 4,
+    "reckless_swings": 1,
+    "improved_execute": 2,
+    "improved_berserker_rage": 2,
+    "death_wish": 1,
+    "gore_drinker": 2,
+    "improved_whirlwind": 2,
+    "flurry": 1,
+    "improved_rend": 3,
+    "tactical_mastery": 3,
+    "improved_heroic_strike": 3
+   },
+   "solo": {
+    "ttk": 16.77980239669417,
+    "dmg_taken": 601.6788888466319,
+    "rs_cost": 0.0,
+    "heal_blood_craze": 16.418600000000534,
+    "heal_gore_drinker": 105.02348370903215,
+    "hp_lost": 480.23680513759587,
+    "eat_time": 8.918191416034693,
+    "travel": 10,
+    "kills_per_hour": 100.84600324840511
    }
   },
   {
@@ -1981,20 +2354,20 @@
    "scenario": "boss",
    "scenario_name": "1 alvo — boss (2 min)",
    "iterations": 10000,
-   "dps": 201.03978265393243,
-   "stdev": 14.521244963372983,
-   "ci95": 0.28461640128211046,
-   "p10": 182.17279138730285,
-   "p90": 219.5356116932894,
+   "dps": 199.96550534556226,
+   "stdev": 14.441328917621812,
+   "ci95": 0.28305004678538753,
+   "p10": 181.18812041446083,
+   "p90": 218.3634666382978,
    "breakdown": {
-    "melee": 72.15204465529297,
-    "overpower": 33.46881428295739,
-    "mortal_strike": 32.792845575236186,
+    "melee": 71.64373803977921,
+    "overpower": 33.26098029800006,
+    "mortal_strike": 32.63625461627651,
     "execute": 23.2800790122532,
-    "slam": 17.03569967958584,
-    "deep_wounds": 14.86327591843324,
+    "slam": 16.938907861691245,
+    "deep_wounds": 14.758565618303662,
     "rend": 7.438974794998977,
-    "heroic_strike": 0.008048735173704632
+    "heroic_strike": 0.008005104258500088
    },
    "casts_per_fight": {
     "mortal_strike": 10.741599999999371,
@@ -2023,8 +2396,9 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 1
-   }
+    "enrage": 1
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -2034,19 +2408,19 @@
    "scenario": "boss",
    "scenario_name": "1 alvo — boss (2 min)",
    "iterations": 10000,
-   "dps": 184.30768116696046,
-   "stdev": 17.463866525612367,
-   "ci95": 0.3422917839020024,
-   "p10": 161.6794822692028,
-   "p90": 206.49477314137093,
+   "dps": 179.59925225922075,
+   "stdev": 17.034239601479793,
+   "ci95": 0.33387109618900396,
+   "p10": 157.48351209925522,
+   "p90": 201.2580896046424,
    "breakdown": {
-    "melee": 80.52172333387404,
-    "whirlwind": 31.264780160420045,
+    "melee": 78.29946767483762,
+    "whirlwind": 30.447456297766443,
     "execute": 28.135466715941696,
-    "bloodthirst": 26.64362033698909,
-    "deep_wounds": 11.668470546500002,
-    "slam": 6.066273511200019,
-    "heroic_strike": 0.00734656203639089
+    "bloodthirst": 25.432483298222284,
+    "deep_wounds": 11.346463218750012,
+    "slam": 5.930723191632072,
+    "heroic_strike": 0.007191862071122155
    },
    "casts_per_fight": {
     "bloodthirst": 11.506399999999957,
@@ -2064,7 +2438,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -2079,7 +2453,8 @@
     "improved_overpower": 1,
     "deep_wounds": 3,
     "anger_management": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -2089,18 +2464,18 @@
    "scenario": "boss",
    "scenario_name": "1 alvo — boss (2 min)",
    "iterations": 10000,
-   "dps": 170.7233383481063,
-   "stdev": 13.929333797996978,
-   "ci95": 0.27301494244074076,
-   "p10": 152.93062557374597,
-   "p90": 188.98344185791305,
+   "dps": 167.11175082009956,
+   "stdev": 13.649043662543674,
+   "ci95": 0.267521255785856,
+   "p10": 149.68568557650775,
+   "p90": 185.01081877943506,
    "breakdown": {
-    "melee": 64.23866456915663,
-    "whirlwind": 34.62279788350741,
+    "melee": 62.465613694102665,
+    "whirlwind": 33.717829474796225,
     "execute": 32.168776156030134,
-    "slam": 17.313142640787447,
-    "deep_wounds": 11.261925871560079,
-    "heroic_strike": 11.118031227064376
+    "slam": 16.926299023636652,
+    "deep_wounds": 10.951137697499973,
+    "heroic_strike": 10.882094774033867
    },
    "casts_per_fight": {
     "whirlwind": 11.995000000001895,
@@ -2117,7 +2492,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -2132,7 +2507,8 @@
     "deep_wounds": 3,
     "anger_management": 1,
     "two_handed_weapon_specialization": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -2142,18 +2518,18 @@
    "scenario": "mob1",
    "scenario_name": "1 mob (trash, ~25s)",
    "iterations": 10000,
-   "dps": 221.0823509723444,
-   "stdev": 32.97018728291551,
-   "ci95": 0.6462156707451441,
-   "p10": 179.50800823518398,
-   "p90": 262.79867473656407,
+   "dps": 219.93017597627835,
+   "stdev": 32.801044578109064,
+   "ci95": 0.6429004737309377,
+   "p10": 178.5662667110782,
+   "p90": 261.4061520684504,
    "breakdown": {
-    "melee": 80.32358402423144,
-    "mortal_strike": 36.99385516554079,
-    "overpower": 35.56091383556487,
+    "melee": 79.75753515655707,
+    "mortal_strike": 36.81724001748234,
+    "overpower": 35.34010354261854,
     "execute": 30.933987111800946,
-    "slam": 17.17228844207952,
-    "deep_wounds": 12.9382535805339,
+    "slam": 17.074736463967138,
+    "deep_wounds": 12.847104871258512,
     "rend": 7.159468812593537
    },
    "casts_per_fight": {
@@ -2182,8 +2558,9 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 1
-   }
+    "enrage": 1
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -2193,18 +2570,18 @@
    "scenario": "mob1",
    "scenario_name": "1 mob (trash, ~25s)",
    "iterations": 10000,
-   "dps": 200.67621777818934,
-   "stdev": 37.42452140875924,
-   "ci95": 0.733520619611681,
-   "p10": 151.52989208489538,
-   "p90": 248.4364665153999,
+   "dps": 195.77377951524696,
+   "stdev": 36.56131988509534,
+   "ci95": 0.7166018697478685,
+   "p10": 147.7354505649842,
+   "p90": 242.34824375090014,
    "breakdown": {
-    "melee": 85.23886015267429,
+    "melee": 82.88568028837459,
     "execute": 38.10641896042925,
-    "whirlwind": 35.83497220000186,
-    "bloodthirst": 27.444944325588562,
-    "deep_wounds": 9.744039532558602,
-    "slam": 4.306982606937446
+    "whirlwind": 34.89841968666524,
+    "bloodthirst": 26.197381562751122,
+    "deep_wounds": 9.475139498156915,
+    "slam": 4.2107395188701435
    },
    "casts_per_fight": {
     "whirlwind": 2.7888000000002546,
@@ -2220,7 +2597,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -2235,7 +2612,8 @@
     "improved_overpower": 1,
     "deep_wounds": 3,
     "anger_management": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -2245,18 +2623,18 @@
    "scenario": "mob1",
    "scenario_name": "1 mob (trash, ~25s)",
    "iterations": 10000,
-   "dps": 197.03026929585516,
-   "stdev": 33.243402396791836,
-   "ci95": 0.65157068697712,
-   "p10": 154.49676956113555,
-   "p90": 239.94672255643326,
+   "dps": 193.2315782106385,
+   "stdev": 32.66011556911823,
+   "ci95": 0.6401382651547174,
+   "p10": 151.55644393579306,
+   "p90": 235.18025075291303,
    "breakdown": {
-    "melee": 76.91372855400883,
+    "melee": 74.7907839326603,
     "execute": 53.96182312834993,
-    "whirlwind": 39.247305818678136,
-    "slam": 17.47470102264497,
-    "deep_wounds": 9.385549291181146,
-    "heroic_strike": 0.04716148099188935
+    "whirlwind": 38.22181319086747,
+    "slam": 17.08445766348889,
+    "deep_wounds": 9.126542282964012,
+    "heroic_strike": 0.04615801230798015
    },
    "casts_per_fight": {
     "whirlwind": 2.9236000000003974,
@@ -2272,7 +2650,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -2287,7 +2665,8 @@
     "deep_wounds": 3,
     "anger_management": 1,
     "two_handed_weapon_specialization": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -2297,36 +2676,34 @@
    "scenario": "mob2",
    "scenario_name": "2 mobs (~30s)",
    "iterations": 10000,
-   "dps": 248.21608228295855,
-   "stdev": 34.960473317261425,
-   "ci95": 0.6852252770183239,
-   "p10": 203.4720852718503,
-   "p90": 293.36147678760386,
+   "dps": 246.95673983969857,
+   "stdev": 34.21918018722253,
+   "ci95": 0.6706959316695615,
+   "p10": 203.39303944967057,
+   "p90": 290.67030734014634,
    "breakdown": {
-    "melee": 78.85999556193154,
-    "sweeping_strikes": 52.625423972489855,
-    "execute": 41.495752316302955,
-    "overpower": 23.51107407705819,
-    "whirlwind": 23.434303786850208,
-    "deep_wounds": 11.995457383654033,
-    "mortal_strike": 8.609154701430006,
-    "rend": 6.059262366317627,
-    "slam": 1.6239996964992027,
-    "cleave": 0.0016584204249120251
+    "melee": 78.09325226097576,
+    "sweeping_strikes": 52.42387304459699,
+    "execute": 41.572063321538565,
+    "overpower": 23.507293930135074,
+    "whirlwind": 23.272548077319566,
+    "deep_wounds": 11.97931066093576,
+    "mortal_strike": 8.422349731889925,
+    "rend": 6.067836578669212,
+    "slam": 1.618212233637528
    },
    "casts_per_fight": {
-    "execute": 3.325000000000132,
-    "stance_swap": 2.694199999999754,
-    "overpower": 1.6494999999998623,
-    "whirlwind": 1.347099999999877,
-    "rend": 1.345399999999879,
+    "execute": 3.3247000000001425,
+    "stance_swap": 2.694599999999754,
+    "overpower": 1.6566999999998602,
+    "whirlwind": 1.347299999999877,
+    "rend": 1.345299999999879,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.9969999999999065,
-    "mortal_strike": 0.7297999999999368,
-    "slam": 0.1454000000000003,
-    "cleave": 0.0001
+    "mortal_strike": 0.7172999999999381,
+    "slam": 0.14530000000000032
    },
-   "rage_wasted_per_sec": 0.17852604984275414,
+   "rage_wasted_per_sec": 0.1778821579067775,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -2344,8 +2721,9 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 1
-   }
+    "enrage": 1
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -2355,19 +2733,19 @@
    "scenario": "mob2",
    "scenario_name": "2 mobs (~30s)",
    "iterations": 10000,
-   "dps": 233.91716416896867,
-   "stdev": 36.09472669757127,
-   "ci95": 0.7074566432723968,
-   "p10": 186.4951444307922,
-   "p90": 280.11158796193155,
+   "dps": 228.9692637187358,
+   "stdev": 35.31801041574615,
+   "ci95": 0.6922330041486245,
+   "p10": 182.59581256482036,
+   "p90": 274.1020752054599,
    "breakdown": {
-    "melee": 82.09629408314419,
+    "melee": 79.83197495985618,
     "execute": 63.00493934628145,
-    "whirlwind": 48.530328803238085,
-    "bloodthirst": 18.306619178417602,
-    "deep_wounds": 11.414976111718351,
-    "cleave": 10.563166629397644,
-    "slam": 0.000840016771582229
+    "whirlwind": 47.2621840862526,
+    "bloodthirst": 17.474456572092127,
+    "deep_wounds": 11.099964307950643,
+    "cleave": 10.294923381498144,
+    "slam": 0.0008210648049073909
    },
    "casts_per_fight": {
     "execute": 5.019200000000237,
@@ -2384,7 +2762,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -2399,7 +2777,8 @@
     "improved_overpower": 1,
     "deep_wounds": 3,
     "anger_management": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -2409,18 +2788,18 @@
    "scenario": "mob2",
    "scenario_name": "2 mobs (~30s)",
    "iterations": 10000,
-   "dps": 229.90666179794016,
-   "stdev": 31.915208100868092,
-   "ci95": 0.6255380787770146,
-   "p10": 188.57129390392984,
-   "p90": 269.90931952725566,
+   "dps": 225.49333594811876,
+   "stdev": 31.30150598651576,
+   "ci95": 0.6135095173357089,
+   "p10": 184.88644226690735,
+   "p90": 264.72570426894083,
    "breakdown": {
-    "melee": 68.38959212176721,
+    "melee": 66.50274770158816,
     "execute": 64.68002328171698,
-    "whirlwind": 54.67215199926276,
-    "cleave": 29.941465023285343,
-    "deep_wounds": 12.209751035492953,
-    "slam": 0.013678336415246654
+    "whirlwind": 53.24357593779491,
+    "cleave": 29.180815960915734,
+    "deep_wounds": 11.872806335862963,
+    "slam": 0.013366730240027437
    },
    "casts_per_fight": {
     "execute": 4.867000000000223,
@@ -2436,7 +2815,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -2451,7 +2830,8 @@
     "deep_wounds": 3,
     "anger_management": 1,
     "two_handed_weapon_specialization": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -2461,34 +2841,34 @@
    "scenario": "mob3",
    "scenario_name": "3 mobs (~30s)",
    "iterations": 10000,
-   "dps": 255.58102831275585,
-   "stdev": 33.979666926659434,
-   "ci95": 0.6660014717625249,
-   "p10": 212.62849597894473,
-   "p90": 299.1264036727484,
+   "dps": 254.4282878133553,
+   "stdev": 33.646789035267226,
+   "ci95": 0.6594770650912376,
+   "p10": 212.17481714370518,
+   "p90": 297.8371840360858,
    "breakdown": {
-    "melee": 78.72914057532282,
-    "execute": 50.79331471606184,
-    "sweeping_strikes": 49.89399632740091,
-    "whirlwind": 31.046239952702106,
-    "overpower": 20.222677069435278,
-    "deep_wounds": 12.091568099497062,
-    "mortal_strike": 6.358560701654211,
-    "rend": 5.416634371247088,
-    "slam": 1.0288964994344083
+    "melee": 78.22805459745535,
+    "execute": 50.814876640409125,
+    "sweeping_strikes": 49.664327111550016,
+    "whirlwind": 30.804700241307078,
+    "overpower": 20.13749437572218,
+    "deep_wounds": 11.982484967847519,
+    "mortal_strike": 6.414639665879815,
+    "rend": 5.412334639856377,
+    "slam": 0.9693755733283194
    },
    "casts_per_fight": {
-    "execute": 4.38230000000019,
-    "stance_swap": 2.598399999999763,
-    "overpower": 1.5137999999998737,
-    "rend": 1.334599999999879,
-    "whirlwind": 1.2991999999998816,
+    "execute": 4.3818000000002,
+    "stance_swap": 2.610599999999762,
+    "overpower": 1.5136999999998735,
+    "rend": 1.3337999999998793,
+    "whirlwind": 1.305299999999881,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.9915999999999071,
-    "mortal_strike": 0.5822999999999523,
-    "slam": 0.10050000000000185
+    "mortal_strike": 0.5865999999999518,
+    "slam": 0.09400000000000167
    },
-   "rage_wasted_per_sec": 0.1550089729836158,
+   "rage_wasted_per_sec": 0.15554773867500668,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -2506,8 +2886,9 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 1
-   }
+    "enrage": 1
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -2517,18 +2898,18 @@
    "scenario": "mob3",
    "scenario_name": "3 mobs (~30s)",
    "iterations": 10000,
-   "dps": 258.50865791889646,
-   "stdev": 37.87037762655185,
-   "ci95": 0.7422594014804162,
-   "p10": 210.13461040889237,
-   "p90": 306.8480498419642,
+   "dps": 253.32554094649856,
+   "stdev": 37.09579804566669,
+   "ci95": 0.7270776416950672,
+   "p10": 205.94349966407881,
+   "p90": 300.79568231376106,
    "breakdown": {
-    "melee": 82.3353423053081,
+    "melee": 80.06301925446989,
     "execute": 76.19698613318529,
-    "whirlwind": 61.4177583244264,
-    "bloodthirst": 14.893493729958763,
-    "deep_wounds": 12.637994981644429,
-    "cleave": 11.027082444373827
+    "whirlwind": 59.81307791706135,
+    "bloodthirst": 14.21648130954276,
+    "deep_wounds": 12.289232307398553,
+    "cleave": 10.746744024841187
    },
    "casts_per_fight": {
     "execute": 6.419700000000257,
@@ -2544,7 +2925,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -2559,7 +2940,8 @@
     "improved_overpower": 1,
     "deep_wounds": 3,
     "anger_management": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -2569,18 +2951,18 @@
    "scenario": "mob3",
    "scenario_name": "3 mobs (~30s)",
    "iterations": 10000,
-   "dps": 254.6885107728541,
-   "stdev": 32.56977887770953,
-   "ci95": 0.6383676660031068,
-   "p10": 212.61294196109546,
-   "p90": 295.9541595450532,
+   "dps": 249.94369364704062,
+   "stdev": 31.913831294766204,
+   "ci95": 0.6255110933774176,
+   "p10": 208.6055811433246,
+   "p90": 290.4073051647732,
    "breakdown": {
     "execute": 77.07979607007539,
-    "melee": 70.22480155510408,
-    "whirlwind": 68.7000440766899,
-    "cleave": 25.33136206852485,
-    "deep_wounds": 13.348603504727551,
-    "slam": 0.003903497732090396
+    "melee": 68.28678995350108,
+    "whirlwind": 66.90470477436047,
+    "cleave": 24.68835846061753,
+    "deep_wounds": 12.98023062101307,
+    "slam": 0.0038137674731407406
    },
    "casts_per_fight": {
     "execute": 6.1197000000003055,
@@ -2596,7 +2978,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -2611,7 +2993,8 @@
     "deep_wounds": 3,
     "anger_management": 1,
     "two_handed_weapon_specialization": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -2621,34 +3004,34 @@
    "scenario": "mob4",
    "scenario_name": "4 mobs (~35s)",
    "iterations": 10000,
-   "dps": 259.7155357359158,
-   "stdev": 31.71881854801913,
-   "ci95": 0.6216888435411749,
-   "p10": 219.8373709776522,
-   "p90": 300.9355646070703,
+   "dps": 258.3999506065845,
+   "stdev": 31.56913452928077,
+   "ci95": 0.6187550367739031,
+   "p10": 218.60782045179891,
+   "p90": 298.6593094550374,
    "breakdown": {
-    "melee": 78.0652073598018,
-    "execute": 60.82882120312119,
-    "whirlwind": 57.821142495035794,
-    "sweeping_strikes": 41.92686251420349,
-    "deep_wounds": 14.046393485860108,
-    "overpower": 5.286676650884684,
-    "mortal_strike": 1.0612148796637908,
-    "rend": 0.6599386161233456,
-    "slam": 0.019278531222052045
+    "melee": 77.48046296594569,
+    "execute": 60.97007296920933,
+    "whirlwind": 57.26900724955078,
+    "sweeping_strikes": 41.8472024103241,
+    "deep_wounds": 13.883514801566013,
+    "overpower": 5.221652467721665,
+    "mortal_strike": 1.0412173003287601,
+    "rend": 0.6667526434782863,
+    "slam": 0.020067798459740365
    },
    "casts_per_fight": {
-    "execute": 5.892900000000255,
-    "stance_swap": 4.053199999999638,
-    "whirlwind": 2.026599999999819,
+    "execute": 5.888600000000244,
+    "stance_swap": 4.051599999999637,
+    "whirlwind": 2.0257999999998186,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.947399999999912,
-    "overpower": 0.44349999999997397,
-    "rend": 0.34559999999997904,
-    "mortal_strike": 0.11090000000000214,
-    "slam": 0.0020000000000000005
+    "overpower": 0.4410999999999747,
+    "rend": 0.34629999999997946,
+    "mortal_strike": 0.105700000000002,
+    "slam": 0.0021000000000000003
    },
-   "rage_wasted_per_sec": 0.3152938393269757,
+   "rage_wasted_per_sec": 0.31514300164823045,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -2666,8 +3049,9 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 1
-   }
+    "enrage": 1
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -2677,18 +3061,18 @@
    "scenario": "mob4",
    "scenario_name": "4 mobs (~35s)",
    "iterations": 10000,
-   "dps": 274.25016841186545,
-   "stdev": 37.35729615154459,
-   "ci95": 0.7322030045702739,
-   "p10": 225.94737716042889,
-   "p90": 322.2889417412267,
+   "dps": 269.00612101925253,
+   "stdev": 36.61185332070369,
+   "ci95": 0.7175923250857923,
+   "p10": 221.58526504269832,
+   "p90": 316.1163499951782,
    "breakdown": {
     "execute": 87.22949314777654,
-    "melee": 82.29614670128448,
-    "whirlwind": 68.70866742190772,
-    "deep_wounds": 13.293468354041867,
-    "bloodthirst": 11.688355324294928,
-    "cleave": 11.034037462559919
+    "melee": 80.02553875324934,
+    "whirlwind": 66.91385671083698,
+    "deep_wounds": 12.926616999860043,
+    "bloodthirst": 11.157038638481502,
+    "cleave": 10.753576769047728
    },
    "casts_per_fight": {
     "execute": 8.146699999999992,
@@ -2704,7 +3088,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -2719,7 +3103,8 @@
     "improved_overpower": 1,
     "deep_wounds": 3,
     "anger_management": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -2729,18 +3114,18 @@
    "scenario": "mob4",
    "scenario_name": "4 mobs (~35s)",
    "iterations": 10000,
-   "dps": 270.59673023373483,
-   "stdev": 32.564722656903214,
-   "ci95": 0.638268564075303,
-   "p10": 228.26270085172317,
-   "p90": 312.2177214329283,
+   "dps": 265.7229129506788,
+   "stdev": 31.903255355499255,
+   "ci95": 0.6253038049677854,
+   "p10": 224.258772303062,
+   "p90": 306.44762173708466,
    "breakdown": {
     "execute": 88.33078084487428,
-    "whirlwind": 75.79662622715581,
-    "melee": 72.27815367568624,
-    "cleave": 20.309089235883356,
-    "deep_wounds": 13.880630465128636,
-    "slam": 0.001449785006764631
+    "whirlwind": 73.81547412014741,
+    "melee": 70.28431946785842,
+    "cleave": 19.79334567046385,
+    "deep_wounds": 13.497575573251453,
+    "slam": 0.0014172740836743648
    },
    "casts_per_fight": {
     "execute": 7.7833000000001045,
@@ -2756,7 +3141,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -2771,7 +3156,8 @@
     "deep_wounds": 3,
     "anger_management": 1,
     "two_handed_weapon_specialization": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -2781,34 +3167,34 @@
    "scenario": "mob6",
    "scenario_name": "6 mobs (~40s)",
    "iterations": 10000,
-   "dps": 253.14817509977516,
-   "stdev": 29.41905477765957,
-   "ci95": 0.5766134736421276,
-   "p10": 215.90515944717643,
-   "p90": 291.25176451422226,
+   "dps": 251.7152056137566,
+   "stdev": 29.20937183131237,
+   "ci95": 0.5725036878937224,
+   "p10": 214.58995624062152,
+   "p90": 289.567706294981,
    "breakdown": {
-    "melee": 77.9041903173494,
-    "execute": 67.50300571648043,
-    "whirlwind": 51.600074923103264,
-    "sweeping_strikes": 38.29777651609286,
-    "deep_wounds": 12.481826912099736,
-    "overpower": 4.326168258521283,
-    "mortal_strike": 0.9072097094997813,
-    "rend": 0.10613026902939796,
-    "slam": 0.021792477598296577
+    "melee": 77.35792596706575,
+    "execute": 67.41358100456966,
+    "whirlwind": 51.27232199567019,
+    "sweeping_strikes": 37.99452174520924,
+    "deep_wounds": 12.401465169908944,
+    "overpower": 4.260189892386598,
+    "mortal_strike": 0.892167727435956,
+    "rend": 0.10090221945353077,
+    "slam": 0.022129892056334893
    },
    "casts_per_fight": {
-    "execute": 7.3156000000001145,
-    "stance_swap": 3.9493999999996356,
-    "whirlwind": 1.9746999999998178,
+    "execute": 7.299000000000158,
+    "stance_swap": 3.9575999999996356,
+    "whirlwind": 1.9787999999998178,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.9553999999999111,
-    "overpower": 0.4022999999999782,
-    "mortal_strike": 0.10320000000000193,
-    "rend": 0.06410000000000078,
-    "slam": 0.0024999999999999996
+    "overpower": 0.3976999999999786,
+    "mortal_strike": 0.10150000000000188,
+    "rend": 0.06230000000000073,
+    "slam": 0.0021000000000000003
    },
-   "rage_wasted_per_sec": 0.2950352114666494,
+   "rage_wasted_per_sec": 0.29562348271065964,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -2826,8 +3212,9 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 1
-   }
+    "enrage": 1
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -2837,18 +3224,18 @@
    "scenario": "mob6",
    "scenario_name": "6 mobs (~40s)",
    "iterations": 10000,
-   "dps": 269.8959879869665,
-   "stdev": 35.90681213888656,
-   "ci95": 0.7037735179221766,
-   "p10": 223.8709238679592,
-   "p90": 315.8286527317356,
+   "dps": 264.96775938193093,
+   "stdev": 35.21706547960855,
+   "ci95": 0.6902544834003276,
+   "p10": 219.76772643432207,
+   "p90": 310.0186357555278,
    "breakdown": {
     "execute": 94.15028223443228,
-    "melee": 82.4376818527584,
-    "whirlwind": 60.84074669137417,
-    "deep_wounds": 11.956103804512814,
-    "bloodthirst": 10.57778173254052,
-    "cleave": 9.933391671348192
+    "melee": 80.16298927239883,
+    "whirlwind": 59.25046479696264,
+    "deep_wounds": 11.626158845484023,
+    "bloodthirst": 10.096948306668525,
+    "cleave": 9.680915925984214
    },
    "casts_per_fight": {
     "execute": 9.834199999999548,
@@ -2864,7 +3251,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -2879,7 +3266,8 @@
     "improved_overpower": 1,
     "deep_wounds": 3,
     "anger_management": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -2889,17 +3277,17 @@
    "scenario": "mob6",
    "scenario_name": "6 mobs (~40s)",
    "iterations": 10000,
-   "dps": 265.000258437449,
-   "stdev": 31.123180144901646,
-   "ci95": 0.6100143308400723,
-   "p10": 224.5305462663832,
-   "p90": 304.6256596133154,
+   "dps": 260.40586203658455,
+   "stdev": 30.496359434499915,
+   "ci95": 0.5977286449161984,
+   "p10": 220.74698380900867,
+   "p90": 299.2007749301571,
    "breakdown": {
     "execute": 93.44169424290183,
-    "melee": 72.83991460752287,
-    "whirlwind": 67.73427749944064,
-    "cleave": 18.44368873453339,
-    "deep_wounds": 12.540683353050118
+    "melee": 70.83011504841568,
+    "whirlwind": 65.96401734991493,
+    "cleave": 17.975429269697486,
+    "deep_wounds": 12.194606125654964
    },
    "casts_per_fight": {
     "execute": 9.243199999999584,
@@ -2914,7 +3302,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -2929,7 +3317,8 @@
     "deep_wounds": 3,
     "anger_management": 1,
     "two_handed_weapon_specialization": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -2939,36 +3328,36 @@
    "scenario": "boss_adds",
    "scenario_name": "Boss + 2 adds (2 min, adds 30s–55s)",
    "iterations": 10000,
-   "dps": 211.16399089707207,
-   "stdev": 15.490316457786395,
-   "ci95": 0.30361020257261334,
-   "p10": 190.84166537839442,
-   "p90": 231.02336482294635,
+   "dps": 210.10781426101164,
+   "stdev": 15.258531400548184,
+   "ci95": 0.2990672154507444,
+   "p10": 190.55197629344428,
+   "p90": 229.26428526491415,
    "breakdown": {
-    "melee": 72.97481336980586,
-    "execute": 31.898617592602893,
-    "overpower": 27.278565723717143,
-    "mortal_strike": 23.972514609578482,
-    "deep_wounds": 14.385956896716321,
-    "sweeping_strikes": 12.769269803995948,
-    "slam": 12.19850984775131,
-    "whirlwind": 8.35130101785643,
-    "rend": 7.3313492849996456,
-    "heroic_strike": 0.003092750047959677
+    "melee": 72.44226012291497,
+    "execute": 31.9068884432949,
+    "overpower": 27.232042759067525,
+    "mortal_strike": 23.765892609090926,
+    "deep_wounds": 14.273368813393002,
+    "sweeping_strikes": 12.736187233132663,
+    "slam": 12.16564044300399,
+    "whirlwind": 8.24807413240292,
+    "rend": 7.333710434999641,
+    "heroic_strike": 0.003749269711517389
    },
    "casts_per_fight": {
-    "execute": 9.851299999999448,
-    "mortal_strike": 7.854099999999855,
-    "overpower": 7.323500000000132,
-    "rend": 5.487900000000069,
-    "slam": 4.251800000000116,
-    "stance_swap": 2.44039999999978,
+    "execute": 9.852499999999447,
+    "mortal_strike": 7.862799999999857,
+    "overpower": 7.343600000000149,
+    "rend": 5.486600000000053,
+    "slam": 4.2569000000001305,
+    "stance_swap": 2.4347999999997807,
     "bloodrage": 1.9999999999998124,
-    "whirlwind": 1.22019999999989,
+    "whirlwind": 1.2173999999998903,
     "sweeping_strikes": 0.9208999999999149,
-    "heroic_strike": 0.0008000000000000001
+    "heroic_strike": 0.0009000000000000002
    },
-   "rage_wasted_per_sec": 0.04458245833333315,
+   "rage_wasted_per_sec": 0.044327708333332994,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -2986,8 +3375,9 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 1
-   }
+    "enrage": 1
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -2997,20 +3387,20 @@
    "scenario": "boss_adds",
    "scenario_name": "Boss + 2 adds (2 min, adds 30s–55s)",
    "iterations": 10000,
-   "dps": 200.41016298588042,
-   "stdev": 18.350945475847766,
-   "ci95": 0.35967853132661626,
-   "p10": 176.61320701050468,
-   "p90": 224.12133329752402,
+   "dps": 195.6190594706673,
+   "stdev": 17.930370832117354,
+   "ci95": 0.35143526830950017,
+   "p10": 172.3918363667676,
+   "p90": 218.78520362683636,
    "breakdown": {
-    "melee": 81.59917822130683,
+    "melee": 79.34717012595654,
     "execute": 39.34925914446079,
-    "whirlwind": 37.47308375046647,
-    "bloodthirst": 23.876910164042325,
-    "deep_wounds": 12.13111642957145,
-    "slam": 4.016360451924092,
-    "cleave": 1.963999200073461,
-    "heroic_strike": 0.00025562403463125054
+    "whirlwind": 36.493717307099104,
+    "bloodthirst": 22.791539260793424,
+    "deep_wounds": 11.79634175892857,
+    "slam": 3.9266554274564816,
+    "cleave": 1.914126346936176,
+    "heroic_strike": 0.00025009903587165286
    },
    "casts_per_fight": {
     "execute": 11.579799999999917,
@@ -3029,7 +3419,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -3044,7 +3434,8 @@
     "improved_overpower": 1,
     "deep_wounds": 3,
     "anger_management": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -3054,19 +3445,19 @@
    "scenario": "boss_adds",
    "scenario_name": "Boss + 2 adds (2 min, adds 30s–55s)",
    "iterations": 10000,
-   "dps": 192.81961474135662,
-   "stdev": 15.233731696865663,
-   "ci95": 0.298581141258567,
-   "p10": 173.03591515797308,
-   "p90": 212.00310650456103,
+   "dps": 188.84364884558707,
+   "stdev": 14.916247095733903,
+   "ci95": 0.2923584430763845,
+   "p10": 169.47414374521674,
+   "p90": 207.64566313649442,
    "breakdown": {
-    "melee": 67.37987180833022,
+    "melee": 65.52036124022113,
     "execute": 42.534602351157446,
-    "whirlwind": 42.385042012857575,
-    "cleave": 13.318535201952015,
-    "slam": 12.695541898280757,
-    "deep_wounds": 12.382066217708585,
-    "heroic_strike": 2.123955251070139
+    "whirlwind": 41.277097008345386,
+    "cleave": 12.980367572787664,
+    "slam": 12.411965321196407,
+    "deep_wounds": 12.040366246071464,
+    "heroic_strike": 2.078889105807743
    },
    "casts_per_fight": {
     "whirlwind": 11.272199999999197,
@@ -3084,7 +3475,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -3099,6 +3490,195 @@
     "deep_wounds": 3,
     "anger_management": 1,
     "two_handed_weapon_specialization": 2
+   },
+   "solo": null
+  },
+  {
+   "build": "arms",
+   "build_name": "Arms 31/20/0",
+   "split": "31/14/0",
+   "level": 54,
+   "scenario": "solo",
+   "scenario_name": "Solo: 1 mob do mesmo nível (upando)",
+   "iterations": 10000,
+   "dps": 275.2002946232308,
+   "stdev": 72.79174508975902,
+   "ci95": 1.4267182037592767,
+   "p10": 193.14048457046945,
+   "p90": 374.2805385929234,
+   "breakdown": {
+    "melee": 96.04254689676995,
+    "mortal_strike": 56.64431137113217,
+    "overpower": 43.33674096293563,
+    "execute": 33.84552353053397,
+    "slam": 28.1398087444863,
+    "deep_wounds": 10.132856505104586,
+    "rend": 7.047948228468456,
+    "heroic_strike": 0.010558383800336742
+   },
+   "casts_per_fight": {
+    "mortal_strike": 1.8328999999998343,
+    "rend": 1.1396999999998967,
+    "overpower": 1.1220999999999033,
+    "bloodrage": 0.9999999999999062,
+    "slam": 0.9281999999999151,
+    "execute": 0.8263999999999296,
+    "heroic_strike": 0.0004
+   },
+   "rage_wasted_per_sec": 0.0,
+   "talents": {
+    "improved_heroic_strike": 3,
+    "improved_rend": 3,
+    "tactical_mastery": 3,
+    "improved_overpower": 2,
+    "anger_management": 1,
+    "deep_wounds": 3,
+    "two_handed_weapon_specialization": 3,
+    "impale": 2,
+    "sweeping_strikes": 1,
+    "bloodthrill": 2,
+    "weaponmaster": 5,
+    "improved_slam": 2,
+    "mortal_strike": 1,
+    "cruelty": 5,
+    "unbridled_wrath": 5,
+    "blood_craze": 3,
+    "enrage": 1
+   },
+   "solo": {
+    "ttk": 12.51355500000087,
+    "dmg_taken": 534.6047862077488,
+    "rs_cost": 0.0,
+    "heal_blood_craze": 14.816099999999818,
+    "heal_gore_drinker": 0.0,
+    "hp_lost": 519.7886862077485,
+    "eat_time": 6.71544822199607,
+    "travel": 10,
+    "kills_per_hour": 123.16533590480908
+   }
+  },
+  {
+   "build": "fury_2h",
+   "build_name": "Fury 2M 20/31/0",
+   "split": "14/31/0",
+   "level": 54,
+   "scenario": "solo",
+   "scenario_name": "Solo: 1 mob do mesmo nível (upando)",
+   "iterations": 10000,
+   "dps": 228.91955425301353,
+   "stdev": 66.63271681452159,
+   "ci95": 1.3060012495646232,
+   "p10": 150.19649492087683,
+   "p90": 323.93519118644036,
+   "breakdown": {
+    "melee": 97.3724398272585,
+    "whirlwind": 47.39206690729726,
+    "execute": 37.1909585427688,
+    "bloodthirst": 32.54330784024988,
+    "deep_wounds": 8.440256578571104,
+    "slam": 5.980524556867446
+   },
+   "casts_per_fight": {
+    "whirlwind": 2.158599999999846,
+    "bloodthirst": 1.7901999999998353,
+    "execute": 1.079799999999902,
+    "berserker_rage": 1.0034999999999061,
+    "bloodrage": 0.9999999999999062,
+    "slam": 0.2650999999999871
+   },
+   "rage_wasted_per_sec": 0.0,
+   "talents": {
+    "cruelty": 5,
+    "unbridled_wrath": 5,
+    "blood_craze": 3,
+    "enrage": 4,
+    "reckless_swings": 1,
+    "improved_execute": 2,
+    "improved_berserker_rage": 2,
+    "death_wish": 1,
+    "gore_drinker": 2,
+    "improved_whirlwind": 2,
+    "flurry": 3,
+    "bloodthirst": 1,
+    "improved_rend": 3,
+    "tactical_mastery": 3,
+    "improved_heroic_strike": 3,
+    "improved_overpower": 1,
+    "deep_wounds": 3,
+    "anger_management": 1
+   },
+   "solo": {
+    "ttk": 15.314877751478715,
+    "dmg_taken": 716.0570347384379,
+    "rs_cost": 0.0,
+    "heal_blood_craze": 19.015300000000064,
+    "heal_gore_drinker": 189.5164644483618,
+    "hp_lost": 507.5252702900861,
+    "eat_time": 6.523832348282595,
+    "travel": 10,
+    "kills_per_hour": 113.06990731471211
+   }
+  },
+  {
+   "build": "fury_2h_hibrida",
+   "build_name": "Fury 2M híbrida 23/28/0",
+   "split": "17/28/0",
+   "level": 54,
+   "scenario": "solo",
+   "scenario_name": "Solo: 1 mob do mesmo nível (upando)",
+   "iterations": 10000,
+   "dps": 225.6643015781053,
+   "stdev": 61.54734748607672,
+   "ci95": 1.2063280107271037,
+   "p10": 158.51326540862425,
+   "p90": 318.9405309970471,
+   "breakdown": {
+    "melee": 86.02203743048133,
+    "execute": 54.64818430034115,
+    "whirlwind": 53.01006837489778,
+    "slam": 23.487822851863445,
+    "deep_wounds": 8.45169910580843,
+    "heroic_strike": 0.044489514713456385
+   },
+   "casts_per_fight": {
+    "whirlwind": 2.504499999999974,
+    "execute": 1.1068999999998996,
+    "slam": 1.042799999999903,
+    "berserker_rage": 1.002599999999906,
+    "bloodrage": 0.9999999999999062,
+    "heroic_strike": 0.0020000000000000005
+   },
+   "rage_wasted_per_sec": 1.9645749461001898e-05,
+   "talents": {
+    "cruelty": 5,
+    "unbridled_wrath": 5,
+    "blood_craze": 3,
+    "enrage": 4,
+    "reckless_swings": 1,
+    "improved_execute": 2,
+    "improved_berserker_rage": 2,
+    "death_wish": 1,
+    "gore_drinker": 2,
+    "improved_whirlwind": 2,
+    "flurry": 1,
+    "improved_rend": 3,
+    "tactical_mastery": 3,
+    "improved_heroic_strike": 3,
+    "improved_overpower": 2,
+    "deep_wounds": 3,
+    "anger_management": 1,
+    "two_handed_weapon_specialization": 2
+   },
+   "solo": {
+    "ttk": 16.268795041322093,
+    "dmg_taken": 769.326951997592,
+    "rs_cost": 0.0,
+    "heal_blood_craze": 20.83360000000026,
+    "heal_gore_drinker": 134.78542642115752,
+    "hp_lost": 613.70792557643,
+    "eat_time": 8.182936337131718,
+    "travel": 10,
+    "kills_per_hour": 104.49402267926214
    }
   },
   {
@@ -3109,20 +3689,20 @@
    "scenario": "boss",
    "scenario_name": "1 alvo — boss (2 min)",
    "iterations": 10000,
-   "dps": 266.18885538979316,
-   "stdev": 19.504992056931233,
-   "ci95": 0.3822978443158522,
-   "p10": 240.86323536408892,
-   "p90": 290.765063785302,
+   "dps": 259.8240163607933,
+   "stdev": 19.02758197763139,
+   "ci95": 0.3729406067615752,
+   "p10": 235.1419288885781,
+   "p90": 283.77864921359526,
    "breakdown": {
-    "melee": 83.9459925513258,
-    "mortal_strike": 48.75618826065524,
-    "overpower": 46.14582569821016,
+    "melee": 81.30486696437134,
+    "mortal_strike": 47.68370214653736,
+    "overpower": 44.875073099232964,
     "execute": 30.891448163843812,
-    "slam": 25.948979565332603,
-    "deep_wounds": 21.645279878571852,
+    "slam": 25.25340036109353,
+    "deep_wounds": 20.96424923114512,
     "rend": 8.698787842500169,
-    "heroic_strike": 0.1563534293545101
+    "heroic_strike": 0.15248855207159698
    },
    "casts_per_fight": {
     "mortal_strike": 12.873000000001111,
@@ -3152,10 +3732,11 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 5,
+    "enrage": 5,
     "reckless_swings": 1,
     "improved_execute": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -3165,19 +3746,19 @@
    "scenario": "boss",
    "scenario_name": "1 alvo — boss (2 min)",
    "iterations": 10000,
-   "dps": 243.99597988337757,
-   "stdev": 24.93941503106833,
-   "ci95": 0.48881253460893925,
-   "p10": 212.42554736768815,
-   "p90": 275.99863383878096,
+   "dps": 238.3336798733653,
+   "stdev": 24.378918259133332,
+   "ci95": 0.4778267978790133,
+   "p10": 207.47432572755426,
+   "p90": 269.64800514208446,
    "breakdown": {
-    "melee": 98.30430332671057,
-    "whirlwind": 42.83119677038759,
-    "bloodthirst": 39.091885909895694,
+    "melee": 95.81451043746506,
+    "whirlwind": 41.810119664727075,
     "execute": 38.04753363896213,
-    "deep_wounds": 17.58380350295726,
-    "slam": 8.123932958339138,
-    "heroic_strike": 0.013323776124919513
+    "bloodthirst": 37.5612855164839,
+    "deep_wounds": 17.1384060219286,
+    "slam": 7.948766304620332,
+    "heroic_strike": 0.013058289178140803
    },
    "casts_per_fight": {
     "bloodthirst": 11.597200000000011,
@@ -3195,7 +3776,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -3212,7 +3793,8 @@
     "anger_management": 1,
     "two_handed_weapon_specialization": 3,
     "impale": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -3222,20 +3804,20 @@
    "scenario": "boss",
    "scenario_name": "1 alvo — boss (2 min)",
    "iterations": 10000,
-   "dps": 253.01382282173228,
-   "stdev": 20.916484380756096,
-   "ci95": 0.4099630938628194,
-   "p10": 226.14344719519875,
-   "p90": 279.9226869987164,
+   "dps": 247.97633679454935,
+   "stdev": 20.495514689228838,
+   "ci95": 0.4017120879088852,
+   "p10": 221.62401557571098,
+   "p90": 274.34661595118195,
    "breakdown": {
-    "melee": 85.84309843165673,
-    "whirlwind": 44.15910337780081,
-    "overpower": 38.702481474911764,
+    "melee": 83.66903761987065,
+    "whirlwind": 43.10661030745662,
+    "overpower": 37.845232013132744,
     "execute": 35.0213107138268,
-    "deep_wounds": 20.469972720518765,
-    "slam": 19.999487799872988,
+    "deep_wounds": 19.95146861616398,
+    "slam": 19.5683718519753,
     "rend": 8.612816939999679,
-    "heroic_strike": 0.20555136314459288
+    "heroic_strike": 0.20148873212311766
    },
    "casts_per_fight": {
     "stance_swap": 23.06959999999983,
@@ -3255,7 +3837,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -3273,7 +3855,8 @@
     "impale": 2,
     "sweeping_strikes": 1,
     "bloodthrill": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -3283,20 +3866,20 @@
    "scenario": "mob1",
    "scenario_name": "1 mob (trash, ~25s)",
    "iterations": 10000,
-   "dps": 343.3127898563106,
-   "stdev": 45.15503453795597,
-   "ci95": 0.885038676943937,
-   "p10": 286.10027732709915,
-   "p90": 401.82701933748194,
+   "dps": 335.39370131278406,
+   "stdev": 44.187660573804465,
+   "ci95": 0.8660781472465675,
+   "p10": 279.4115052149979,
+   "p90": 392.7430905665104,
    "breakdown": {
-    "melee": 114.41805145171057,
-    "mortal_strike": 60.68781541836493,
+    "melee": 110.81786494708255,
+    "mortal_strike": 59.35347580803673,
     "execute": 53.407608815214594,
-    "overpower": 52.79374843317222,
-    "slam": 34.1584984292981,
-    "deep_wounds": 19.463194255773313,
+    "overpower": 51.338467894055576,
+    "slam": 33.242545382235555,
+    "deep_wounds": 18.850819093179158,
     "rend": 8.345169815590113,
-    "heroic_strike": 0.03870323718663775
+    "heroic_strike": 0.03774955738982311
    },
    "casts_per_fight": {
     "mortal_strike": 2.897200000000221,
@@ -3326,10 +3909,11 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 5,
+    "enrage": 5,
     "reckless_swings": 1,
     "improved_execute": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -3339,18 +3923,18 @@
    "scenario": "mob1",
    "scenario_name": "1 mob (trash, ~25s)",
    "iterations": 10000,
-   "dps": 312.7737203480733,
-   "stdev": 54.45163083370793,
-   "ci95": 1.0672519643406755,
-   "p10": 242.11892341358708,
-   "p90": 382.2039972916133,
+   "dps": 305.81605374725234,
+   "stdev": 53.351163367448315,
+   "ci95": 1.045682802001987,
+   "p10": 236.59538536534532,
+   "p90": 373.9167647849182,
    "breakdown": {
-    "melee": 128.08117473328744,
+    "melee": 124.83602102467685,
     "execute": 58.23283638365852,
-    "whirlwind": 56.496766394765274,
-    "bloodthirst": 45.251347303175635,
-    "deep_wounds": 15.998765044767927,
-    "slam": 8.712830488418364
+    "whirlwind": 55.14927164040206,
+    "bloodthirst": 43.47957987951411,
+    "deep_wounds": 15.593516564295031,
+    "slam": 8.524828254705888
    },
    "casts_per_fight": {
     "whirlwind": 2.856100000000321,
@@ -3366,7 +3950,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -3383,7 +3967,8 @@
     "anger_management": 1,
     "two_handed_weapon_specialization": 3,
     "impale": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -3393,18 +3978,18 @@
    "scenario": "mob1",
    "scenario_name": "1 mob (trash, ~25s)",
    "iterations": 10000,
-   "dps": 324.13459083674735,
-   "stdev": 46.12859140472471,
-   "ci95": 0.9041203915326043,
-   "p10": 265.6314826645082,
-   "p90": 382.45937229853695,
+   "dps": 318.05883420471105,
+   "stdev": 45.31699692261032,
+   "ci95": 0.8882131396831623,
+   "p10": 260.5901956036443,
+   "p90": 375.27899656783916,
    "breakdown": {
-    "melee": 110.71631035043146,
+    "melee": 107.91157993230118,
     "execute": 63.989772993416295,
-    "whirlwind": 57.5671713945085,
-    "overpower": 39.17088456446205,
-    "slam": 26.526339688046264,
-    "deep_wounds": 18.110224972511354,
+    "whirlwind": 56.19462195240401,
+    "overpower": 38.30306567116445,
+    "slam": 25.95441353856047,
+    "deep_wounds": 17.651493243493615,
     "rend": 8.053886873371008
    },
    "casts_per_fight": {
@@ -3423,7 +4008,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -3441,7 +4026,8 @@
     "impale": 2,
     "sweeping_strikes": 1,
     "bloodthrill": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -3451,37 +4037,37 @@
    "scenario": "mob2",
    "scenario_name": "2 mobs (~30s)",
    "iterations": 10000,
-   "dps": 386.47709523653316,
-   "stdev": 48.591337486285845,
-   "ci95": 0.9523902147312026,
-   "p10": 325.574302093385,
-   "p90": 448.6321047517074,
+   "dps": 377.61593594679226,
+   "stdev": 47.62821628605702,
+   "ci95": 0.9335130392067176,
+   "p10": 317.496770827971,
+   "p90": 438.1014352034626,
    "breakdown": {
-    "melee": 113.09937449577646,
-    "sweeping_strikes": 76.4719402617413,
-    "execute": 70.50153769294539,
-    "whirlwind": 41.136864764782416,
-    "overpower": 33.76838597420299,
-    "deep_wounds": 19.696346512667326,
-    "mortal_strike": 19.13573951873071,
-    "rend": 7.070015547785484,
-    "slam": 5.570884145750814,
-    "cleave": 0.026006322149884353
+    "melee": 109.3633963268596,
+    "sweeping_strikes": 74.73994228106376,
+    "execute": 70.38563984183192,
+    "whirlwind": 39.85769296636417,
+    "overpower": 32.880731429461385,
+    "deep_wounds": 19.116673546082577,
+    "mortal_strike": 18.86922960052458,
+    "rend": 7.062453807520277,
+    "slam": 5.336330179905317,
+    "cleave": 0.0038459671785037457
    },
    "casts_per_fight": {
-    "execute": 3.544300000000183,
-    "stance_swap": 3.2951999999996966,
+    "execute": 3.5607000000001867,
+    "stance_swap": 3.2893999999996972,
     "reckless_swings": 2.6948000000001593,
-    "overpower": 1.6637999999998596,
-    "whirlwind": 1.6475999999998483,
-    "rend": 1.3029999999998816,
-    "mortal_strike": 1.1856999999998934,
+    "overpower": 1.663099999999861,
+    "whirlwind": 1.6446999999998486,
+    "rend": 1.3019999999998821,
+    "mortal_strike": 1.178999999999894,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.9978999999999064,
-    "slam": 0.3583999999999773,
-    "cleave": 0.0009000000000000002
+    "slam": 0.3595999999999775,
+    "cleave": 0.0001
    },
-   "rage_wasted_per_sec": 0.21332861732856212,
+   "rage_wasted_per_sec": 0.21367373624209823,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -3499,10 +4085,11 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 5,
+    "enrage": 5,
     "reckless_swings": 1,
     "improved_execute": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -3512,19 +4099,19 @@
    "scenario": "mob2",
    "scenario_name": "2 mobs (~30s)",
    "iterations": 10000,
-   "dps": 365.409407442467,
-   "stdev": 53.49238413642518,
-   "ci95": 1.0484507290739336,
-   "p10": 296.11797039141834,
-   "p90": 432.6042705946129,
+   "dps": 358.3935118046909,
+   "stdev": 52.50205733568276,
+   "ci95": 1.0290403237793821,
+   "p10": 290.2334974404696,
+   "p90": 424.29200135757986,
    "breakdown": {
-    "melee": 121.34923214207247,
+    "melee": 118.2753464230106,
     "execute": 96.84190564114998,
-    "whirlwind": 76.87940632965243,
-    "bloodthirst": 27.535393125892654,
-    "cleave": 23.122225708268203,
-    "deep_wounds": 19.67766450253792,
-    "slam": 0.003579992893305792
+    "whirlwind": 75.04658136848856,
+    "bloodthirst": 26.45727467316875,
+    "cleave": 22.58967037654583,
+    "deep_wounds": 19.179229553553235,
+    "slam": 0.0035037687737447176
    },
    "casts_per_fight": {
     "execute": 5.024600000000222,
@@ -3541,7 +4128,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -3558,7 +4145,8 @@
     "anger_management": 1,
     "two_handed_weapon_specialization": 3,
     "impale": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -3568,41 +4156,41 @@
    "scenario": "mob2",
    "scenario_name": "2 mobs (~30s)",
    "iterations": 10000,
-   "dps": 424.2525613463904,
-   "stdev": 52.391806352015436,
-   "ci95": 1.0268794044995024,
-   "p10": 355.79090383389473,
-   "p90": 490.70856918365604,
+   "dps": 415.3601963920785,
+   "stdev": 51.25596355321078,
+   "ci95": 1.0046168856429312,
+   "p10": 349.4695166744986,
+   "p90": 479.61475933468085,
    "breakdown": {
-    "melee": 111.9793728731606,
-    "execute": 91.54749381304391,
-    "whirlwind": 77.41206388512944,
-    "sweeping_strikes": 76.14084269170196,
-    "overpower": 27.768683400096762,
-    "deep_wounds": 20.412806537100465,
-    "cleave": 12.58624558320552,
-    "rend": 6.348063823073148,
-    "slam": 0.05698873987833466
+    "melee": 108.89451289013883,
+    "execute": 91.14639894252747,
+    "whirlwind": 75.73648663898878,
+    "sweeping_strikes": 74.30728135807426,
+    "overpower": 26.87728316012116,
+    "deep_wounds": 19.876422394342438,
+    "cleave": 12.133388760758082,
+    "rend": 6.347506748606444,
+    "slam": 0.04091549852083086
    },
    "casts_per_fight": {
-    "execute": 4.689000000000217,
-    "stance_swap": 4.519099999999865,
-    "whirlwind": 2.9276000000002793,
+    "execute": 4.676700000000205,
+    "stance_swap": 4.482399999999859,
+    "whirlwind": 2.928500000000283,
     "reckless_swings": 2.6948000000001593,
     "berserker_rage": 1.6947999999998433,
-    "overpower": 1.4165999999998815,
-    "rend": 1.144099999999895,
+    "overpower": 1.3990999999998823,
+    "rend": 1.142599999999895,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.9938999999999069,
-    "cleave": 0.4461999999999672,
-    "slam": 0.0038999999999999972
+    "cleave": 0.4457999999999672,
+    "slam": 0.0025999999999999994
    },
-   "rage_wasted_per_sec": 0.17892981395115262,
+   "rage_wasted_per_sec": 0.17831433065682292,
    "talents": {
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -3620,7 +4208,8 @@
     "impale": 2,
     "sweeping_strikes": 1,
     "bloodthrill": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -3630,37 +4219,37 @@
    "scenario": "mob3",
    "scenario_name": "3 mobs (~30s)",
    "iterations": 10000,
-   "dps": 399.4821705097492,
-   "stdev": 47.79571432695033,
-   "ci95": 0.9367960008082266,
-   "p10": 338.83607347244555,
-   "p90": 460.97750186629435,
+   "dps": 390.2093500320028,
+   "stdev": 46.535902967322606,
+   "ci95": 0.9121036981595231,
+   "p10": 331.31842555556545,
+   "p90": 450.5863548317968,
    "breakdown": {
-    "melee": 112.5816303445122,
-    "execute": 83.58872149729078,
-    "sweeping_strikes": 73.2668511388255,
-    "whirlwind": 54.198792041923866,
-    "overpower": 28.4694778449146,
-    "deep_wounds": 20.666249809566253,
-    "mortal_strike": 15.348941669323573,
-    "rend": 6.316542654715331,
-    "slam": 5.037509619292394,
-    "cleave": 0.007453889383907313
+    "melee": 108.99294917052497,
+    "execute": 83.58751758594673,
+    "sweeping_strikes": 71.26896145407432,
+    "whirlwind": 52.49389075353622,
+    "overpower": 27.61865012583877,
+    "deep_wounds": 19.97600328903392,
+    "mortal_strike": 15.05673991244502,
+    "rend": 6.312975421073819,
+    "slam": 4.8942964184873405,
+    "cleave": 0.007365901041420006
    },
    "casts_per_fight": {
-    "execute": 4.477600000000119,
-    "stance_swap": 3.1595999999997106,
+    "execute": 4.491400000000127,
+    "stance_swap": 3.1597999999997106,
     "reckless_swings": 2.9259000000003965,
-    "whirlwind": 1.5797999999998553,
-    "overpower": 1.4896999999998761,
-    "rend": 1.2903999999998823,
+    "whirlwind": 1.5798999999998553,
+    "overpower": 1.4869999999998762,
+    "rend": 1.2882999999998823,
+    "mortal_strike": 1.0004999999999098,
     "bloodrage": 0.9999999999999062,
-    "mortal_strike": 0.9994999999999102,
     "sweeping_strikes": 0.9966999999999065,
-    "slam": 0.3497999999999781,
-    "cleave": 0.00030000000000000003
+    "slam": 0.35229999999997774,
+    "cleave": 0.0002
    },
-   "rage_wasted_per_sec": 0.18515195139510898,
+   "rage_wasted_per_sec": 0.18289823301272207,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -3678,10 +4267,11 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 5,
+    "enrage": 5,
     "reckless_swings": 1,
     "improved_execute": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -3691,18 +4281,18 @@
    "scenario": "mob3",
    "scenario_name": "3 mobs (~30s)",
    "iterations": 10000,
-   "dps": 403.94612664144046,
-   "stdev": 55.276238575184934,
-   "ci95": 1.0834142760736247,
-   "p10": 330.75007699899754,
-   "p90": 473.9178466494504,
+   "dps": 396.577786217887,
+   "stdev": 54.28817521863758,
+   "ci95": 1.0640482342852966,
+   "p10": 324.8757319952524,
+   "p90": 465.5847900232855,
    "breakdown": {
-    "melee": 122.19352313456882,
+    "melee": 119.0990388312117,
     "execute": 117.44859556765964,
-    "whirlwind": 97.06682845849201,
-    "cleave": 22.892636162775986,
-    "bloodthirst": 22.318666843179944,
-    "deep_wounds": 22.025876474764672
+    "whirlwind": 94.751865618134,
+    "cleave": 22.36552119945962,
+    "deep_wounds": 21.467961351472194,
+    "bloodthirst": 21.444803649950206
    },
    "casts_per_fight": {
     "execute": 6.453500000000254,
@@ -3718,7 +4308,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -3735,7 +4325,8 @@
     "anger_management": 1,
     "two_handed_weapon_specialization": 3,
     "impale": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -3745,41 +4336,41 @@
    "scenario": "mob3",
    "scenario_name": "3 mobs (~30s)",
    "iterations": 10000,
-   "dps": 430.49685693241616,
-   "stdev": 53.137349960779396,
-   "ci95": 1.0414920592312762,
-   "p10": 361.7662016820782,
-   "p90": 499.61891861696324,
+   "dps": 422.32476255388224,
+   "stdev": 51.606878494896186,
+   "ci95": 1.0114948184999653,
+   "p10": 355.7476102565989,
+   "p90": 489.3147269469155,
    "breakdown": {
-    "melee": 114.54277414748437,
-    "execute": 113.31553084763534,
-    "whirlwind": 97.9557974246654,
-    "sweeping_strikes": 72.10915198569118,
-    "deep_wounds": 20.868118405152096,
-    "cleave": 5.998215864565813,
-    "overpower": 5.6504015515441655,
-    "rend": 0.054857751074658435,
-    "slam": 0.0020089546035162577
+    "execute": 113.00157026028361,
+    "melee": 111.37707129311538,
+    "whirlwind": 95.6916617689132,
+    "sweeping_strikes": 70.61519320885682,
+    "deep_wounds": 20.259658124548015,
+    "cleave": 5.871477017557744,
+    "overpower": 5.45394684353924,
+    "rend": 0.053200339479156485,
+    "slam": 0.0009836975885925583
    },
    "casts_per_fight": {
-    "execute": 6.013700000000307,
+    "execute": 6.022300000000344,
     "reckless_swings": 2.9259000000003965,
-    "whirlwind": 2.787200000000179,
-    "stance_swap": 2.4726999999997763,
+    "whirlwind": 2.787700000000177,
+    "stance_swap": 2.4636999999997764,
     "berserker_rage": 1.9258999999998199,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.9853999999999078,
-    "overpower": 0.30319999999998604,
-    "cleave": 0.22569999999999146,
-    "rend": 0.02229999999999992,
-    "slam": 0.0002
+    "overpower": 0.2997999999999862,
+    "cleave": 0.22699999999999132,
+    "rend": 0.021099999999999928,
+    "slam": 0.0001
    },
-   "rage_wasted_per_sec": 0.47773792332696347,
+   "rage_wasted_per_sec": 0.4786565833250163,
    "talents": {
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -3797,7 +4388,8 @@
     "impale": 2,
     "sweeping_strikes": 1,
     "bloodthrill": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -3807,37 +4399,37 @@
    "scenario": "mob4",
    "scenario_name": "4 mobs (~35s)",
    "iterations": 10000,
-   "dps": 389.17738942673213,
-   "stdev": 45.08153300000223,
-   "ci95": 0.8835980468000437,
-   "p10": 332.50396883779183,
-   "p90": 447.52439317412137,
+   "dps": 381.24034453787885,
+   "stdev": 44.175742051006836,
+   "ci95": 0.865844544199734,
+   "p10": 325.8419036583896,
+   "p90": 438.8297943438726,
    "breakdown": {
-    "melee": 111.80508552067715,
-    "execute": 94.67236624708873,
-    "whirlwind": 69.25415632649539,
-    "sweeping_strikes": 60.94786122939756,
-    "deep_wounds": 20.683412850160753,
-    "mortal_strike": 12.678271554999988,
-    "slam": 10.64200901519433,
-    "overpower": 7.7475666320657135,
-    "rend": 0.7399718174932375,
-    "cleave": 0.006688233159191545
+    "melee": 108.21631952556189,
+    "execute": 94.58047723466682,
+    "whirlwind": 67.55934948221339,
+    "sweeping_strikes": 59.3502753247822,
+    "deep_wounds": 20.168772612688752,
+    "mortal_strike": 12.6417717815312,
+    "slam": 10.511710176432125,
+    "overpower": 7.484582878103246,
+    "rend": 0.7232179738257857,
+    "cleave": 0.0038675480728162888
    },
    "casts_per_fight": {
-    "execute": 5.657300000000193,
-    "stance_swap": 3.427799999999686,
+    "execute": 5.633000000000186,
+    "stance_swap": 3.429199999999685,
     "reckless_swings": 3.0000000000004805,
-    "whirlwind": 1.713899999999843,
+    "whirlwind": 1.7145999999998425,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.9999999999999062,
-    "mortal_strike": 0.9309999999999147,
-    "slam": 0.8226999999999258,
-    "overpower": 0.4523999999999721,
-    "rend": 0.32349999999998186,
+    "mortal_strike": 0.9371999999999144,
+    "slam": 0.8320999999999248,
+    "overpower": 0.45209999999997197,
+    "rend": 0.3200999999999823,
     "cleave": 0.0002
    },
-   "rage_wasted_per_sec": 0.23913685536291812,
+   "rage_wasted_per_sec": 0.23748651762000506,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -3855,10 +4447,11 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 5,
+    "enrage": 5,
     "reckless_swings": 1,
     "improved_execute": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -3868,18 +4461,18 @@
    "scenario": "mob4",
    "scenario_name": "4 mobs (~35s)",
    "iterations": 10000,
-   "dps": 427.3281456648031,
-   "stdev": 54.891102882548346,
-   "ci95": 1.0758656164979477,
-   "p10": 355.9318627958346,
-   "p90": 496.97827008195725,
+   "dps": 419.85166689210274,
+   "stdev": 53.916453283382985,
+   "ci95": 1.0567624843543064,
+   "p10": 349.77709037903173,
+   "p90": 488.2439991503064,
    "breakdown": {
     "execute": 133.88369654933746,
-    "melee": 122.86922511138125,
-    "whirlwind": 108.25718406065653,
-    "deep_wounds": 23.245475402038473,
-    "cleave": 20.803554011528142,
-    "bloodthirst": 18.26901052986142
+    "melee": 119.75691966788065,
+    "whirlwind": 105.67593192766883,
+    "deep_wounds": 22.656667856069213,
+    "cleave": 20.32474365385807,
+    "bloodthirst": 17.55370723728802
    },
    "casts_per_fight": {
     "execute": 8.166199999999959,
@@ -3895,7 +4488,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -3912,7 +4505,8 @@
     "anger_management": 1,
     "two_handed_weapon_specialization": 3,
     "impale": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -3922,41 +4516,41 @@
    "scenario": "mob4",
    "scenario_name": "4 mobs (~35s)",
    "iterations": 10000,
-   "dps": 448.71743317352656,
-   "stdev": 53.52291556311464,
-   "ci95": 1.049049145037047,
-   "p10": 380.4668852105399,
-   "p90": 517.1706716668896,
+   "dps": 440.6091660769991,
+   "stdev": 52.03890350008974,
+   "ci95": 1.019962508601759,
+   "p10": 373.7058901993193,
+   "p90": 507.55272171988923,
    "breakdown": {
-    "execute": 124.3797609769883,
-    "melee": 113.15429058359075,
-    "whirlwind": 109.77422987564705,
-    "sweeping_strikes": 65.9349558563542,
-    "deep_wounds": 22.27886448151788,
-    "cleave": 8.343278135134128,
-    "overpower": 4.752332813640701,
-    "rend": 0.09332423363287914,
-    "slam": 0.006396217020197237
+    "execute": 124.3328208516074,
+    "melee": 110.30580165581725,
+    "whirlwind": 106.93294397402033,
+    "sweeping_strikes": 64.4180154292629,
+    "deep_wounds": 21.670355141876986,
+    "cleave": 8.170076168476191,
+    "overpower": 4.682061041420001,
+    "rend": 0.0922997749288338,
+    "slam": 0.004792039588900248
    },
    "casts_per_fight": {
-    "execute": 7.477200000000154,
+    "execute": 7.477800000000155,
     "reckless_swings": 3.0000000000004805,
-    "whirlwind": 2.748800000000109,
-    "stance_swap": 2.469799999999776,
+    "whirlwind": 2.747700000000104,
+    "stance_swap": 2.4763999999997757,
     "berserker_rage": 1.9999999999998124,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.9876999999999075,
-    "cleave": 0.35099999999997766,
-    "overpower": 0.28799999999998727,
-    "rend": 0.04420000000000024,
-    "slam": 0.0004
+    "cleave": 0.3535999999999774,
+    "overpower": 0.2928999999999866,
+    "rend": 0.04260000000000019,
+    "slam": 0.0005
    },
-   "rage_wasted_per_sec": 0.33991252503677255,
+   "rage_wasted_per_sec": 0.3402808904272337,
    "talents": {
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -3974,7 +4568,8 @@
     "impale": 2,
     "sweeping_strikes": 1,
     "bloodthrill": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -3984,37 +4579,37 @@
    "scenario": "mob6",
    "scenario_name": "6 mobs (~40s)",
    "iterations": 10000,
-   "dps": 379.39274795459124,
-   "stdev": 41.37204336988994,
-   "ci95": 0.8108920500498428,
-   "p10": 327.2397024209756,
-   "p90": 432.4896533724089,
+   "dps": 371.1508236302196,
+   "stdev": 40.53804883469755,
+   "ci95": 0.794545757160072,
+   "p10": 319.15577806137856,
+   "p90": 423.5772819344785,
    "breakdown": {
-    "melee": 111.09737291321458,
-    "execute": 103.82009873158778,
-    "whirlwind": 62.96186094047171,
-    "sweeping_strikes": 54.87917367056207,
-    "deep_wounds": 18.637142307676424,
-    "mortal_strike": 11.62085464824959,
-    "slam": 9.828305106031769,
-    "overpower": 6.413361142466061,
-    "rend": 0.11830819455691727,
-    "cleave": 0.01627029977415042
+    "melee": 107.72063864824986,
+    "execute": 103.39297336956295,
+    "whirlwind": 61.19981098612292,
+    "sweeping_strikes": 53.365210941608176,
+    "deep_wounds": 18.137582318382233,
+    "mortal_strike": 11.458259118938907,
+    "slam": 9.419335230980932,
+    "overpower": 6.326951199306679,
+    "rend": 0.12358399850993208,
+    "cleave": 0.0064778185566540586
    },
    "casts_per_fight": {
-    "execute": 6.910900000000296,
-    "stance_swap": 3.3693999999996906,
+    "execute": 6.905800000000328,
+    "stance_swap": 3.3675999999996917,
     "reckless_swings": 3.1931000000003884,
-    "whirlwind": 1.6846999999998453,
-    "sweeping_strikes": 1.003299999999906,
+    "whirlwind": 1.6837999999998459,
+    "sweeping_strikes": 1.002699999999906,
     "bloodrage": 0.9999999999999062,
-    "mortal_strike": 0.9495999999999132,
-    "slam": 0.8365999999999243,
-    "overpower": 0.4180999999999744,
-    "rend": 0.0603000000000007,
-    "cleave": 0.0007000000000000001
+    "mortal_strike": 0.9490999999999135,
+    "slam": 0.830099999999925,
+    "overpower": 0.42179999999997386,
+    "rend": 0.06140000000000073,
+    "cleave": 0.0004
    },
-   "rage_wasted_per_sec": 0.1920643896984928,
+   "rage_wasted_per_sec": 0.19144125590350358,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -4032,10 +4627,11 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 5,
+    "enrage": 5,
     "reckless_swings": 1,
     "improved_execute": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -4045,18 +4641,18 @@
    "scenario": "mob6",
    "scenario_name": "6 mobs (~40s)",
    "iterations": 10000,
-   "dps": 420.3607251889051,
-   "stdev": 51.48673483796222,
-   "ci95": 1.0091400028240596,
-   "p10": 353.0117030090169,
-   "p90": 486.1352084762552,
+   "dps": 413.3300579470309,
+   "stdev": 50.6017479432635,
+   "ci95": 0.9917942596879645,
+   "p10": 347.01678440031253,
+   "p90": 478.0413803445125,
    "breakdown": {
     "execute": 144.3033136936648,
-    "melee": 123.33694607575718,
-    "whirlwind": 96.79875436256336,
-    "deep_wounds": 21.050349905683547,
-    "cleave": 18.618361413287587,
-    "bloodthirst": 16.252999737948837
+    "melee": 120.21230993068656,
+    "whirlwind": 94.49087405703172,
+    "deep_wounds": 20.517144855866857,
+    "cleave": 18.189784248430687,
+    "bloodthirst": 15.616631161350421
    },
    "casts_per_fight": {
     "execute": 9.820799999999503,
@@ -4072,7 +4668,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -4089,7 +4685,8 @@
     "anger_management": 1,
     "two_handed_weapon_specialization": 3,
     "impale": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -4099,39 +4696,39 @@
    "scenario": "mob6",
    "scenario_name": "6 mobs (~40s)",
    "iterations": 10000,
-   "dps": 433.82819844288633,
-   "stdev": 48.675226540958974,
-   "ci95": 0.9540344402027959,
-   "p10": 371.2529078522271,
-   "p90": 496.98957538628997,
+   "dps": 427.57516171599525,
+   "stdev": 48.36658170230732,
+   "ci95": 0.9479850013652235,
+   "p10": 365.3289820226709,
+   "p90": 489.7857506425124,
    "breakdown": {
-    "execute": 132.3656743152539,
-    "melee": 112.59047754445618,
-    "whirlwind": 98.07760667827674,
-    "sweeping_strikes": 59.04335981873358,
-    "deep_wounds": 20.086798231488057,
-    "cleave": 7.4835872567579305,
-    "overpower": 4.177408459878514,
-    "rend": 0.0032861380415031387
+    "execute": 133.11093516808222,
+    "melee": 109.61247265575591,
+    "whirlwind": 96.06376188919916,
+    "sweeping_strikes": 58.02188912432911,
+    "deep_wounds": 19.53758198431621,
+    "cleave": 7.287619799914502,
+    "overpower": 3.936208056603008,
+    "rend": 0.004693037795344724
    },
    "casts_per_fight": {
-    "execute": 8.893399999999659,
+    "execute": 8.908299999999658,
     "reckless_swings": 3.1931000000003884,
-    "whirlwind": 2.5795000000000394,
-    "stance_swap": 2.3789999999997824,
+    "whirlwind": 2.583100000000035,
+    "stance_swap": 2.360399999999784,
     "berserker_rage": 1.9999999999998124,
     "bloodrage": 0.9999999999999062,
     "sweeping_strikes": 0.9856999999999078,
-    "cleave": 0.3516999999999776,
-    "overpower": 0.2826999999999885,
-    "rend": 0.0017000000000000006
+    "cleave": 0.3499999999999778,
+    "overpower": 0.2724999999999893,
+    "rend": 0.0024
    },
-   "rage_wasted_per_sec": 0.3025393621117088,
+   "rage_wasted_per_sec": 0.3023103966383162,
    "talents": {
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -4149,7 +4746,8 @@
     "impale": 2,
     "sweeping_strikes": 1,
     "bloodthrill": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "arms",
@@ -4159,39 +4757,39 @@
    "scenario": "boss_adds",
    "scenario_name": "Boss + 2 adds (2 min, adds 30s–55s)",
    "iterations": 10000,
-   "dps": 295.05980935192576,
-   "stdev": 21.000621499315656,
-   "ci95": 0.41161218138658684,
-   "p10": 267.92068222426735,
-   "p90": 321.68907582669385,
+   "dps": 288.1789199086398,
+   "stdev": 20.72884038098984,
+   "ci95": 0.40628527146740084,
+   "p10": 261.1142258461338,
+   "p90": 314.8307346030403,
    "breakdown": {
-    "melee": 89.46661191490564,
-    "execute": 44.84276167069901,
-    "overpower": 38.23865132920707,
-    "mortal_strike": 36.89467498392752,
-    "deep_wounds": 21.765410625000197,
-    "sweeping_strikes": 19.92285560659092,
-    "slam": 19.12339335594551,
-    "whirlwind": 16.154677220443478,
-    "rend": 8.571747240000729,
-    "heroic_strike": 0.06893058420623838,
-    "cleave": 0.010094821000430687
+    "melee": 86.82469965969089,
+    "execute": 44.86165609761659,
+    "overpower": 36.94848466604869,
+    "mortal_strike": 36.14287241570156,
+    "deep_wounds": 21.058768401430648,
+    "sweeping_strikes": 19.36791239666265,
+    "slam": 18.630220618332498,
+    "whirlwind": 15.69836656065642,
+    "rend": 8.567940780000718,
+    "heroic_strike": 0.06595106015286653,
+    "cleave": 0.012047252349049907
    },
    "casts_per_fight": {
-    "mortal_strike": 9.643099999999391,
-    "execute": 9.435499999999534,
+    "mortal_strike": 9.648899999999395,
+    "execute": 9.456599999999543,
     "reckless_swings": 7.9999999999992495,
-    "overpower": 7.793700000000078,
-    "rend": 5.473800000000092,
-    "slam": 5.296900000000148,
-    "stance_swap": 3.399799999999686,
+    "overpower": 7.7564000000001325,
+    "rend": 5.476300000000085,
+    "slam": 5.303500000000151,
+    "stance_swap": 3.4027999999996856,
     "bloodrage": 1.9999999999998124,
-    "whirlwind": 1.699899999999843,
+    "whirlwind": 1.7013999999998428,
     "sweeping_strikes": 0.9944999999999068,
-    "heroic_strike": 0.01779999999999995,
-    "cleave": 0.0013000000000000004
+    "heroic_strike": 0.01799999999999995,
+    "cleave": 0.0015000000000000005
    },
-   "rage_wasted_per_sec": 0.06281174999999968,
+   "rage_wasted_per_sec": 0.06259599999999936,
    "talents": {
     "improved_heroic_strike": 3,
     "improved_rend": 3,
@@ -4209,10 +4807,11 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 5,
+    "enrage": 5,
     "reckless_swings": 1,
     "improved_execute": 1
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h",
@@ -4222,20 +4821,20 @@
    "scenario": "boss_adds",
    "scenario_name": "Boss + 2 adds (2 min, adds 30s–55s)",
    "iterations": 10000,
-   "dps": 277.3627724725685,
-   "stdev": 26.122779300741485,
-   "ci95": 0.5120064742945332,
-   "p10": 243.2714993822552,
-   "p90": 310.84606139381776,
+   "dps": 271.3518355737902,
+   "stdev": 25.581263797843306,
+   "ci95": 0.5013927704377288,
+   "p10": 237.9217421610743,
+   "p90": 304.1988042062795,
    "breakdown": {
-    "melee": 104.67098445560462,
+    "melee": 102.01948479205849,
     "execute": 55.62509313910761,
-    "whirlwind": 52.958694211836175,
-    "bloodthirst": 36.262856228382915,
-    "deep_wounds": 18.88688623533154,
-    "slam": 5.30530809010451,
-    "cleave": 3.6522435629540104,
-    "heroic_strike": 0.0007065492478231789
+    "whirlwind": 51.69589189505235,
+    "bloodthirst": 34.84302342376129,
+    "deep_wounds": 18.408481688085715,
+    "slam": 5.190938535548812,
+    "cleave": 3.568229165643442,
+    "heroic_strike": 0.0006929345326037576
    },
    "casts_per_fight": {
     "execute": 11.510099999999916,
@@ -4254,7 +4853,7 @@
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -4271,7 +4870,8 @@
     "anger_management": 1,
     "two_handed_weapon_specialization": 3,
     "impale": 2
-   }
+   },
+   "solo": null
   },
   {
    "build": "fury_2h_hibrida",
@@ -4281,44 +4881,44 @@
    "scenario": "boss_adds",
    "scenario_name": "Boss + 2 adds (2 min, adds 30s–55s)",
    "iterations": 10000,
-   "dps": 292.76722636082445,
-   "stdev": 23.50527118002911,
-   "ci95": 0.46070331512857055,
-   "p10": 262.1450359197834,
-   "p90": 322.64025871183145,
+   "dps": 287.17931748903356,
+   "stdev": 22.5223465760462,
+   "ci95": 0.4414379928905055,
+   "p10": 257.7631842415973,
+   "p90": 316.07478246901707,
    "breakdown": {
-    "melee": 91.09868225758304,
-    "whirlwind": 53.80554733657543,
-    "execute": 53.233388412073616,
-    "overpower": 28.230744553101072,
-    "deep_wounds": 20.58386629914154,
-    "sweeping_strikes": 19.27657130366005,
-    "slam": 14.674950145912234,
-    "rend": 7.168651024499451,
-    "cleave": 4.692642569717789,
-    "heroic_strike": 0.0021824585598647903
+    "melee": 88.79834433926557,
+    "execute": 53.08518392467012,
+    "whirlwind": 52.61838149046099,
+    "overpower": 27.633514349117117,
+    "deep_wounds": 20.054771904992528,
+    "sweeping_strikes": 18.883993309290894,
+    "slam": 14.335158795852317,
+    "rend": 7.17208184699945,
+    "cleave": 4.595701828270358,
+    "heroic_strike": 0.002185700113902766
    },
    "casts_per_fight": {
-    "stance_swap": 19.170199999999234,
-    "execute": 10.771099999999551,
-    "whirlwind": 10.727699999998961,
+    "stance_swap": 19.174399999999192,
+    "execute": 10.74729999999954,
+    "whirlwind": 10.736899999998968,
     "reckless_swings": 7.9999999999992495,
-    "overpower": 5.603700000000207,
-    "rend": 4.285199999999854,
+    "overpower": 5.611100000000205,
+    "rend": 4.281599999999848,
     "berserker_rage": 3.9999999999996247,
-    "slam": 3.8974000000000406,
+    "slam": 3.8925000000000485,
     "bloodrage": 1.9999999999998124,
     "death_wish": 0.9999999999999062,
     "sweeping_strikes": 0.96499999999991,
-    "cleave": 0.625299999999948,
-    "heroic_strike": 0.0005
+    "cleave": 0.6293999999999476,
+    "heroic_strike": 0.0004
    },
-   "rage_wasted_per_sec": 0.5423838333333337,
+   "rage_wasted_per_sec": 0.5428538333333338,
    "talents": {
     "cruelty": 5,
     "unbridled_wrath": 5,
     "blood_craze": 3,
-    "improved_battle_shout": 4,
+    "enrage": 4,
     "reckless_swings": 1,
     "improved_execute": 2,
     "improved_berserker_rage": 2,
@@ -4336,6 +4936,205 @@
     "impale": 2,
     "sweeping_strikes": 1,
     "bloodthrill": 2
+   },
+   "solo": null
+  },
+  {
+   "build": "arms",
+   "build_name": "Arms 31/20/0",
+   "split": "31/20/0",
+   "level": 60,
+   "scenario": "solo",
+   "scenario_name": "Solo: 1 mob do mesmo nível (upando)",
+   "iterations": 10000,
+   "dps": 409.1187141380507,
+   "stdev": 107.17421884594229,
+   "ci95": 2.100614689380469,
+   "p10": 279.5752236828334,
+   "p90": 553.0299611021255,
+   "breakdown": {
+    "melee": 139.79582311932182,
+    "mortal_strike": 82.21270399464726,
+    "overpower": 64.4293542941495,
+    "execute": 56.31146361995869,
+    "slam": 42.55991787152178,
+    "deep_wounds": 15.143377475521799,
+    "rend": 8.662774863824803,
+    "heroic_strike": 0.0032988991054143375
+   },
+   "casts_per_fight": {
+    "mortal_strike": 1.7348999999998425,
+    "rend": 1.111599999999898,
+    "overpower": 1.0656999999999077,
+    "bloodrage": 0.9999999999999062,
+    "slam": 0.9020999999999177,
+    "execute": 0.8142999999999309,
+    "heroic_strike": 0.0001
+   },
+   "rage_wasted_per_sec": 0.0,
+   "talents": {
+    "improved_heroic_strike": 3,
+    "improved_rend": 3,
+    "tactical_mastery": 3,
+    "improved_overpower": 2,
+    "anger_management": 1,
+    "deep_wounds": 3,
+    "two_handed_weapon_specialization": 3,
+    "impale": 2,
+    "sweeping_strikes": 1,
+    "bloodthrill": 2,
+    "weaponmaster": 5,
+    "improved_slam": 2,
+    "mortal_strike": 1,
+    "cruelty": 5,
+    "unbridled_wrath": 5,
+    "blood_craze": 3,
+    "enrage": 5,
+    "reckless_swings": 1,
+    "improved_execute": 1
+   },
+   "solo": {
+    "ttk": 11.34347499999925,
+    "dmg_taken": 582.1006685084424,
+    "rs_cost": 0.0,
+    "heal_blood_craze": 17.289999999999925,
+    "heal_gore_drinker": 0.0,
+    "hp_lost": 564.8106685084418,
+    "eat_time": 6.3168148403950255,
+    "travel": 10,
+    "kills_per_hour": 130.1504800120592
+   }
+  },
+  {
+   "build": "fury_2h",
+   "build_name": "Fury 2M 20/31/0",
+   "split": "20/31/0",
+   "level": 60,
+   "scenario": "solo",
+   "scenario_name": "Solo: 1 mob do mesmo nível (upando)",
+   "iterations": 10000,
+   "dps": 368.8030923620139,
+   "stdev": 107.96878862294186,
+   "ci95": 2.1161882570096604,
+   "p10": 236.88895164501236,
+   "p90": 492.1795609542097,
+   "breakdown": {
+    "melee": 147.73167364719947,
+    "whirlwind": 75.64419105877481,
+    "execute": 61.21188197647673,
+    "bloodthirst": 56.439209888338695,
+    "slam": 14.565599108544026,
+    "deep_wounds": 13.21053668267991
+   },
+   "casts_per_fight": {
+    "whirlwind": 1.8889999999998266,
+    "bloodthirst": 1.6153999999998527,
+    "berserker_rage": 1.0008999999999062,
+    "bloodrage": 0.9999999999999062,
+    "execute": 0.9687999999999125,
+    "slam": 0.34939999999997784
+   },
+   "rage_wasted_per_sec": 0.0,
+   "talents": {
+    "cruelty": 5,
+    "unbridled_wrath": 5,
+    "blood_craze": 3,
+    "enrage": 4,
+    "reckless_swings": 1,
+    "improved_execute": 2,
+    "improved_berserker_rage": 2,
+    "death_wish": 1,
+    "gore_drinker": 2,
+    "improved_whirlwind": 2,
+    "flurry": 3,
+    "bloodthirst": 1,
+    "improved_rend": 3,
+    "tactical_mastery": 3,
+    "improved_heroic_strike": 3,
+    "improved_overpower": 2,
+    "deep_wounds": 3,
+    "anger_management": 1,
+    "two_handed_weapon_specialization": 3,
+    "impale": 2
+   },
+   "solo": {
+    "ttk": 12.906266449703715,
+    "dmg_taken": 710.5061580711682,
+    "rs_cost": 0.0,
+    "heal_blood_craze": 20.65133888127156,
+    "heal_gore_drinker": 213.49720587449534,
+    "hp_lost": 476.3576133153932,
+    "eat_time": 5.088300184936017,
+    "travel": 10,
+    "kills_per_hour": 128.59638254036966
+   }
+  },
+  {
+   "build": "fury_2h_hibrida",
+   "build_name": "Fury 2M híbrida 23/28/0",
+   "split": "23/28/0",
+   "level": 60,
+   "scenario": "solo",
+   "scenario_name": "Solo: 1 mob do mesmo nível (upando)",
+   "iterations": 10000,
+   "dps": 373.0905169945893,
+   "stdev": 90.38320158207254,
+   "ci95": 1.7715107510086219,
+   "p10": 259.02138917972013,
+   "p90": 485.6574601836994,
+   "breakdown": {
+    "melee": 124.93918663223292,
+    "whirlwind": 82.29672630361374,
+    "execute": 60.07332813374638,
+    "overpower": 44.64738284043633,
+    "slam": 39.2970028386119,
+    "deep_wounds": 14.38412279636193,
+    "rend": 7.452767449586253
+   },
+   "casts_per_fight": {
+    "stance_swap": 3.3521999999997285,
+    "whirlwind": 2.0234999999998173,
+    "rend": 1.1158999999998978,
+    "berserker_rage": 1.0000999999999063,
+    "bloodrage": 0.9999999999999062,
+    "execute": 0.9569999999999141,
+    "slam": 0.9463999999999122,
+    "overpower": 0.8406999999999306
+   },
+   "rage_wasted_per_sec": 0.4983692138508189,
+   "talents": {
+    "cruelty": 5,
+    "unbridled_wrath": 5,
+    "blood_craze": 3,
+    "enrage": 4,
+    "reckless_swings": 1,
+    "improved_execute": 2,
+    "improved_berserker_rage": 2,
+    "death_wish": 1,
+    "gore_drinker": 2,
+    "improved_whirlwind": 2,
+    "flurry": 1,
+    "improved_rend": 3,
+    "tactical_mastery": 3,
+    "improved_heroic_strike": 3,
+    "improved_overpower": 2,
+    "deep_wounds": 3,
+    "anger_management": 1,
+    "two_handed_weapon_specialization": 3,
+    "impale": 2,
+    "sweeping_strikes": 1,
+    "bloodthrill": 2
+   },
+   "solo": {
+    "ttk": 12.417221446280685,
+    "dmg_taken": 679.6379435565209,
+    "rs_cost": 0.0,
+    "heal_blood_craze": 19.37239999999964,
+    "heal_gore_drinker": 144.66852289546384,
+    "hp_lost": 515.5970206610515,
+    "eat_time": 5.633291953625715,
+    "travel": 10,
+    "kills_per_hour": 128.33989698070954
    }
   }
  ]

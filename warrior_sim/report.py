@@ -101,6 +101,19 @@ def markdown_report(payload: dict, data: GameData) -> str:
         util = ", ".join(f"{n} {r}" for n, r in row["utility"].items()) or "—"
         unk = ", ".join(f"{n} {r}" for n, r in row["unknown"].items()) or "—"
         out.append(f"| {data.builds[row['build']]['nome']} | {row['level']} | {util} | {unk} |")
+    solo = [r for r in results if r.get("solo")]
+    if solo:
+        out += ["", "## Upando sozinho (sustain)", "",
+                "Um mob do mesmo nível, puxado com Charge e tankado pelo warrior. Sem Reckless Swings "
+                "(o custo de vida não compensa sozinho). Mobs por hora = 3600 / (luta + 10s de caminhada + tempo comendo).",
+                "",
+                "| Nível | Build | Tempo p/ matar | Dano recebido | Cura (Blood Craze + Gore Drinker) | Comendo por mob | Mobs/hora |",
+                "|---|---|---:|---:|---:|---:|---:|"]
+        for r in sorted(solo, key=lambda r: (r["level"], r["build"])):
+            x = r["solo"]
+            heal = x["heal_blood_craze"] + x["heal_gore_drinker"]
+            out.append(f"| {r['level']} | {r['build_name']} | {x['ttk']:.1f}s | {x['dmg_taken']:.0f} | {heal:.0f} "
+                       f"| {x['eat_time']:.1f}s | **{x['kills_per_hour']:.0f}** |")
     out += ["", "## De onde vem o dano", ""]
     for level in sorted({r["level"] for r in results}):
         for scen in ("boss", "mob4"):
